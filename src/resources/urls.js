@@ -69,7 +69,7 @@ export default {
     /**
      * Blockaburra's packager page
      */
-    packager: "/PenguinMod-Packager",
+    packager: "/packager",
 
     /**
      * Blockaburra's unofficial wiki

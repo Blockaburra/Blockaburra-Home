@@ -8,14 +8,14 @@
 </script>
 
 <svelte:head>
-    <title>Redirecting</title>
-    <meta name="title" content="PenguinMod - Home" />
-    <meta property="og:title" content="PenguinMod - Home" />
-    <meta property="twitter:title" content="PenguinMod - Home">
-    <meta name="description" content="The area where featured projects and community stuff & info is shown.">
-    <meta property="twitter:description" content="The area where featured projects and community stuff & info is shown.">
-    <meta property="og:url" content="https://penguinmod.com/">
-    <meta property="twitter:url" content="https://penguinmod.com/">
+    <title>Blockaburra Packager - Redirecting</title>
+    <meta name="title" content="Blockaburra Packager" />
+    <meta property="og:title" content="Blockaburra Packager" />
+    <meta property="twitter:title" content="Blockaburra Packager">
+    <meta name="description" content="Package your Blockaburra project into a standalone file.">
+    <meta property="twitter:description" content="Package your Blockaburra project into a standalone file.">
+    <meta property="og:url" content="https://blockaburra.pages.dev/packager">
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/packager">
 </svelte:head>
 <div>
     If you are not redirected automatically,
@@ -33,7 +33,7 @@
     }
 
     div {
-        background: #009ccc;
+        background: #0e7c86;
         display: flex;
         align-items: center;
         height: 100%;

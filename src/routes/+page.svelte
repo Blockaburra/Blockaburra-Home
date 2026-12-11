@@ -124,6 +124,41 @@
         tagged: [],
         suggested: null,
     };
+    const getFrontPage = () =>
+        ProjectClient.getFrontPage()
+            .then((results) => {
+                projects.today = results.latest || [];
+                projects.featured = results.featured || [];
+                projects.voted = results.voted || [];
+                projects.viewed = results.viewed || [];
+                projects.tagged = results.tagged || [];
+                if (results.suggested)
+                    projects.suggested = results.suggested;
+                tagForProjects = results.selectedTag || "";
+                projectsLoaded = true;
+                if (results.blocked) {
+                    const blocked = results.blocked;
+                    const remove_blocked = (list) =>
+                        list.filter((p) =>
+                            blocked.every((b) => p.author.id != b),
+                        );
+                    projects.today = remove_blocked(projects.today);
+                    projects.featured = remove_blocked(projects.featured);
+                    projects.voted = remove_blocked(projects.voted);
+                    projects.viewed = remove_blocked(projects.viewed);
+                    projects.tagged = remove_blocked(projects.tagged);
+                    if (results.suggested)
+                        projects.suggested = remove_blocked(
+                            projects.suggested,
+                        );
+                }
+            })
+            .catch((err) => {
+                projectsFailed = true;
+                if (err === 429) {
+                    projectsRateLimited = true;
+                }
+            });
     function formatNumber(num) {
         return Math.abs(num) >= 0.01 && num % 1 !== 0 ? num.toFixed(2) : num;
     }
@@ -987,6 +1022,19 @@
                     {#each projects.today as project}
                         <Project {...project} />
                     {/each}
+                {:else if projectsLoaded === true}
+                    <div
+                        style="display:flex;flex-direction:column;align-items: center;width: 100%;"
+                    >
+                        <PenguinConfusedSVG width="8rem" />
+                        <p>
+                            <LocalizedText
+                                text="No projects yet. Be the first to share one!"
+                                key="home.none.latest"
+                                lang={currentLang}
+                            />
+                        </p>
+                    </div>
                 {:else if projectsFailed === true}
                     <div
                         style="display:flex;flex-direction:column;align-items: center;width: 100%;"

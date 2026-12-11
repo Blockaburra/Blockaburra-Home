@@ -726,7 +726,7 @@
             newText = newText.replace(regexRules.project, function (id) {
                 id = id.replace("#", "");
                 if (/^\d{6,}$/.test(id)) {
-                    return `<a href="${PUBLIC_STUDIO_URL}/#${id}" target="_blank">#${id}</a>`;
+                    return `<a href="/projects/${id}/editor" target="_blank">#${id}</a>`;
                 }
                 return `<a href="https://blockaburra.pages.dev/search?q=%23${id}">#${id}</a>`;
             });

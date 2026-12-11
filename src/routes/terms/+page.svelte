@@ -46,7 +46,7 @@
 <p><i>Updated 11 December 2026</i></p>
 <p>Blockaburra is a free, open-source, Aussie-flavoured block-coding community at
 <a href="https://blockaburra.pages.dev">blockaburra.pages.dev</a>, with its editor at
-<a href="{PUBLIC_STUDIO_URL}">{PUBLIC_STUDIO_URL}</a>. It is run as a hobby/community
+<a href="/projects/editor">blockaburra.pages.dev/projects/editor</a>. It is run as a hobby/community
 project, not by a company. By using Blockaburra you agree to these terms; if you do
 not agree, please do not use the site.</p>
 <h2>Accounts</h2>

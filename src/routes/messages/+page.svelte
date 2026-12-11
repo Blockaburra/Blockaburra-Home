@@ -640,7 +640,7 @@
                             {:else if message.message.type === "remix"}
                                 <p>
                                     <a
-                                        href={`${PUBLIC_STUDIO_URL}/#${message.message.newProject.id}`}
+                                        href={`/projects/${message.message.newProject.id}/editor`}
                                         target="_blank"
                                     >
                                         {String(
@@ -719,7 +719,7 @@
                                 </p>
                                 <p>
                                     <a
-                                        href={`${PUBLIC_STUDIO_URL}/#${message.message.project.id}`}
+                                        href={`/projects/${message.message.project.id}/editor`}
                                         target="_blank"
                                     >
                                         <LocalizedText

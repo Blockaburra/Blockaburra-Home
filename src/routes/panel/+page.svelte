@@ -1242,7 +1242,7 @@
                             label="Goto project page"
                             noredirect
                             style="width:100%"
-                            link="{PUBLIC_STUDIO_URL}/#{selectedProjectId}"
+                            link="/projects/{selectedProjectId}/editor"
                         />
                         {#if projectFeatured}
                             <Button
@@ -1803,7 +1803,7 @@
                                                             small
                                                             label="Visit project"
                                                             noredirect
-                                                            link="{PUBLIC_STUDIO_URL}/#{message.projectID}"
+                                                            link="/projects/{message.projectID}/editor"
                                                         />
                                                     {/if}
                                                     <Button
@@ -2399,7 +2399,7 @@
                         {#if featuredProjectId && featuredProjectId !== -1}
                             <a
                                 class="featured-project"
-                                href="https://blockaburra-editor.pages.dev/editor#{featuredProjectId}"
+                                href="/projects/{featuredProjectId}/editor"
                             >
                                 <img
                                     src={`${ProjectApi.OriginApiUrl}/api/v1/projects/getproject?projectID=${featuredProjectId}&requestType=thumbnail`}

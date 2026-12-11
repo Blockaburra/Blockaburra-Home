@@ -16,7 +16,6 @@
 //   category    grouping shown on /badges
 //   description what the badge means
 //   how         how it is earned or awarded, when known
-//   legacy      true for historical badges that are no longer earnable
 
 export const BADGE_CATEGORIES = [
     "Team & roles",
@@ -24,11 +23,7 @@ export const BADGE_CATEGORIES = [
     "Community & contributions",
     "Achievements",
     "Events",
-    "Legacy PenguinMod events",
 ];
-
-const LEGACY_HOW =
-    "Legacy badge from the PenguinMod days. It is no longer earnable on Blockaburra; it is kept so the people who earned it keep their history.";
 
 export const BADGE_CATALOGUE = [
     // Team & roles
@@ -91,124 +86,6 @@ export const BADGE_CATALOGUE = [
         how: "Awarded by the team to Blockaburra partners.",
     },
 
-    // Legacy PenguinMod events (historical, no longer earnable)
-    {
-        id: "penguinmodanniversary4",
-        image: "penguinmodanniversary4",
-        name: "PenguinMod's Fourth Anniversary: Event Participant",
-        category: "Legacy PenguinMod events",
-        description: "Took part in PenguinMod's fourth anniversary event.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "penguinmodanniversary3",
-        image: "penguinmodanniversary3",
-        name: "PenguinMod's Third Anniversary: Event Participant",
-        category: "Legacy PenguinMod events",
-        description: "Took part in PenguinMod's third anniversary event.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "penguinmodanniversary3qualifiers",
-        image: "penguinmodanniversary3qualifiers",
-        name: "PenguinMod's Third Anniversary: Event Qualifier",
-        category: "Legacy PenguinMod events",
-        description: "Qualified in PenguinMod's third anniversary event.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "penguinmodanniversary3winners",
-        image: "penguinmodanniversary3winners",
-        name: "PenguinMod's Third Anniversary: Event Winner",
-        category: "Legacy PenguinMod events",
-        description: "Won PenguinMod's third anniversary event.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "penguinjamsupersuperhero",
-        image: "superhero",
-        name: "PenguinJam Super: Superhero",
-        category: "Legacy PenguinMod events",
-        description: "Took part in the PenguinJam Super event on the Superhero side.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "penguinjamsupersupervillain",
-        image: "supervillain",
-        name: "PenguinJam Super: Supervillain",
-        category: "Legacy PenguinMod events",
-        description: "Took part in the PenguinJam Super event on the Supervillain side.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "studiojam",
-        image: "studiopenguinjamwinner",
-        name: "Part of a Studio with a Top 3 PenguinJam project",
-        category: "Legacy PenguinMod events",
-        description: "Was in a studio whose project placed in the top 3 of a PenguinJam.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "penguinjamplatinum",
-        image: "penguinjamplatinum",
-        name: "PenguinJam Platinum: Got Top 3 in 3 PenguinJams",
-        category: "Legacy PenguinMod events",
-        description: "Placed in the top 3 in three different PenguinJams.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "penguinjamobsidian",
-        image: "penguinjamobsidian",
-        name: "PenguinJam Obsidian: Got Top 3 in 2 PenguinJams",
-        category: "Legacy PenguinMod events",
-        description: "Placed in the top 3 in two different PenguinJams.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "penguinjamgold",
-        image: "penguinjamgold",
-        name: "PenguinJam Gold: Created a 1st place PenguinJam project",
-        category: "Legacy PenguinMod events",
-        description: "Created a project that won 1st place in a PenguinJam.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "penguinjamsilver",
-        image: "penguinjamsilver",
-        name: "PenguinJam Silver: Created a 2nd place PenguinJam project",
-        category: "Legacy PenguinMod events",
-        description: "Created a project that won 2nd place in a PenguinJam.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "penguinjambronze",
-        image: "penguinjambronze",
-        name: "PenguinJam Bronze: Created a 3rd place PenguinJam project",
-        category: "Legacy PenguinMod events",
-        description: "Created a project that won 3rd place in a PenguinJam.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
-    {
-        id: "birthday",
-        image: "birthday",
-        name: "Celebrated PenguinMod's 1st Birthday",
-        category: "Legacy PenguinMod events",
-        description: "Was there for PenguinMod's first birthday celebration.",
-        how: LEGACY_HOW,
-        legacy: true,
-    },
 
     // Events
     {
@@ -260,15 +137,6 @@ export const BADGE_CATALOGUE = [
         category: "Community & contributions",
         description: "Responsibly reported a security vulnerability, helping keep Blockaburra safe.",
         how: "Awarded by the team for a responsible vulnerability report.",
-    },
-    {
-        id: "betatesterbugreporter",
-        image: "bugreportbeta",
-        name: "Reported bugs in Blockaburra's new servers Beta Testing",
-        category: "Community & contributions",
-        description: "Reported bugs while Blockaburra's new servers were being beta tested.",
-        how: "Historical badge, awarded during the new-servers beta testing period.",
-        legacy: true,
     },
 
     // Achievements
@@ -338,24 +206,15 @@ export const BADGE_CATALOGUE = [
     },
 ];
 
-// Lookup by badge id. Unknown ids (e.g. very old badges no longer in the
-// catalogue) get a safe fallback so the UI can still label them honestly.
+// Lookup by badge id. Unknown/removed ids (e.g. the legacy badges removed
+// 2026-12-12) are not in the catalogue: badgeInfo returns null for them and
+// every caller must render nothing, never a broken image or label.
 export const BADGE_INFO = Object.fromEntries(
     BADGE_CATALOGUE.map((badge) => [badge.id, badge]),
 );
 
 export function badgeInfo(id) {
-    return (
-        BADGE_INFO[id] || {
-            id,
-            image: id,
-            name: "Unknown Badge",
-            category: "Other",
-            description: "This badge is not in the current Blockaburra badge catalogue.",
-            how: "",
-            legacy: false,
-        }
-    );
+    return BADGE_INFO[id] || null;
 }
 
 // Backwards-compatible default export: badge id -> image file name.

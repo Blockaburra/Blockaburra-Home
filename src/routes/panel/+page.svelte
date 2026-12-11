@@ -38,11 +38,11 @@
     const badgeName = (badge, lang = currentLang) =>
         TranslationHandler.text(`profile.badge.${badge}`, lang) ||
         TranslationHandler.text(`profile.badge.${badge}`, "en") ||
-        badgeInfo(badge).name;
+        (badgeInfo(badge) || {}).name || badge;
     const badgeTitle = (badge, lang = currentLang) => {
         const info = badgeInfo(badge);
-        const legacy = info.legacy ? " (legacy badge, no longer earnable)" : "";
-        return `${badgeName(badge, lang)}${legacy} — ${info.description}${info.how ? " " + info.how : ""}`;
+        if (!info) return "";
+        return `${badgeName(badge, lang)} — ${info.description}${info.how ? " " + info.how : ""}`;
     };
 
     function unixToDisplayDate(unix) {

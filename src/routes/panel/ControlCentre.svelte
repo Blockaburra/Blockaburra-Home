@@ -6,6 +6,7 @@
     import { onMount } from "svelte";
     import { PUBLIC_API_URL } from "$env/static/public";
     import { BADGE_CATALOGUE, badgeInfo } from "../../resources/badges.js";
+    import { RANKS, rankOfUser } from "../../resources/ranks.js";
 
     export let permissions = [];
     export let catalogue = [];
@@ -75,6 +76,7 @@
     let permState = null;
     let permDraft = {}; // perm -> "default" | "grant" | "revoke"
     let badgeDraft = [];
+    let rankDraft = "member";
 
     async function loadUsers(page = usersPage) {
         usersPage = page;
@@ -90,7 +92,8 @@
         if (!data) return;
         selectedUser = data.user;
         editForm = { username: selectedUser.username, bio: selectedUser.bio || "", email: selectedUser.email || "" };
-        badgeDraft = [...(selectedUser.badges || [])];
+        badgeDraft = (selectedUser.badges || []).filter((b) => badgeInfo(b));
+        rankDraft = rankOfUser(selectedUser).id;
         if (can("manage_permissions")) loadPermissions(username);
     }
     async function refreshSelected() {
@@ -118,14 +121,16 @@
         );
         if (data) await refreshSelected();
     }
-    async function setRole(role) {
-        if (!confirm(`Make ${selectedUser.username} a ${role}? This changes what they can do straight away.`)) return;
+    async function setRank() {
+        const rank = RANKS.find((r) => r.id === rankDraft);
+        if (!rank) return;
+        if (!confirm(`Change ${selectedUser.username}'s rank to ${rank.name}?\n\n${rank.meaning}\n\nThis changes what they can do straight away.`)) return;
         const data = await run(
-            () => api("/api/v1/users/assignPossition", {
+            () => api("/api/v1/admin/users/rank", {
                 method: "POST",
-                body: JSON.stringify({ target: selectedUser.username, admin: role === "admin", approver: role === "mod" }),
+                body: JSON.stringify({ target: selectedUser.username, rank: rank.id }),
             }),
-            `${selectedUser.username} is now a ${role}.`,
+            `${selectedUser.username} is now a ${rank.name}.`,
         );
         if (data) await refreshSelected();
     }
@@ -401,7 +406,7 @@
                         <img src={`${PUBLIC_API_URL}/api/v1/users/getpfp?username=${encodeURIComponent(u.username)}`} alt="" width="32" height="32" />
                         <span class="cc-item-main">
                             <strong>{u.username}</strong>
-                            <span class="cc-badge">{u.role}</span>
+                            <span class="cc-badge" title={rankOfUser(u).meaning}>{rankOfUser(u).name} ({u.role})</span>
                             {#if u.banned}<span class="cc-badge cc-badge-red">banned</span>{/if}
                             <small>joined {fmtDate(u.joined)} · {u.projectCount ?? 0} projects{#if u.email} · {u.email}{/if}</small>
                         </span>
@@ -419,7 +424,7 @@
 
         {#if selectedUser}
             <article class="cc-card">
-                <h3>{selectedUser.username} <span class="cc-badge">{selectedUser.role}</span>
+                <h3>{selectedUser.username} <span class="cc-badge" title={rankOfUser(selectedUser).meaning}>{rankOfUser(selectedUser).name} ({selectedUser.role})</span>
                     {#if selectedUser.banned}<span class="cc-badge cc-badge-red">banned</span>{/if}</h3>
                 <p class="cc-help">
                     Joined {fmtDate(selectedUser.joined)}
@@ -443,14 +448,39 @@
                 {/if}
 
                 {#if can("change_roles")}
-                    <h4>Role</h4>
-                    <p class="cc-help">Admins get every permission, mods get the moderation set, users get none (plus any individual grants below). Only admins can grant admin.</p>
+                    <h4>Rank</h4>
+                    <p class="cc-help">
+                        Current rank: <strong>{rankOfUser(selectedUser).name}</strong> — {rankOfUser(selectedUser).meaning}
+                    </p>
+                    <p class="cc-help">
+                        Pick a new rank below. Ranks map onto the account's role:
+                        New Chick and Kookaburra are members (new vs full),
+                        Guard Kookaburra is a moderator, and King Kookaburra is an
+                        administrator. Individual permission grants/revokes below
+                        still apply on top. Only admins can grant or remove
+                        King Kookaburra, you cannot change your own rank, and the
+                        last King Kookaburra cannot be demoted. Every change is
+                        audit-logged.
+                    </p>
+                    {#each RANKS as rank}
+                        <label class="cc-rank-option">
+                            <input type="radio" name="rank-picker" value={rank.id}
+                                bind:group={rankDraft}
+                                disabled={busy || (rank.id === "admin" && !isAdmin) || selectedUser.username === myUsername} />
+                            <span>
+                                <strong>{rank.name}</strong>
+                                {#if rankOfUser(selectedUser).id === rank.id}<span class="cc-badge">current</span>{/if}
+                                <small>{rank.meaning}</small>
+                            </span>
+                        </label>
+                    {/each}
+                    {#if selectedUser.username === myUsername}
+                        <p class="cc-help">You cannot change your own rank.</p>
+                    {/if}
                     <div class="cc-row">
-                        <button class="cc-btn" disabled={busy || selectedUser.role === "user"} on:click={() => setRole("user")}>Make user</button>
-                        <button class="cc-btn" disabled={busy || selectedUser.role === "mod"} on:click={() => setRole("mod")}>Make mod</button>
-                        {#if isAdmin}
-                            <button class="cc-btn" disabled={busy || selectedUser.role === "admin"} on:click={() => setRole("admin")}>Make admin</button>
-                        {/if}
+                        <button class="cc-btn cc-primary"
+                            disabled={busy || rankDraft === rankOfUser(selectedUser).id || selectedUser.username === myUsername}
+                            on:click={setRank}>Change rank to {RANKS.find((r) => r.id === rankDraft)?.name}</button>
                     </div>
                 {/if}
 
@@ -486,11 +516,11 @@
                     <h4>Badges</h4>
                     <div class="cc-badges">
                         {#each BADGE_CATALOGUE as badge}
-                            <label class="cc-badge-option" title={`${badge.description}${badge.how ? " " + badge.how : ""}${badge.legacy ? " (legacy, no longer earnable)" : ""}`}>
+                            <label class="cc-badge-option" title={`${badge.description}${badge.how ? " " + badge.how : ""}`}>
                                 <input type="checkbox" checked={badgeDraft.includes(badge.id)}
                                     on:change={(e) => toggleBadge(badge.id, e.target.checked)} />
                                 <img src={`/badges/${badge.image}.png`} alt="" width="24" height="24" />
-                                <span>{badge.name}{badge.legacy ? " (legacy)" : ""}</span>
+                                <span>{badge.name}</span>
                             </label>
                         {/each}
                     </div>
@@ -806,6 +836,8 @@
         border: 1px solid rgba(127, 127, 127, 0.3); border-radius: 10px; padding: 10px 12px; }
     .cc-perm-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .cc-perm select { padding: 8px; border-radius: 8px; font: inherit; }
+    .cc-rank-option { display: flex !important; gap: 8px; align-items: flex-start; font-weight: normal !important; margin: 8px 0; }
+    .cc-rank-option small { display: block; opacity: .8; margin-top: 2px; }
     .cc-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; margin: 10px 0; }
     .cc-badge-option { display: flex !important; align-items: center; gap: 8px; font-weight: normal !important;
         border: 1px solid rgba(127, 127, 127, 0.3); border-radius: 9px; padding: 7px 9px; margin: 0 !important; }

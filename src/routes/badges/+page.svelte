@@ -69,10 +69,7 @@
         <p>
             Badges appear on user profiles to recognise roles, contributions,
             achievements and events. Here is every badge, what it means, and
-            how it is earned or awarded. Badges marked
-            <strong>Legacy</strong> are historical badges from the PenguinMod
-            days — they are no longer earnable, but the people who earned them
-            keep them.
+            how it is earned or awarded.
         </p>
 
         <label class="badge-search">
@@ -80,7 +77,7 @@
             <input
                 type="search"
                 bind:value={search}
-                placeholder="e.g. featured, translator, PenguinJam…"
+                placeholder="e.g. featured, translator, verified…"
                 aria-label="Search badges"
             />
         </label>
@@ -105,9 +102,6 @@
                             height="48"
                         />
                         <h3>{badgeName(badge)}</h3>
-                        {#if badge.legacy}
-                            <span class="legacy-tag">Legacy · no longer earnable</span>
-                        {/if}
                         <p>{badge.description}</p>
                         {#if badge.how}
                             <p class="how"><strong>How:</strong> {badge.how}</p>
@@ -201,16 +195,6 @@
     .badge-card .how {
         opacity: 0.85;
     }
-    .legacy-tag {
-        display: inline-block;
-        padding: 1px 8px;
-        border-radius: 999px;
-        background: rgba(0, 0, 0, 0.12);
-        font-size: 0.72rem;
-        font-weight: bold;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-    }
 
     :global(body.dark-mode) {
         color: white;
@@ -220,9 +204,6 @@
     }
     :global(body.dark-mode) .badge-card {
         border-color: rgba(255, 255, 255, 0.25);
-    }
-    :global(body.dark-mode) .legacy-tag {
-        background: rgba(255, 255, 255, 0.18);
     }
     :global(body.dark-mode) .badge-search input {
         background: transparent;

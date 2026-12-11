@@ -12,16 +12,16 @@
     export let showLabel = true;
 
     $: info = badgeInfo(badge);
-    $: name =
-        TranslationHandler.text(`profile.badge.${badge}`, currentLang) ||
-        TranslationHandler.text(`profile.badge.${badge}`, "en") ||
-        info.name;
-    $: tooltip = info.description ? `${name} — ${info.description}` : name;
-    $: ariaLabel = info.legacy
-        ? `${name} (legacy badge). ${info.description} See all badges.`
-        : `${name}. ${info.description} See all badges.`;
+    $: name = info
+        ? TranslationHandler.text(`profile.badge.${badge}`, currentLang) ||
+          TranslationHandler.text(`profile.badge.${badge}`, "en") ||
+          info.name
+        : "";
+    $: tooltip = info && info.description ? `${name} — ${info.description}` : name;
+    $: ariaLabel = info ? `${name}. ${info.description} See all badges.` : "";
 </script>
 
+{#if info}
 <a
     class="badge"
     href={`/badges#badge-${badge}`}
@@ -34,15 +34,13 @@
     {/if}
     <span class="badge-info" aria-hidden="true">
         <strong>{name}</strong>
-        {#if info.legacy}
-            <span class="badge-legacy">Legacy badge</span>
-        {/if}
         <span>{info.description}</span>
         {#if info.how}
             <span class="badge-how">{info.how}</span>
         {/if}
     </span>
 </a>
+{/if}
 
 <style>
     .badge {
@@ -102,16 +100,6 @@
     .badge:hover .badge-info,
     .badge:focus-visible .badge-info {
         display: flex;
-    }
-    .badge-legacy {
-        align-self: flex-start;
-        padding: 0 6px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.2);
-        font-size: 10px;
-        font-weight: bold;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
     }
     .badge-how {
         opacity: 0.85;

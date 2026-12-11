@@ -14,6 +14,7 @@
 
     // Static values
     import ProfileBadges from "../../resources/badges.js";
+    import { rankOfUser } from "../../resources/ranks.js";
 
     // Components
     import NavigationBar from "$lib/NavigationBar/NavigationBar.svelte";
@@ -1498,31 +1499,10 @@
                                         />
                                     </div>
                                     <p class="small" style="margin-block:4px">
-                                        {#if fullProfile.admin === true}
-                                            <LocalizedText
-                                                text="King Kookaburra"
-                                                key="profile.ranking.admin"
-                                                lang={currentLang}
-                                            />
-                                        {:else if fullProfile.approver === true}
-                                            <LocalizedText
-                                                text="Guard Kookaburra"
-                                                key="profile.ranking.mod"
-                                                lang={currentLang}
-                                            />
-                                        {:else if fullProfile.rank === 1}
-                                            <LocalizedText
-                                                text="Kookaburra"
-                                                key="profile.ranking.ranked"
-                                                lang={currentLang}
-                                            />
-                                        {:else}
-                                            <LocalizedText
-                                                text="Newborn Kookaburra"
-                                                key="profile.ranking.new"
-                                                lang={currentLang}
-                                            />
-                                        {/if}
+                                        <strong>{rankOfUser(fullProfile).name}</strong>
+                                        <span style="display:block;opacity:.75;font-size:.72em;font-weight:normal;line-height:1.35;margin-top:2px">
+                                            {rankOfUser(fullProfile).meaning}
+                                        </span>
                                         {#if loggedIn && String(user).toLowerCase() === String(loggedInUser).toLowerCase() && fullProfile.rank === 0}
                                             {#if !fullProfile.canrankup}
                                                 <span

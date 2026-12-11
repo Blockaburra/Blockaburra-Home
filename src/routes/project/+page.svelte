@@ -12,11 +12,23 @@
     let commentText = "";
     let username = "";
     let busy = false;
+    let me = null; // signed-in user (for the delete button)
+    $: canDelete = Boolean(project && me && (
+        me.username === project.author.username ||
+        me.admin === true ||
+        (me.permissions || []).includes("delete_projects")
+    ));
 
     async function load() {
         const params = new URLSearchParams(location.search);
         id = params.get("id") || "";
         username = localStorage.getItem("username") || "";
+        const token = localStorage.getItem("token") || "";
+        if (token) {
+            fetch(`${PUBLIC_API_URL}/api/v1/users/userfromcode`, {
+                headers: { Authorization: `Bearer ${token}` },
+            }).then((r) => r.json()).then((j) => { if (!j.error) me = j; }).catch(() => {});
+        }
         if (!id) { error = "No project ID given."; return; }
         try {
             project = await ProjectApi.getProjectMeta(id);
@@ -48,6 +60,28 @@
             URL.revokeObjectURL(a.href);
         } catch (e) { alert("Download failed: " + e); }
         busy = false;
+    }
+    async function deleteProject() {
+        if (!project || !canDelete) return;
+        const ownerNote = me.username === project.author.username
+            ? "This permanently deletes your project, its files and its comments."
+            : `This permanently deletes ${project.author.username}'s project, its files and its comments. Staff deletions are audit-logged.`;
+        if (!confirm(`Delete "${project.title}"? ${ownerNote} This cannot be undone.`)) return;
+        busy = true;
+        try {
+            const res = await fetch(`${PUBLIC_API_URL}/api/v1/projects/hardDeleteProject`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+                },
+                body: JSON.stringify({ projectID: project.id }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.message || data.error || `Request failed (${res.status})`);
+            alert("Project deleted.");
+            location.href = me.username === project.author.username ? "/mystuff" : "/search";
+        } catch (e) { alert("Could not delete project: " + e.message); busy = false; }
     }
     async function postComment() {
         if (!commentText.trim()) return;
@@ -101,6 +135,9 @@
                 <button disabled={busy} on:click={download}>Download project</button>
                 <a href={`/search?q=remixes:${project.id}`}>See remixes</a>
                 <a href={`/report?type=project&id=${project.id}`}>Report</a>
+                {#if canDelete}
+                    <button class="danger" disabled={busy} on:click={deleteProject}>Delete project</button>
+                {/if}
             </div>
             <p class="hint">Remix opens the project in the editor; press Remix there and your copy autosaves privately to your account, credited as a remix of this project. Press Share in the editor when you want everyone to see it.</p>
 
@@ -140,4 +177,5 @@
     .comment-form input { flex: 1; padding: 8px; }
     .hint { opacity: .75; font-size: .9em; }
     .small { font-size: .85em; }
+    .danger { color: #b91c1c; font-weight: bold; }
 </style>

@@ -431,7 +431,7 @@
     <p style="width: 100%; text-align: center;">
         <i>
             <LocalizedText
-                text="Scratch Note: Please don't mention PenguinMod on Scratch, we have different rules compared to Scratch! 😅"
+                text="Scratch Note: Please don't mention Blockaburra on Scratch, we have different rules compared to Scratch! 😅"
                 key="home.scratchnote"
                 lang={currentLang}
             />
@@ -445,14 +445,14 @@
                     "home.sections.whatsnew",
                     currentLang,
                 )}
-                seemore={`https://discord.com/channels/1033551490331197462/1038252360184643674`}
+                seemore={`https://github.com/Blockaburra`}
             >
                 <div class="category-content">
                     {#if updates.length > 0}
                         {#each updates as update}
                             <UserDisplay
-                                link={`https://discord.com/channels/1033551490331197462/1038252360184643674`}
-                                userLink={`https://discord.com/channels/1033551490331197462/1038252360184643674`}
+                                link={`https://github.com/Blockaburra`}
+                                userLink={`https://github.com/Blockaburra`}
                                 text={update.cleanContent}
                                 author={update.authorName}
                                 image={update.authorImage}
@@ -637,14 +637,14 @@
                     "home.sections.whatsnew",
                     currentLang,
                 )}
-                seemore={`https://discord.com/channels/1033551490331197462/1038252360184643674`}
+                seemore={`https://github.com/Blockaburra`}
             >
                 <div class="category-content">
                     {#if updates.length > 0}
                         {#each updates as update}
                             <UserDisplay
-                                link={`https://discord.com/channels/1033551490331197462/1038252360184643674`}
-                                userLink={`https://discord.com/channels/1033551490331197462/1038252360184643674`}
+                                link={`https://github.com/Blockaburra`}
+                                userLink={`https://github.com/Blockaburra`}
                                 text={update.cleanContent}
                                 author={update.authorName}
                                 image={update.authorImage}
@@ -1055,22 +1055,9 @@
 
     <div class="footer">
         <p>
-            <LocalizedText
-                text="Blockaburra is an open-source fork of PenguinMod. It is not endorsed by or affiliated with PenguinMod, Scratch, TurboWarp, the Scratch Team, or the Scratch Foundation."
-                key="home.footer.notaffiliated"
-                lang={currentLang}
-            />
+            Blockaburra is not affiliated with PenguinMod, Scratch, TurboWarp, the Scratch Team, or the Scratch Foundation.
             <br />
-            <LocalizedText
-                text="Scratch is a project of the Scratch Foundation. It is available for free."
-                key="home.footer.notaffiliated2"
-                lang={currentLang}
-                html={true}
-                replace={{
-                    "{{LINK}}":
-                        "<a href='https://scratch.org/'>https://scratch.org/</a>",
-                }}
-            />
+            <a href="https://scratch.mit.edu">Scratch</a> is a product of the Scratch Foundation.
         </p>
         <div class="footer-list">
             <div class="footer-section">
@@ -1128,11 +1115,6 @@
                         lang={currentLang}
                     />
                 </a>
-                <a
-                    target="_blank"
-                    href={`https://penguinmod.com/redirect?t=${encodeURIComponent(btoa(LINK.discord))}`}
-                    >Discord</a
-                >
             </div>
             <div class="footer-section">
                 <p>

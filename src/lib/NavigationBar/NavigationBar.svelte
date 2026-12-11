@@ -397,28 +397,6 @@
             "Search for projects...",
         )}
     />
-    <!-- <BarButton
-		highlighted="true"
-		link={LINK.discord}
-		noredirect="true"
-		classActor={"discordButton"}
-	>
-		<div class="discord-button-text">
-			<LocalizedText
-				text="Discord"
-				key="navigation.discord"
-				lang={currentLang}
-			/>
-		</div>
-		<div class="discord-button-icon">
-			<img src="/discord_white.png" alt="Discord" />
-		</div>
-	</BarButton> -->
-    <!-- <BarPage
-		link={LINK.discord}
-		label="<img src='/discord_white.png' width='25' alt='Discord'>"
-		style="padding:0.5rem"
-	/> -->
     {#if loggedIn === true}
         <BarPage
             link="/messages"

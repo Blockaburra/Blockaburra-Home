@@ -197,6 +197,11 @@ class Authentication {
         return {
             isAdmin: j.admin,
             isApprover: j.approver,
+            // Granular permissions (batch 2): panelAccess is true when the
+            // user holds any panel permission, even if not admin/mod.
+            permissions: j.permissions || [],
+            panelAccess: j.panelAccess ?? Boolean(j.admin || j.approver),
+            mustChangePassword: Boolean(j.mustChangePassword),
             ...j,
         };
     }

@@ -41,6 +41,7 @@
     let loggedIn = null;
     let isAdmin = false;
     let isApprover = false;
+    let panelAccess = false;
     let accountUsername = "";
     let messageCount = 0;
     let canRankUp = false;
@@ -58,6 +59,7 @@
             loggedIn = false;
             isAdmin = false;
             isApprover = false;
+            panelAccess = false;
             canRankUp = false;
             messageCount = 0;
             return;
@@ -67,6 +69,8 @@
                 ({
                     isAdmin: isAdminn,
                     isApprover: isApproverr,
+                    panelAccess: panelAccesss,
+                    mustChangePassword,
                     countryEntered,
                     birthdayEntered,
                 }) => {
@@ -74,6 +78,12 @@
                     accountUsername = username;
                     isAdmin = isAdminn;
                     isApprover = isApproverr;
+                    panelAccess = Boolean(panelAccesss || isAdminn || isApproverr);
+                    // Admin-set temporary password: change it before anything else.
+                    if (mustChangePassword && location.pathname !== "/changepassword") {
+                        location.href = "/changepassword";
+                        return;
+                    }
                     ProjectClient.setUsername(username);
                     ProjectClient.setToken(token);
                     ProjectClient.setAdmin(isAdminn);
@@ -113,6 +123,7 @@
                 loggedIn = false;
                 isAdmin = false;
                 isApprover = false;
+                panelAccess = false;
                 canRankUp = false;
                 messageCount = 0;
             });
@@ -348,9 +359,9 @@
             />
         </button>
     </a>
-    {#if isAdmin || isApprover}
+    {#if panelAccess}
         <a href="/panel">
-            <button>Panel (admin/mod)</button>
+            <button>Panel</button>
         </a>
     {/if}
     <a href="/settings">
@@ -440,7 +451,7 @@
             lang={currentLang}
         />
     {/if}
-    {#if (isAdmin || isApprover) && loggedIn}
+    {#if panelAccess && loggedIn}
         <BarPage
             link="/panel"
             label="<img src='/messagesstatic/panel.svg' width='25' alt=''> <span style='color:white;font-weight:bold'>Panel</span>"

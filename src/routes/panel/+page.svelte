@@ -7,6 +7,7 @@
     import LINK from "../../resources/urls.js";
     import ProfileBadges, { badgeInfo } from "../../resources/badges.js";
     import QuickRejectComponent from "./quickRejects.svelte";
+    import ControlCentre from "./ControlCentre.svelte";
     import ProjectApi from "../../resources/projectapi.js";
     import * as FileSaver from "file-saver";
     import JSZip from "jszip";
@@ -171,6 +172,13 @@
     }
     let admin = false;
     let loggedIn = null;
+    // Granular permissions (batch 2): effective permissions from the API.
+    // Sections/actions below are shown only with the matching permission;
+    // the API re-checks every action server-side regardless.
+    let myPermissions = [];
+    let permCatalogue = [];
+    let myPanelUsername = "";
+    $: canPerm = (perm) => myPermissions.includes(perm);
     /** @type {HTMLInputElement} */
     let fileSelector;
     let codeArea;
@@ -272,12 +280,25 @@
         }
 
         Authentication.usernameFromCode(username, token)
-            .then(({ isAdmin, isApprover }) => {
+            .then(({ isAdmin, isApprover, permissions, panelAccess, catalogue }) => {
                 admin = isAdmin;
-                if (!isAdmin && !isApprover) {
+                myPermissions = permissions || [];
+                permCatalogue = catalogue || [];
+                myPanelUsername = username;
+                if (!panelAccess && !isAdmin && !isApprover) {
                     kickOut(false);
                     return;
                 }
+                // Fetch the catalogue + fresh effective permissions.
+                fetch(`${PUBLIC_API_URL}/api/v1/admin/me/permissions`, {
+                    headers: { Authorization: `Bearer ${token}` },
+                })
+                    .then((r) => r.json())
+                    .then((data) => {
+                        if (Array.isArray(data.permissions)) myPermissions = data.permissions;
+                        if (Array.isArray(data.catalogue)) permCatalogue = data.catalogue;
+                    })
+                    .catch(() => {});
                 ProjectClient.setUsername(username);
                 ProjectClient.setToken(token);
 
@@ -288,7 +309,7 @@
                 linkedState = new URLSearchParams(
                     location.hash.slice(firstAnd + 1),
                 );
-                tab = location.hash.slice(1, firstAnd) || "projects";
+                tab = location.hash.slice(1, firstAnd) || "control";
 
                 selectedUsername = linkedState.get("username");
                 selectedProjectRef = linkedState.get("project");
@@ -812,37 +833,54 @@
 
     <div class="panel-header">
         <h1>Blockaburra Panel</h1>
-        <p>Admin &amp; mod tools. Pick a section below — changes here affect the live site, so double-check before publishing or banning.</p>
+        <p>Admin &amp; mod tools. You only see the sections your permissions allow — changes here affect the live site, so double-check before publishing or banning.</p>
     </div>
     <div class="section-category-toggles">
         <div class="category-toggle-section">
+            <button active={tab === "control"} on:click={() => (tab = "control")}>
+                🦘 Control Centre
+            </button>
+            {#if canPerm("manage_content")}
             <button active={tab === "content"} on:click={() => (tab = "content")}>
                 📣 Announcements &amp; News
             </button>
+            {/if}
+            {#if canPerm("view_reports") || canPerm("feature_projects") || canPerm("delete_projects")}
             <button
                 active={tab === "projects"}
                 on:click={() => (tab = "projects")}
             >
                 Projects &amp; reports
             </button>
+            {/if}
+            {#if canPerm("view_reports")}
             <button
                 active={tab === "messages"}
                 on:click={() => (tab = "messages")}
             >
                 Messages
             </button>
+            {/if}
+            {#if canPerm("view_users")}
             <button active={tab === "users"} on:click={() => (tab = "users")}>
                 Users, bans &amp; badges
             </button>
+            {/if}
+            {#if canPerm("site_settings") || canPerm("view_error_log") || canPerm("export_data")}
             <button active={tab === "misc"} on:click={() => (tab = "misc")}>
                 Site tools &amp; errors
             </button>
+            {/if}
         </div>
     </div>
-    {#if tab === "content"}
+    {#if tab === "control"}
+        <ControlCentre permissions={myPermissions} catalogue={permCatalogue}
+            myUsername={myPanelUsername} isAdmin={admin} />
+    {/if}
+    {#if tab === "content" && canPerm("manage_content")}
         <div class="content-manager">
             <h2>Announcements &amp; News</h2>
-            <p class="panel-help">Write the homepage banner, Blockaburra News, Recent changes and What's New here. Only admins and mods can do this.</p>
+            <p class="panel-help">Write the homepage banner, Blockaburra News, Recent changes and What's New here. Only people with the “Manage announcements &amp; news” permission can do this.</p>
             <div class="content-kind-row" role="tablist" aria-label="Content type">
                 {#each contentKinds as kind}
                     <button
@@ -916,7 +954,7 @@
             {/if}
         </div>
     {/if}
-    {#if tab === "projects"}
+    {#if tab === "projects" && (canPerm("view_reports") || canPerm("feature_projects") || canPerm("delete_projects"))}
         <div class="projects-control">
             <div class="card-chunk" style="grid-column: 1;">
                 <strong>Reported projects</strong>
@@ -1650,7 +1688,7 @@
                 {/if}
             </div>
         </div>
-    {:else if tab === "messages"}
+    {:else if tab === "messages" && canPerm("view_reports")}
         <div class="card-chunk">
             <div class="inputs-inline">
                 <input
@@ -1928,7 +1966,7 @@
                 </div>
             </div>
         </div>
-    {:else if tab === "users"}
+    {:else if tab === "users" && canPerm("view_users")}
         <div class="projects-control">
             <div class="card-chunk" style="grid-column: 1;">
                 {#if !userReportsLoaded}
@@ -3050,7 +3088,7 @@
                 </div>
             </div>
         </div>
-    {:else if tab === "misc"}
+    {:else if tab === "misc" && (canPerm("site_settings") || canPerm("view_error_log") || canPerm("export_data"))}
         <div class="projects-control">
             <div class="card-chunk" style="grid-column: 1;">
                 <Stats stats_data={serverStats} render={true}></Stats>

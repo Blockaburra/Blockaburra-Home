@@ -158,20 +158,20 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Login</title>
-    <meta name="title" content="PenguinMod - Login" />
-    <meta property="og:title" content="PenguinMod - Login" />
-    <meta property="twitter:title" content="PenguinMod - Login" />
+    <title>Blockaburra - Login</title>
+    <meta name="title" content="Blockaburra - Login" />
+    <meta property="og:title" content="Blockaburra - Login" />
+    <meta property="twitter:title" content="Blockaburra - Login" />
     <meta
         name="description"
-        content="Login for PenguinMod to start sharing your projects!"
+        content="Login for Blockaburra to start sharing your projects!"
     />
     <meta
         property="twitter:description"
-        content="Login for PenguinMod to start sharing your projects!"
+        content="Login for Blockaburra to start sharing your projects!"
     />
-    <meta property="og:url" content="https://penguinmod.com/signin" />
-    <meta property="twitter:url" content="https://penguinmod.com/signin" />
+    <meta property="og:url" content="https://blockaburra.pages.dev/signin" />
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/signin" />
 </svelte:head>
 
 {#if !embed}
@@ -185,7 +185,7 @@
     {#if !apiOnlineChecking && apiOnlineResponding}
         <main>
             <img src="/blockaburra-logo.svg" alt="Profiles" />
-            <h1 style="margin-block:4px">PenguinMod</h1>
+            <h1 style="margin-block:4px">Blockaburra</h1>
             <p>
                 <LocalizedText
                     text="Login with your personal account"
@@ -193,19 +193,6 @@
                     lang={currentLang}
                 />
             </p>
-
-            <div class="old-accounts-warning">
-                {@html generateMarkdown(`${TranslationHandler.textSafe(
-                    "login.linkto.oldaccounts2025.line1",
-                    currentLang,
-                    "Due to server issues, accounts & projects created from November 2024 to January 2025 have been deleted.",
-                )}
-                ${TranslationHandler.textSafe(
-                    "login.linkto.oldaccounts2025.line2",
-                    currentLang,
-                    "Check the post [here](https://penguinmod.com/devposts/3-18-2025-shutdown-incident) for more information.",
-                )}`)}
-            </div>
 
             <button class="gsi-material-button" on:click={googleOAuth}>
                 <div class="gsi-material-button-state"></div>

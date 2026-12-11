@@ -336,6 +336,9 @@
             {/if}
         </button>
     </a>
+    <a href="/communities">
+        <button>Communities</button>
+    </a>
     <a href="/mystuff">
         <button>
             <LocalizedText
@@ -392,6 +395,11 @@
                 key="navigation.create"
                 lang={currentLang}
             />
+        </BarPage>
+    </div>
+    <div class="only-non-launcher">
+        <BarPage link="/communities">
+            Communities
         </BarPage>
     </div>
     <div class="only-launcher">

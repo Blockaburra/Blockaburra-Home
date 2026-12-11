@@ -364,7 +364,7 @@
     style={isAprilFirst ? `background-color: ${randomColor} !important` : ""}
 >
     <a class="logo" href="/">
-        <img class="logo-image" src="/navicon.png" alt="PenguinMod" />
+        <img class="logo-image" src="/blockaburra-logo.svg" alt="Blockaburra" />
     </a>
     <div style="margin-right: 12px;" />
     <div class="logo-launcher-margin" />
@@ -499,10 +499,10 @@
 
 <style>
     :root {
-        --penguinmod-color: #00c3ff;
+        --penguinmod-color: #0e7c86;
     }
     :global(body.dark-mode) {
-        --penguinmod-color: #009ccc;
+        --penguinmod-color: #0a5c66;
     }
 
     .bar {
@@ -510,7 +510,8 @@
         width: 100%;
         left: 0px;
         top: 0px;
-        background: var(--penguinmod-color);
+        background: linear-gradient(90deg,#0a5c66,var(--penguinmod-color) 55%,#3d9970 130%);
+        box-shadow: 0 2px 0 rgba(224,138,46,.85), 0 6px 18px rgba(20,60,60,.25);
         height: 3rem;
         color: white;
         display: flex;

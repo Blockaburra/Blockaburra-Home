@@ -327,17 +327,17 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Home</title>
-    <meta name="title" content="PenguinMod - Home" />
-    <meta property="og:title" content="PenguinMod - Home" />
-    <meta property="twitter:title" content="PenguinMod - Home" />
+    <title>Blockaburra - Home</title>
+    <meta name="title" content="Blockaburra - Home" />
+    <meta property="og:title" content="Blockaburra - Home" />
+    <meta property="twitter:title" content="Blockaburra - Home" />
     <meta
         name="description"
-        content="The area where featured projects and community stuff & info is shown."
+        content="Blockaburra is a free, Aussie-flavoured visual coding community. Make projects with blocks, share them, and remix with mates."
     />
     <meta
         property="twitter:description"
-        content="The area where featured projects and community stuff & info is shown."
+        content="Blockaburra is a free, Aussie-flavoured visual coding community. Make projects with blocks, share them, and remix with mates."
     />
     <meta property="og:url" content="https://penguinmod.com/" />
     <meta property="twitter:url" content="https://penguinmod.com/" />
@@ -354,7 +354,7 @@
 
     <Alert
         onlyShowID={"donatee:_3"}
-        text={"PenguinMod is a free-to-use visual coding website. Your support can help us keep the website working!"}
+        text={"Blockaburra is a free-to-use visual coding website. Your support can help us keep the website working!"}
         textBreakup={true}
         textColor={"white"}
         hasImage={true}
@@ -428,7 +428,7 @@
             {:else}
                 <img
                     src="/penguins/frontpage.svg"
-                    alt="PenguinMod"
+                    alt="Blockaburra"
                     style="margin-right: 8rem;"
                 />
             {/if}
@@ -1139,7 +1139,7 @@
     <div class="footer">
         <p>
             <LocalizedText
-                text="PenguinMod is not affiliated with Scratch, TurboWarp, the Scratch Team, or the Scratch Foundation."
+                text="Blockaburra is an open-source fork of PenguinMod. It is not endorsed by or affiliated with PenguinMod, Scratch, TurboWarp, the Scratch Team, or the Scratch Foundation."
                 key="home.footer.notaffiliated"
                 lang={currentLang}
             />
@@ -1269,7 +1269,7 @@
                         lang={currentLang}
                     />
                 </p>
-                <a href={"/support"}>PenguinMod</a>
+                <a href={"/support"}>Blockaburra</a>
                 <a target="_blank" href={LINK.donate.scratch}>Scratch</a>
             </div>
         </div>

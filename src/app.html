@@ -3,12 +3,12 @@
 	<head>
 		<meta charset="utf-8" />
 		
-		<meta property="theme-color" content="#51D3F4">
+		<meta property="theme-color" content="#0e7c86">
 		<meta property="og:type" content="website">
-		<meta property="og:image" content="https://penguinmod.com/favicon.ico">
-		<meta property="twitter:image" content="https://penguinmod.com/favicon.ico">
+		<meta property="og:image" content="/blockaburra-logo.svg">
+		<meta property="twitter:image" content="/blockaburra-logo.svg">
 
-		<link rel="icon" href="https://penguinmod.com/favicon.ico" />
+		<link rel="icon" href="/blockaburra-logo.svg" />
 		<meta name="viewport" content="width=device-width" />
 
 		<!-- Google tag (gtag.js) -->
@@ -59,6 +59,14 @@
     		.donate-card-html h1 {
     		    font-size: 48px;
     		}
+
+		/* Blockaburra theme: warm Aussie bush, organic Scratch-like shapes */
+		:root{--blockaburra-teal:#0e7c86;--blockaburra-ochre:#e08a2e;--blockaburra-cream:#fff6e8;--blockaburra-eucalypt:#5d8a66}
+		body{background-color:var(--blockaburra-cream);background-image:radial-gradient(ellipse 420px 180px at 8% -40px,rgba(224,138,46,.28),transparent 70%),radial-gradient(ellipse 520px 220px at 96% 6%,rgba(14,124,134,.22),transparent 70%),radial-gradient(ellipse 380px 200px at 85% 92%,rgba(93,138,102,.20),transparent 70%),url('/blockaburra-bg.svg');background-attachment:fixed;background-size:auto,auto,auto,520px 520px}
+		body.dark-mode{background-color:#14201f;background-image:radial-gradient(ellipse 420px 180px at 8% -40px,rgba(224,138,46,.18),transparent 70%),radial-gradient(ellipse 520px 220px at 96% 6%,rgba(14,124,134,.30),transparent 70%),url('/blockaburra-bg.svg');background-attachment:fixed;background-size:auto,auto,520px 520px}
+		::selection{background:var(--blockaburra-ochre);color:#fff}
+		a{color:var(--blockaburra-teal)}
+		button{border-radius:12px}
 		</style>
 	</head>
 	<body data-sveltekit-preload-data="hover" id="PAGE_BODY">

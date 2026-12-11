@@ -184,7 +184,7 @@
 
     {#if !apiOnlineChecking && apiOnlineResponding}
         <main>
-            <img src="/blockaburra-logo.svg" alt="Profiles" />
+            <img src="/blockaburra-logo.svg" alt="Blockaburra logo" />
             <h1 style="margin-block:4px">Blockaburra</h1>
             <p>
                 <LocalizedText
@@ -418,7 +418,7 @@
         <main>
             <img
                 src="/blockaburra-logo.svg"
-                alt="Server Penguin"
+                alt="Blockaburra logo"
                 style="width: 15rem"
             />
             <p>

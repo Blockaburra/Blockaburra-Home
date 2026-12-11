@@ -483,17 +483,12 @@
 
     {#if !apiOnlineChecking && apiOnlineResponding}
         <main>
-            <div class="profile-section">
-                <img
-                    src="/account/profile_sheet.png"
-                    alt="Profiles"
-                    title={TranslationHandler.textSafe(
-                        "signup.profilewheel",
-                        currentLang,
-                        "Feel free to draw your own profile picture to get ready for your new account!",
-                    )}
-                />
-            </div>
+            <img
+                src="/blockaburra-logo.svg"
+                alt="Blockaburra logo"
+                width="96"
+                height="96"
+            />
             <h1 style="margin-block:4px">Blockaburra</h1>
             <p>
                 <LocalizedText
@@ -835,7 +830,7 @@
         <main>
             <img
                 src="/blockaburra-logo.svg"
-                alt="Server Penguin"
+                alt="Blockaburra logo"
                 style="width: 15rem"
             />
             <p>

@@ -120,7 +120,7 @@
             </p>
             <p>
                 If you are a company, individual, etc. and you believe your copyright has been violated,
-                please view contact methods here: <a href="https://github.com/Blockaburra/PenguinMod-Home/issues">Contact Us</a>
+                please view contact methods here: <a href="https://github.com/Blockaburra/Blockaburra-Home/issues">Contact Us</a>
             </p>
 
             <h2>Advertisements</h2>
@@ -174,7 +174,7 @@
 
             <h2>Contact</h2>
 
-            <p>Contact us via <a href="https://github.com/Blockaburra/PenguinMod-Home/issues">GitHub issues</a></p>
+            <p>Contact us via <a href="https://github.com/Blockaburra/Blockaburra-Home/issues">GitHub issues</a></p>
             <p>Blockaburra is an open-source fork of PenguinMod; thanks to the PenguinMod team for the original project.</p>
 
             <div style="width: 100%; height: 32px;"></div>
@@ -183,7 +183,7 @@
                 <a href="/privacy">Privacy Policy</a>
             </p>
             <p>
-                <a href="https://github.com/Blockaburra/PenguinMod-Home/issues">Contact Us</a>
+                <a href="https://github.com/Blockaburra/Blockaburra-Home/issues">Contact Us</a>
             </p>
 
             <div style="width: 100%; height: 32px;"></div>

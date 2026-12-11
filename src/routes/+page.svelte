@@ -1107,7 +1107,7 @@
                 </p>
                 <a
                     target="_blank"
-                    href={"https://github.com/Blockaburra/PenguinMod-Home/issues"}
+                    href={"https://github.com/Blockaburra/Blockaburra-Home/issues"}
                 >
                     <LocalizedText
                         text="Report an issue"
@@ -1145,7 +1145,7 @@
                         lang={currentLang}
                     />
                 </a>
-                <a target="_blank" href={"https://github.com/Blockaburra/PenguinMod-Home/issues"}>
+                <a target="_blank" href={"https://github.com/Blockaburra/Blockaburra-Home/issues"}>
                     <LocalizedText
                         text="Contact Us"
                         key="home.footer.sections.info.contact"

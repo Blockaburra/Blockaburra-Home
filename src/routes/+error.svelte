@@ -50,13 +50,13 @@
             case 504:
             case 507:
             case 508:
-                return `/errors/${status}.png`;
+                return "/blockaburra-logo.svg";
             case 400:
-                return "/vr/warning.png";
+                return "/blockaburra-logo.svg";
             case 500:
-                return "/penguins/server.svg";
+                return "/blockaburra-logo.svg";
             default:
-                return "/penguins/confused.svg";
+                return "/blockaburra-logo.svg";
         }
     };
     const getTranslatedError = (status, currentLang) => {
@@ -68,14 +68,14 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - {pageStatus}</title>
-    <meta name="title" content="PenguinMod - Home" />
-    <meta property="og:title" content="PenguinMod - Home" />
-    <meta property="twitter:title" content="PenguinMod - Home">
+    <title>Blockaburra - {pageStatus}</title>
+    <meta name="title" content="Blockaburra - Home" />
+    <meta property="og:title" content="Blockaburra - Home" />
+    <meta property="twitter:title" content="Blockaburra - Home">
     <meta name="description" content="The area where featured projects and community stuff & info is shown.">
     <meta property="twitter:description" content="The area where featured projects and community stuff & info is shown.">
-    <meta property="og:url" content="https://penguinmod.com/">
-    <meta property="twitter:url" content="https://penguinmod.com/">
+    <meta property="og:url" content="https://blockaburra.pages.dev/">
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/">
 </svelte:head>
 
 <NavigationBar />

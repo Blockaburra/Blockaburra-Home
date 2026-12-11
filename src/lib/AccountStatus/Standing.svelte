@@ -2,7 +2,7 @@
     import { onMount } from "svelte";
 
     export let username = "";
-    export let image = "/navicon.png";
+    export let image = "/blockaburra-logo.svg";
     export let showname = false;
     export let showpfp = true;
     export let showdeleted = false;

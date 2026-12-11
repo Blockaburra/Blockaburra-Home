@@ -814,7 +814,7 @@
                     >
                         {#if projectsRateLimited}
                             <img
-                                src="/errors/429.svg"
+                                src="/blockaburra-logo.svg"
                                 alt="Ratelimit Error"
                                 style="width: 12rem"
                             />
@@ -827,7 +827,7 @@
                             </p>
                         {:else}
                             <img
-                                src="/penguins/server.svg"
+                                src="/blockaburra-logo.svg"
                                 alt="Server Penguin"
                                 style="width: 15rem"
                             />
@@ -878,7 +878,7 @@
                     >
                         {#if projectsRateLimited}
                             <img
-                                src="/errors/429.svg"
+                                src="/blockaburra-logo.svg"
                                 alt="Ratelimit Error"
                                 style="width: 12rem"
                             />
@@ -891,7 +891,7 @@
                             </p>
                         {:else}
                             <img
-                                src="/penguins/server.svg"
+                                src="/blockaburra-logo.svg"
                                 alt="Server Penguin"
                                 style="width: 15rem"
                             />
@@ -942,7 +942,7 @@
                         >
                             {#if projectsRateLimited}
                                 <img
-                                    src="/errors/429.svg"
+                                    src="/blockaburra-logo.svg"
                                     alt="Ratelimit Error"
                                     style="width: 12rem"
                                 />
@@ -955,7 +955,7 @@
                                 </p>
                             {:else}
                                 <img
-                                    src="/penguins/server.svg"
+                                    src="/blockaburra-logo.svg"
                                     alt="Server Penguin"
                                     style="width: 15rem"
                                 />
@@ -1013,7 +1013,7 @@
                     >
                         {#if projectsRateLimited}
                             <img
-                                src="/errors/429.svg"
+                                src="/blockaburra-logo.svg"
                                 alt="Ratelimit Error"
                                 style="width: 12rem"
                             />
@@ -1026,7 +1026,7 @@
                             </p>
                         {:else}
                             <img
-                                src="/penguins/server.svg"
+                                src="/blockaburra-logo.svg"
                                 alt="Server Penguin"
                                 style="width: 15rem"
                             />

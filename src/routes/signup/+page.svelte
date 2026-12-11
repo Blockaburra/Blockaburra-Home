@@ -834,7 +834,7 @@
     {:else if !apiOnlineChecking && !apiOnlineResponding}
         <main>
             <img
-                src="/penguins/server.svg"
+                src="/blockaburra-logo.svg"
                 alt="Server Penguin"
                 style="width: 15rem"
             />

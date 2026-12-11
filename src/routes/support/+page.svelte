@@ -88,7 +88,7 @@
                 />
             </p>
         </div>
-        <img src="/penguins/donate.svg" alt="Penguin" class="penguin-donate" />
+        <img src="/blockaburra-logo.svg" alt="Blockaburra kookaburra" class="penguin-donate" />
     </div>
 
     <div style="height: 16px;" />
@@ -190,8 +190,8 @@
                     </div>
                     <div class="donation-images">
                         <img
-                            src="/penguins/donating.svg"
-                            alt="Penguins Donating"
+                            src="/blockaburra-logo.svg"
+                            alt="Blockaburra kookaburra"
                         />
                     </div>
                 </div>

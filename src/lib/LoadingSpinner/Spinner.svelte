@@ -7,7 +7,7 @@
     export let enableTips = false;
     export let single = false;
     
-    export let icon = "/loading.png";
+    export let icon = "/blockaburra-logo.svg";
     export let style = "width: 64px; height: 64px;";
 
     let tipId = Math.round(Math.random() * (tips.length - 1));

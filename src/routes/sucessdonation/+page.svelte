@@ -61,7 +61,7 @@
           lang={currentLang}
       />
     </p>
-    <img src="/penguins/cheer.svg" alt="Cheering" class="thank-you" />
+    <img src="/blockaburra-logo.svg" alt="Cheering" class="thank-you" />
     <div class="card">
         <h2 style="text-align:center;">
           <LocalizedText

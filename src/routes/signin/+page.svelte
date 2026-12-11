@@ -184,7 +184,7 @@
 
     {#if !apiOnlineChecking && apiOnlineResponding}
         <main>
-            <img src="/penguins/signin.svg" alt="Profiles" />
+            <img src="/blockaburra-logo.svg" alt="Profiles" />
             <h1 style="margin-block:4px">PenguinMod</h1>
             <p>
                 <LocalizedText
@@ -430,7 +430,7 @@
     {:else if !apiOnlineChecking && !apiOnlineResponding}
         <main>
             <img
-                src="/penguins/server.svg"
+                src="/blockaburra-logo.svg"
                 alt="Server Penguin"
                 style="width: 15rem"
             />

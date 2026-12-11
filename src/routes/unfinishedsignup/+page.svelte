@@ -278,7 +278,7 @@
     {:else}
         <main>
             <img
-                src="/penguins/frontpage.svg"
+                src="/blockaburra-logo.svg"
                 alt="Finish your child's account"
                 style="width:40%"
             />

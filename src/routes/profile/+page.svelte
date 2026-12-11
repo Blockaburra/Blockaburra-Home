@@ -853,7 +853,7 @@
                 />
             </div>
             <div class="scratch-modal-content">
-                <img src="/penguins/rankup.svg" alt="Rank up" />
+                <img src="/blockaburra-logo.svg" alt="Rank up" />
                 <p style="text-align:center;">
                     <LocalizedText
                         text="Let's see if you can become a real penguin!"

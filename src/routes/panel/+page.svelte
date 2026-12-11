@@ -551,14 +551,14 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Admin Panel</title>
+    <title>Blockaburra - Admin Panel</title>
     <meta
         name="robots"
         content="noindex,nofollow,noarchive,nosnippet,noimageindex,nocache,none"
     />
-    <meta name="title" content="PenguinMod - Home" />
-    <meta property="og:title" content="PenguinMod - Home" />
-    <meta property="twitter:title" content="PenguinMod - Home" />
+    <meta name="title" content="Blockaburra - Admin Panel" />
+    <meta property="og:title" content="Blockaburra - Admin Panel" />
+    <meta property="twitter:title" content="Blockaburra - Admin Panel" />
     <meta
         name="description"
         content="The area where featured projects and community stuff & info is shown."
@@ -567,8 +567,8 @@
         property="twitter:description"
         content="The area where featured projects and community stuff & info is shown."
     />
-    <meta property="og:url" content="https://penguinmod.com/" />
-    <meta property="twitter:url" content="https://penguinmod.com/" />
+    <meta property="og:url" content="https://blockaburra.pages.dev/" />
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/" />
 </svelte:head>
 
 <NavigationBar />
@@ -2191,7 +2191,7 @@
                         {#if featuredProjectId && featuredProjectId !== -1}
                             <a
                                 class="featured-project"
-                                href="https://studio.penguinmod.com/#{featuredProjectId}"
+                                href="https://blockaburra-editor.pages.dev/editor#{featuredProjectId}"
                             >
                                 <img
                                     src={`${ProjectApi.OriginApiUrl}/api/v1/projects/getproject?projectID=${featuredProjectId}&requestType=thumbnail`}

@@ -148,14 +148,14 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - My Stuff</title>
-    <meta name="title"                   content="PenguinMod - My Stuff" />
-    <meta property="og:title"            content="PenguinMod - My Stuff" />
-    <meta property="twitter:title"       content="PenguinMod - My Stuff">
+    <title>Blockaburra - My Stuff</title>
+    <meta name="title"                   content="Blockaburra - My Stuff" />
+    <meta property="og:title"            content="Blockaburra - My Stuff" />
+    <meta property="twitter:title"       content="Blockaburra - My Stuff">
     <meta name="description"             content="View your own projects & content.">
     <meta property="twitter:description" content="View your own projects & content.">
-    <meta property="og:url"              content="https://penguinmod.com/mystuff">
-    <meta property="twitter:url"         content="https://penguinmod.com/mystuff">
+    <meta property="og:url"              content="https://blockaburra.pages.dev/mystuff">
+    <meta property="twitter:url"         content="https://blockaburra.pages.dev/mystuff">
 </svelte:head>
 
 <NavigationBar />
@@ -213,7 +213,7 @@
             <div class="login-prompt">
                 <p>
                     <LocalizedText
-                        text="Please log in to view your PenguinMod projects."
+                        text="Please log in to view your Blockaburra projects."
                         key="mystuff.login"
                         lang={currentLang}
                     />

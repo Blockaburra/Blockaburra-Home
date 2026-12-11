@@ -350,17 +350,17 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Settings</title>
-    <meta name="title" content="PenguinMod - Settings" />
-    <meta property="og:title" content="PenguinMod - Settings" />
-    <meta property="twitter:title" content="PenguinMod - Settings" />
+    <title>Blockaburra - Settings</title>
+    <meta name="title" content="Blockaburra - Settings" />
+    <meta property="og:title" content="Blockaburra - Settings" />
+    <meta property="twitter:title" content="Blockaburra - Settings" />
     <meta name="description" content="View your account settings." />
     <meta
         property="twitter:description"
         content="View your account settings."
     />
-    <meta property="og:url" content="https://penguinmod.com/settings" />
-    <meta property="twitter:url" content="https://penguinmod.com/settings" />
+    <meta property="og:url" content="https://blockaburra.pages.dev/settings" />
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/settings" />
 </svelte:head>
 
 <NavigationBar bind:pfpkey={pfpReload} />

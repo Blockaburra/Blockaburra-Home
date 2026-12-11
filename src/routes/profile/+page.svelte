@@ -145,7 +145,7 @@
         "My Favorite",
         "My Favorite Things",
         "What I like",
-        "Why I use PenguinMod",
+        "Why I use Blockaburra",
         "My Life's Work",
         "What I Do",
         "In my spare time...",
@@ -735,7 +735,7 @@
         if (newText.match(regexRules.user)) {
             newText = newText.replace(regexRules.user, function (name) {
                 name = name.replace("@", "");
-                return `<a href="https://penguinmod.com/profile?user=${name}">@${name}</a>`;
+                return `<a href="https://blockaburra.pages.dev/profile?user=${name}">@${name}</a>`;
             });
             textChanged = true;
         }
@@ -818,26 +818,26 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - {user ? user : "Profile"}</title>
-    <meta name="title" content="PenguinMod - {user ? user : 'User Profile'}" />
+    <title>Blockaburra - {user ? user : "Profile"}</title>
+    <meta name="title" content="Blockaburra - {user ? user : 'User Profile'}" />
     <meta
         property="og:title"
-        content="PenguinMod - {user ? user : 'User Profile'}"
+        content="Blockaburra - {user ? user : 'User Profile'}"
     />
     <meta
         property="twitter:title"
-        content="PenguinMod - {user ? user : 'User Profile'}"
+        content="Blockaburra - {user ? user : 'User Profile'}"
     />
     <meta
         name="description"
-        content="View {user ? user : 'this user'}'s profile on PenguinMod."
+        content="View {user ? user : 'this user'}'s profile on Blockaburra."
     />
     <meta
         property="twitter:description"
-        content="View {user ? user : 'this user'}'s profile on PenguinMod."
+        content="View {user ? user : 'this user'}'s profile on Blockaburra."
     />
-    <meta property="og:url" content="https://penguinmod.com/profile" />
-    <meta property="twitter:url" content="https://penguinmod.com/profile" />
+    <meta property="og:url" content="https://blockaburra.pages.dev/profile" />
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/profile" />
 </svelte:head>
 
 <NavigationBar />
@@ -856,7 +856,7 @@
                 <img src="/blockaburra-logo.svg" alt="Rank up" />
                 <p style="text-align:center;">
                     <LocalizedText
-                        text="Let's see if you can become a real penguin!"
+                        text="Let's see if you can become a real kookaburra!"
                         key="profile.rankup.message1"
                         lang={currentLang}
                     />
@@ -1500,25 +1500,25 @@
                                     <p class="small" style="margin-block:4px">
                                         {#if fullProfile.admin === true}
                                             <LocalizedText
-                                                text="King Penguin"
+                                                text="King Kookaburra"
                                                 key="profile.ranking.admin"
                                                 lang={currentLang}
                                             />
                                         {:else if fullProfile.approver === true}
                                             <LocalizedText
-                                                text="Guard Penguin"
+                                                text="Guard Kookaburra"
                                                 key="profile.ranking.mod"
                                                 lang={currentLang}
                                             />
                                         {:else if fullProfile.rank === 1}
                                             <LocalizedText
-                                                text="Penguin"
+                                                text="Kookaburra"
                                                 key="profile.ranking.ranked"
                                                 lang={currentLang}
                                             />
                                         {:else}
                                             <LocalizedText
-                                                text="Newborn Penguin"
+                                                text="Newborn Kookaburra"
                                                 key="profile.ranking.new"
                                                 lang={currentLang}
                                             />

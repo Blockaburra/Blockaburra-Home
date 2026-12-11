@@ -705,7 +705,7 @@
                                 ]}
                             {:else}
                                 <LocalizedText
-                                    text="PenguinNews is not translated in your language. Sorry! :("
+                                    text="Blockaburra News is not translated in your language. Sorry! :("
                                     key="home.sections.informational.notranslation"
                                     lang={currentLang}
                                 />
@@ -741,7 +741,7 @@
                     }}
                 >
                     <LocalizedText
-                        text="PenguinNews"
+                        text="Blockaburra News"
                         key="home.sections.informational"
                         lang={currentLang}
                     />
@@ -828,7 +828,7 @@
                         {:else}
                             <img
                                 src="/blockaburra-logo.svg"
-                                alt="Server Penguin"
+                                alt="Blockaburra kookaburra"
                                 style="width: 15rem"
                             />
                             <p>
@@ -892,7 +892,7 @@
                         {:else}
                             <img
                                 src="/blockaburra-logo.svg"
-                                alt="Server Penguin"
+                                alt="Blockaburra kookaburra"
                                 style="width: 15rem"
                             />
                             <p>
@@ -956,7 +956,7 @@
                             {:else}
                                 <img
                                     src="/blockaburra-logo.svg"
-                                    alt="Server Penguin"
+                                    alt="Blockaburra kookaburra"
                                     style="width: 15rem"
                                 />
                                 <p>
@@ -1027,7 +1027,7 @@
                         {:else}
                             <img
                                 src="/blockaburra-logo.svg"
-                                alt="Server Penguin"
+                                alt="Blockaburra kookaburra"
                                 style="width: 15rem"
                             />
                             <p>
@@ -1145,7 +1145,7 @@
                         lang={currentLang}
                     />
                 </a>
-                <a target="_blank" href={LINK.contact}>
+                <a target="_blank" href={"https://github.com/Blockaburra/PenguinMod-Home/issues"}>
                     <LocalizedText
                         text="Contact Us"
                         key="home.footer.sections.info.contact"
@@ -1170,14 +1170,14 @@
         width: 100%;
         padding: 24px 0px 48px;
         border-top: rgba(0, 0, 0, 0.3) 1px solid;
-        background: #00c3ff15;
+        background: rgba(14, 124, 134, 0.08);
         font-weight: bold;
         margin-top: 4px;
         /* border-top-left-radius: 20%; */
         /* border-top-right-radius: 20%; */
     }
     .footer a {
-        color: dodgerblue;
+        color: #0e7c86;
         font-weight: normal;
         margin: 2px 0px;
     }
@@ -1205,6 +1205,7 @@
     }
 
     .main {
+        color: #243b36;
         position: absolute;
         left: 0px;
         top: 0px;
@@ -1243,7 +1244,7 @@
     }
 
     .section-info {
-        background: #00c3ffad;
+        background: linear-gradient(120deg, #0e7c86, #5d8a66);
         height: 24rem;
         color: white;
         display: flex;
@@ -1257,7 +1258,7 @@
         justify-content: space-around;
     }
     .section-links {
-        background: #00c3ff28;
+        background: rgba(14, 124, 134, 0.16);
         color: white;
         display: flex;
         flex-direction: row;
@@ -1295,7 +1296,7 @@
     .section-toggle-button {
         border-radius: 1024px;
         padding: 4px 10px;
-        background: #008cff;
+        background: #0e7c86;
         font-weight: bold;
         font-size: 1em;
         border: 0;
@@ -1305,7 +1306,7 @@
         white-space: nowrap;
     }
     .section-toggle-button[data-active="true"] {
-        background: #003bdd;
+        background: #0a5a61;
     }
 
     .profile-picture {

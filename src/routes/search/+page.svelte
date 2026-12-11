@@ -71,14 +71,14 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Search</title>
-    <meta name="title"                   content="PenguinMod - Search{searchQuery ? ` for ${searchQuery}` : ''}" />
-    <meta property="og:title"            content="PenguinMod - Search{searchQuery ? ` for ${searchQuery}` : ''}" />
-    <meta property="twitter:title"       content="PenguinMod - Search{searchQuery ? ` for ${searchQuery}` : ''}">
-    <meta name="description"             content={searchQuery ? `View things under "${searchQuery}" on PenguinMod.` : 'View some stuff uploaded to PenguinMod under a certain query.'}>
-    <meta property="twitter:description" content={searchQuery ? `View things under "${searchQuery}" on PenguinMod.` : 'View some stuff uploaded to PenguinMod under a certain query.'}>
-    <meta property="og:url"              content="https://penguinmod.com/search">
-    <meta property="twitter:url"         content="https://penguinmod.com/search">
+    <title>Blockaburra - Search</title>
+    <meta name="title"                   content="Blockaburra - Search{searchQuery ? ` for ${searchQuery}` : ''}" />
+    <meta property="og:title"            content="Blockaburra - Search{searchQuery ? ` for ${searchQuery}` : ''}" />
+    <meta property="twitter:title"       content="Blockaburra - Search{searchQuery ? ` for ${searchQuery}` : ''}">
+    <meta name="description"             content={searchQuery ? `View things under "${searchQuery}" on Blockaburra.` : 'View some stuff uploaded to Blockaburra under a certain query.'}>
+    <meta property="twitter:description" content={searchQuery ? `View things under "${searchQuery}" on Blockaburra.` : 'View some stuff uploaded to Blockaburra under a certain query.'}>
+    <meta property="og:url"              content="https://blockaburra.pages.dev/search">
+    <meta property="twitter:url"         content="https://blockaburra.pages.dev/search">
 </svelte:head>
 
 <NavigationBar />
@@ -194,7 +194,7 @@
     }
 
     .section-info {
-        background: #00c3ffad;
+        background: linear-gradient(120deg, #0e7c86, #5d8a66);
         height: 8.5rem;
         color: white;
         display: flex;

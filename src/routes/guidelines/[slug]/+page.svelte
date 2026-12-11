@@ -41,14 +41,14 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Uploading Guidelines</title>
-    <meta name="title"                   content="PenguinMod - Uploading Guidelines" />
-    <meta property="og:title"            content="PenguinMod - Uploading Guidelines" />
-    <meta property="twitter:title"       content="PenguinMod - Uploading Guidelines">
-    <meta name="description"             content="PenguinMod's official rules on uploaded projects">
-    <meta property="twitter:description" content="PenguinMod's official rules on uploaded projects">
-    <meta property="og:url"              content="https://penguinmod.com/guidelines/uploading">
-    <meta property="twitter:url"         content="https://penguinmod.com/guidelines/uploading">
+    <title>Blockaburra - Uploading Guidelines</title>
+    <meta name="title"                   content="Blockaburra - Uploading Guidelines" />
+    <meta property="og:title"            content="Blockaburra - Uploading Guidelines" />
+    <meta property="twitter:title"       content="Blockaburra - Uploading Guidelines">
+    <meta name="description"             content="Blockaburra's official rules on uploaded projects">
+    <meta property="twitter:description" content="Blockaburra's official rules on uploaded projects">
+    <meta property="og:url"              content="https://blockaburra.pages.dev/guidelines/uploading">
+    <meta property="twitter:url"         content="https://blockaburra.pages.dev/guidelines/uploading">
 </svelte:head>
 
 <div class="container">
@@ -74,6 +74,6 @@
         color: rgb(93, 174, 255);
     }
     :global(body.dark-mode) :global(a) {
-        color: dodgerblue;
+        color: #0e7c86;
     }
 </style>

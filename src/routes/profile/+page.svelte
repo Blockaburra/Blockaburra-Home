@@ -1569,6 +1569,9 @@
                                             lang={currentLang}
                                         />
                                     </div>
+                                    <p style="margin:2px 0 4px;font-size:.75em;font-weight:normal;text-align:center;">
+                                        <a href="/badges">What do these badges mean?</a>
+                                    </p>
                                     <div class="user-badge-container">
                                         <div class="user-badges">
                                             {#each badges as badge, idx}

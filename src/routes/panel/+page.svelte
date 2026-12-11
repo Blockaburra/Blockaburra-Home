@@ -5,7 +5,7 @@
     import { PUBLIC_API_URL, PUBLIC_STUDIO_URL } from "$env/static/public";
     import Authentication from "../../resources/authentication.js";
     import LINK from "../../resources/urls.js";
-    import ProfileBadges from "../../resources/badges.js";
+    import ProfileBadges, { badgeInfo } from "../../resources/badges.js";
     import QuickRejectComponent from "./quickRejects.svelte";
     import ProjectApi from "../../resources/projectapi.js";
     import * as FileSaver from "file-saver";
@@ -31,6 +31,18 @@
     import LocalizedText from "$lib/LocalizedText/Node.svelte";
     import TranslationHandler from "../../resources/translations.js";
     import Language from "../../resources/language.js";
+
+    // Badge labels/descriptions come from the shared catalogue in
+    // resources/badges.js (same data as profiles and the /badges page).
+    const badgeName = (badge, lang = currentLang) =>
+        TranslationHandler.text(`profile.badge.${badge}`, lang) ||
+        TranslationHandler.text(`profile.badge.${badge}`, "en") ||
+        badgeInfo(badge).name;
+    const badgeTitle = (badge, lang = currentLang) => {
+        const info = badgeInfo(badge);
+        const legacy = info.legacy ? " (legacy badge, no longer earnable)" : "";
+        return `${badgeName(badge, lang)}${legacy} — ${info.description}${info.how ? " " + info.how : ""}`;
+    };
 
     function unixToDisplayDate(unix) {
         return `${new Date(Number(unix)).toDateString()} at ${new Date(
@@ -2200,7 +2212,9 @@
                             {#each profileBadges as badge, idx}
                                 {#if ProfileBadges[badge]}
                                     <button
-                                        class="permited-user-profile-button"
+                                        class="permited-user-profile-button badge-chip"
+                                        title="Remove badge: {badgeTitle(badge, currentLang)}"
+                                        aria-label="Remove badge: {badgeTitle(badge, currentLang)}"
                                         on:click={() => {
                                             ProjectClient.setUserBadges(
                                                 selectedUsername,
@@ -2225,8 +2239,9 @@
                                         <img
                                             class="profile-badge"
                                             src={`/badges/${ProfileBadges[badge]}.png`}
-                                            alt="Badge"
+                                            alt=""
                                         />
+                                        <span class="badge-chip-label">{badgeName(badge, currentLang)}</span>
                                         <div class="profile-section-image-edit">
                                             <img
                                                 src="/account/remove.svg"
@@ -2261,41 +2276,30 @@
                                     <div class="full-badge-list">
                                         {#each Object.keys(ProfileBadges) as badge}
                                             {#if !profileBadges.includes(badge)}
-                                                <input
-                                                    type="checkbox"
-                                                    class="profile-badge-selector"
-                                                    style="background-image: url('/badges/{ProfileBadges[
-                                                        badge
-                                                    ]}.png')"
-                                                    alt={TranslationHandler.text(
-                                                        `profile.badge.${badge}`,
-                                                        currentLang,
-                                                    ) ||
-                                                        TranslationHandler.text(
-                                                            `profile.badge.${badge}`,
-                                                            "en",
-                                                        )}
-                                                    title={TranslationHandler.text(
-                                                        `profile.badge.${badge}`,
-                                                        currentLang,
-                                                    ) ||
-                                                        TranslationHandler.text(
-                                                            `profile.badge.${badge}`,
-                                                            "en",
-                                                        )}
-                                                    on:change={(e) => {
-                                                        if (e.target.checked)
-                                                            return selectedAddingBadges.push(
-                                                                badge,
-                                                            );
-                                                        selectedAddingBadges =
-                                                            selectedAddingBadges.filter(
-                                                                (toAdd) =>
-                                                                    toAdd !==
+                                                <label class="badge-selector-option" title={badgeTitle(badge, currentLang)}>
+                                                    <input
+                                                        type="checkbox"
+                                                        class="profile-badge-selector"
+                                                        style="background-image: url('/badges/{ProfileBadges[
+                                                            badge
+                                                        ]}.png')"
+                                                        alt={badgeName(badge, currentLang)}
+                                                        title={badgeTitle(badge, currentLang)} aria-label={badgeTitle(badge, currentLang)}
+                                                        on:change={(e) => {
+                                                            if (e.target.checked)
+                                                                return selectedAddingBadges.push(
                                                                     badge,
-                                                            );
-                                                    }}
-                                                />
+                                                                );
+                                                            selectedAddingBadges =
+                                                                selectedAddingBadges.filter(
+                                                                    (toAdd) =>
+                                                                        toAdd !==
+                                                                        badge,
+                                                                );
+                                                        }}
+                                                    />
+                                                    <span class="badge-chip-label">{badgeName(badge, currentLang)}</span>
+                                                </label>
                                             {/if}
                                         {/each}
                                     </div>
@@ -2865,7 +2869,7 @@
                     </div>
                 </div>
                 <div class="misc-member">
-                    <strong>Bulk badges</strong>
+                    <strong>Bulk badges</strong> <a href="/badges" target="_blank" rel="noreferrer">Badge guide</a>
                     <div style="height: 10px"></div>
                     <div class="permited-users-grid">
                         {#each bulkUsernames as user}
@@ -2916,7 +2920,9 @@
                             {#each bulkUserBadges as badge, idx}
                                 {#if ProfileBadges[badge]}
                                     <button
-                                        class="permited-user-profile-button"
+                                        class="permited-user-profile-button badge-chip"
+                                        title="Remove badge: {badgeTitle(badge, currentLang)}"
+                                        aria-label="Remove badge: {badgeTitle(badge, currentLang)}"
                                         on:click={() => {
                                             bulkUserBadges.splice(idx, 1);
                                             bulkUserBadges = bulkUserBadges;
@@ -2925,8 +2931,9 @@
                                         <img
                                             class="profile-badge"
                                             src={`/badges/${ProfileBadges[badge]}.png`}
-                                            alt="Badge"
+                                            alt=""
                                         />
+                                        <span class="badge-chip-label">{badgeName(badge, currentLang)}</span>
                                         <div class="profile-section-image-edit">
                                             <img
                                                 src="/account/remove.svg"
@@ -2962,41 +2969,30 @@
                                     <div class="full-badge-list">
                                         {#each Object.keys(ProfileBadges) as badge}
                                             {#if !bulkUserBadges.includes(badge)}
-                                                <input
-                                                    type="checkbox"
-                                                    class="profile-badge-selector"
-                                                    style="background-image: url('/badges/{ProfileBadges[
-                                                        badge
-                                                    ]}.png')"
-                                                    alt={TranslationHandler.text(
-                                                        `profile.badge.${badge}`,
-                                                        currentLang,
-                                                    ) ||
-                                                        TranslationHandler.text(
-                                                            `profile.badge.${badge}`,
-                                                            "en",
-                                                        )}
-                                                    title={TranslationHandler.text(
-                                                        `profile.badge.${badge}`,
-                                                        currentLang,
-                                                    ) ||
-                                                        TranslationHandler.text(
-                                                            `profile.badge.${badge}`,
-                                                            "en",
-                                                        )}
-                                                    on:change={(e) => {
-                                                        if (e.target.checked)
-                                                            return selectedAddingBadges.push(
-                                                                badge,
-                                                            );
-                                                        selectedAddingBadges =
-                                                            selectedAddingBadges.filter(
-                                                                (toAdd) =>
-                                                                    toAdd !==
+                                                <label class="badge-selector-option" title={badgeTitle(badge, currentLang)}>
+                                                    <input
+                                                        type="checkbox"
+                                                        class="profile-badge-selector"
+                                                        style="background-image: url('/badges/{ProfileBadges[
+                                                            badge
+                                                        ]}.png')"
+                                                        alt={badgeName(badge, currentLang)}
+                                                        title={badgeTitle(badge, currentLang)} aria-label={badgeTitle(badge, currentLang)}
+                                                        on:change={(e) => {
+                                                            if (e.target.checked)
+                                                                return selectedAddingBadges.push(
                                                                     badge,
-                                                            );
-                                                    }}
-                                                />
+                                                                );
+                                                            selectedAddingBadges =
+                                                                selectedAddingBadges.filter(
+                                                                    (toAdd) =>
+                                                                        toAdd !==
+                                                                        badge,
+                                                                );
+                                                        }}
+                                                    />
+                                                    <span class="badge-chip-label">{badgeName(badge, currentLang)}</span>
+                                                </label>
                                             {/if}
                                         {/each}
                                     </div>
@@ -3666,6 +3662,33 @@
         width: 24px;
         height: 24px;
     }
+    .permited-user-profile-button.badge-chip {
+        width: 76px;
+        height: auto;
+        min-height: 48px;
+        overflow: visible;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        vertical-align: top;
+    }
+    .badge-chip-label {
+        display: block;
+        margin-top: 2px;
+        font-size: 10px;
+        line-height: 1.15;
+        text-align: center;
+        overflow-wrap: break-word;
+        max-width: 76px;
+    }
+    .badge-selector-option {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        width: 76px;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
     .full-badge-list {
         overflow-x: scroll;
         display: flex;
@@ -3780,7 +3803,7 @@
         display: flex;
         flex-direction: column;
         flex-wrap: wrap-reverse;
-        height: 128px;
+        min-height: 128px;
         align-items: end;
         justify-content: center;
     }
@@ -3862,6 +3885,9 @@
         flex-grow: 2;
     }
     .badge-group-outlining {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
         margin: 4px;
         background: rgba(0, 0, 0, 0.15);
         border-radius: 6px;

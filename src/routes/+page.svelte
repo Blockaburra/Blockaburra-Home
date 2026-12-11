@@ -1143,6 +1143,13 @@
                         lang={currentLang}
                     />
                 </a>
+                <a href="/badges">
+                    <LocalizedText
+                        text="Badges"
+                        key="profile.badges.title"
+                        lang={currentLang}
+                    />
+                </a>
             </div>
             <div class="footer-section">
                 <p>

@@ -56,6 +56,8 @@
         const token = localStorage.getItem("token");
         if (!token || !username) {
             loggedIn = false;
+            isAdmin = false;
+            isApprover = false;
             canRankUp = false;
             messageCount = 0;
             return;
@@ -109,6 +111,8 @@
             )
             .catch((err) => {
                 loggedIn = false;
+                isAdmin = false;
+                isApprover = false;
                 canRankUp = false;
                 messageCount = 0;
             });
@@ -341,6 +345,11 @@
             />
         </button>
     </a>
+    {#if isAdmin || isApprover}
+        <a href="/panel">
+            <button>Panel (admin/mod)</button>
+        </a>
+    {/if}
     <a href="/settings">
         <button>
             <LocalizedText
@@ -426,7 +435,7 @@
     {#if (isAdmin || isApprover) && loggedIn}
         <BarPage
             link="/panel"
-            label="<img src='/messagesstatic/panel.svg' width='25' alt='Panel'>"
+            label="<img src='/messagesstatic/panel.svg' width='25' alt=''> <span style='color:white;font-weight:bold'>Panel</span>"
             style="padding:0.5rem"
             title="Admin Panel"
         />

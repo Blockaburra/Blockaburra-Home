@@ -1,89 +1,39 @@
 <script>
     /** @type {import('./$types').PageData} */
     export let data;
-
     import { onMount } from "svelte";
-    import { browser } from '$app/environment';
-    import MarkdownIt from "markdown-it";
-    import DevPostsPages from "../../../resources/markdown/devposts/pages";
-
-    const markdownSource = DevPostsPages[data.slug] || "404 Page Not Found";
-    if (markdownSource === '404 Page Not Found' && browser) {
-        location.href = location.origin + '/error?error=404';
-    }
-
-    const md = new MarkdownIt({
-        html: true,
-        linkify: true,
-        breaks: true,
+    import LINK from "../../../resources/urls.js";
+    let post = null;
+    let loaded = false;
+    onMount(async () => {
+        try {
+            const res = await fetch(`${LINK.basicApi}api/v1/content/news`);
+            const items = (await res.json()).items || [];
+            post = items.find((i) => String(i.id) === String(data.slug)) || null;
+        } catch { post = null; }
+        loaded = true;
     });
-
-    md.renderer.rules.fence = function (tokens, idx) {
-        const token = tokens[idx];
-
-        if (token.info === "warning") {
-            return `<div class="guidelines-warning-box">${md.utils.escapeHtml(
-                token.content
-            )}</div>`;
-        }
-
-        // By default markdown-it will use a strange combination of <code> and <pre>; we'd rather it
-        // just use <pre>
-        return `<pre class="language-${md.utils.escapeHtml(
-            token.info
-        )}">${md.utils.escapeHtml(token.content)}</pre>`;
-    };
-
-    const env = {};
-    const tokens = md.parse(markdownSource, env);
-
-    const bodyHTML = md.renderer.render(tokens, md.options, env);
 </script>
 
-<svelte:head>
-    <title>PenguinMod - Developer Post</title>
-    <meta name="title"                   content="PenguinMod - Developer Post" />
-    <meta property="og:title"            content="PenguinMod - Developer Post" />
-    <meta property="twitter:title"       content="PenguinMod - Developer Post" />
-</svelte:head>
+<svelte:head><title>Blockaburra - News</title></svelte:head>
 
 <div class="container">
-    <img
-        src="/devposts/{data.slug}.webp"
-        alt={data.slug}
-        class="event-banner"
-    >
-
-    {@html bodyHTML}
+    {#if !loaded}
+        <p>Loading…</p>
+    {:else if post}
+        <h1>{post.title}</h1>
+        {#if post.image}<img src={post.image} alt={post.title} class="event-banner" />{/if}
+        {#if post.body}<p style="white-space:pre-line">{post.body}</p>{/if}
+        <p><small>by {post.authorName || post.author}</small></p>
+        {#if post.link}<p><a href={post.link}>Read more</a></p>{/if}
+    {:else}
+        <h1>News post not found</h1>
+        <p><a href="/devposts">Back to Blockaburra News</a></p>
+    {/if}
 </div>
 
 <style>
-    .container {
-        margin: 0 20%;
-        width: 60%;
-    }
-    
-    .event-banner {
-        width: 100%;
-        height: 320px;
-        object-fit: cover;
-        margin: 8px 0;
-        border-radius: 8px;
-    }
-    
-    :global(h1),
-    :global(h2) {
-        color: rgb(0, 102, 255);
-    }
-    :global(a) {
-        color: rgb(30, 83, 255);
-    }
-
-    :global(body.dark-mode) :global(h1),
-    :global(body.dark-mode) :global(h2) {
-        color: rgb(93, 174, 255);
-    }
-    :global(body.dark-mode) :global(a) {
-        color: dodgerblue;
-    }
+    .container { margin: 0 auto; width: min(90%, 760px); }
+    .event-banner { width: 100%; max-height: 320px; object-fit: cover; margin: 8px 0; border-radius: 8px; }
+    :global(body.dark-mode) { color: white; }
 </style>

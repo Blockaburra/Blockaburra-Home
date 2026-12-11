@@ -52,6 +52,14 @@
     let ghcommits = [];
     let myFeed = [];
     let updates = [];
+    let broadcasts = [];
+    let newsPosts = [];
+    let newsLoaded = false;
+    let dismissedBroadcasts = [];
+    const dismissBroadcast = (id) => {
+        dismissedBroadcasts = [...dismissedBroadcasts, id];
+        try { localStorage.setItem("dismissedBroadcasts", JSON.stringify(dismissedBroadcasts)); } catch {}
+    };
     let feedIsEmpty = false;
     let ghcommitsFailed = false;
     let ghcommitsLoaded = false;
@@ -182,6 +190,8 @@
                     "feed.posted",
                     currentLang,
                 ).replace("$1", author);
+            case "announcement":
+                return `📣 ${content.title || "Blockaburra announcement"}${content.body ? " — " + content.body : ""}`;
         }
     };
     const getFeedUrl = (type, author, content) => {
@@ -191,6 +201,8 @@
                 return `${PUBLIC_STUDIO_URL}/#${content.id}`;
             case "posted":
                 return `/profile?user=${author}&post=${content.id}`;
+            case "announcement":
+                return content.link || "/";
             default:
                 return `/profile?user=${author}`;
         }
@@ -276,26 +288,32 @@
             return;
         }
 
+        // Recent changes / What's New / News / Broadcasts all come from
+        // Blockaburra's own API (edited in /panel), not GitHub/PenguinMod.
+        try { dismissedBroadcasts = JSON.parse(localStorage.getItem("dismissedBroadcasts") || "[]"); } catch { dismissedBroadcasts = []; }
         fetch(`${LINK.basicApi}commits`)
-            .then((res) => {
-                res.json()
-                    .then((commits) => {
-                        ghcommits = commits;
-                        ghcommitsLoaded = true;
-                    })
-                    .catch(() => {
-                        ghcommitsFailed = true;
-                    });
+            .then((res) => res.json())
+            .then((commits) => {
+                ghcommits = Array.isArray(commits) ? commits : [];
+                ghcommitsLoaded = true;
             })
-            .catch(() => {
-                ghcommitsFailed = true;
-            });
-        fetch(`${LINK.basicApi}updates`).then((res) => {
-            res.json().then((updatess) => {
-                // currently multiple updates are not supported
-                updates = [updatess];
-            });
-        });
+            .catch(() => { ghcommitsFailed = true; });
+        fetch(`${LINK.basicApi}updates`)
+            .then((res) => res.json())
+            .then((updatess) => {
+                updates = Array.isArray(updatess?.items) && updatess.items.length
+                    ? updatess.items
+                    : updatess && (updatess.cleanContent || updatess.title) ? [updatess] : [];
+            })
+            .catch(() => { updates = []; });
+        fetch(`${LINK.basicApi}api/v1/content/broadcasts`)
+            .then((res) => res.json())
+            .then((data) => { broadcasts = data.items || []; })
+            .catch(() => { broadcasts = []; });
+        fetch(`${LINK.basicApi}api/v1/content/news`)
+            .then((res) => res.json())
+            .then((data) => { newsPosts = data.items || []; newsLoaded = true; })
+            .catch(() => { newsPosts = []; newsLoaded = true; });
     });
 
     // login code below
@@ -352,6 +370,17 @@
     <NavigationMargin />
 
     <StatusAlert />
+
+    {#each broadcasts.filter((b) => !dismissedBroadcasts.includes(b.id)) as broadcast}
+        <div class="broadcast-banner" role="status">
+            <span>
+                📣 <strong>{broadcast.title}</strong>
+                {#if broadcast.body} — {broadcast.body}{/if}
+                {#if broadcast.link} <a href={broadcast.link}>Read more</a>{/if}
+            </span>
+            <button class="broadcast-dismiss" aria-label="Dismiss announcement" on:click={() => dismissBroadcast(broadcast.id)}>✕</button>
+        </div>
+    {/each}
 
     {#if !loggedIn}
         <div class="section-info">
@@ -445,31 +474,26 @@
                     "home.sections.whatsnew",
                     currentLang,
                 )}
-                seemore={`https://github.com/Blockaburra`}
-            >
+                >
                 <div class="category-content">
                     {#if updates.length > 0}
                         {#each updates as update}
-                            <UserDisplay
-                                link={`https://github.com/Blockaburra`}
-                                userLink={`https://github.com/Blockaburra`}
-                                text={update.cleanContent}
-                                author={update.authorName}
-                                image={update.authorImage}
-                            />
-                            <a target="_blank" href={update.image}>
-                                <button class="update-image-wrapper">
-                                    <img
-                                        src={update.image}
-                                        alt={update.cleanContent}
-                                        title={update.cleanContent}
-                                        class="update-image"
-                                    />
-                                </button>
-                            </a>
+                            <div class="site-content-item">
+                                <strong>{update.title || update.cleanContent}</strong>
+                                {#if update.body}<p>{update.body}</p>{/if}
+                                <p class="site-content-meta">by {update.authorName || update.author || "Blockaburra"}{update.created_at ? ` · ${new Date(update.created_at.replace(" ", "T") + (update.created_at.endsWith("Z") ? "" : "Z")).toLocaleDateString()}` : ""}</p>
+                                {#if update.link}<a href={update.link}>Read more</a>{/if}
+                                {#if update.image}
+                                    <a target="_blank" href={update.image}>
+                                        <button class="update-image-wrapper">
+                                            <img src={update.image} alt={update.title || "What's new"} class="update-image" />
+                                        </button>
+                                    </a>
+                                {/if}
+                            </div>
                         {/each}
                     {:else}
-                        <LoadingSpinner />
+                        <p>Nothing new yet. Check back soon!</p>
                     {/if}
                 </div>
             </ContentCategory>
@@ -589,43 +613,24 @@
                     "home.sections.githubcommits",
                     currentLang,
                 )}
-                seemore={"https://github.com/Blockaburra"}
+                
             >
                 <div class="category-content">
                     {#if ghcommits.length > 0}
                         {#each ghcommits as commit}
                             {#if commit}
-                                <UserDisplay
-                                    link={commit.html_url}
-                                    userLink={commit.author
-                                        ? commit.author.html_url
-                                        : ""}
-                                    text={censor(commit.commit.message)}
-                                    author={commit.author
-                                        ? commit.author.login
-                                        : ""}
-                                    image={commit.author
-                                        ? commit.author.avatar_url
-                                        : ""}
-                                />
+                                <div class="site-content-item">
+                                    <strong>{commit.title || commit.commit?.message}</strong>
+                                    {#if commit.body}<p>{commit.body}</p>{/if}
+                                    <p class="site-content-meta">by {commit.author?.login || commit.authorName || "Blockaburra"}{commit.created_at ? ` · ${new Date(commit.created_at.replace(" ", "T") + (commit.created_at.endsWith("Z") ? "" : "Z")).toLocaleDateString()}` : ""}</p>
+                                    {#if commit.link || commit.html_url}<a href={commit.link || commit.html_url}>Read more</a>{/if}
+                                </div>
                             {/if}
                         {/each}
                     {:else if ghcommitsFailed}
-                        <p>
-                            <LocalizedText
-                                text="Failed to load commits."
-                                key="home.sections.githubcommits.failed.generic"
-                                lang={currentLang}
-                            />
-                        </p>
+                        <p>Failed to load recent changes. Please try again later.</p>
                     {:else if ghcommitsLoaded}
-                        <p style="text-align: center;">
-                            <LocalizedText
-                                text="GitHub failed to provide commits. Please try again later."
-                                key="home.sections.githubcommits.failed.provide"
-                                lang={currentLang}
-                            />
-                        </p>
+                        <p style="text-align: center;">No recent changes yet. Check back soon!</p>
                     {:else}
                         <LoadingSpinner />
                     {/if}
@@ -637,30 +642,26 @@
                     "home.sections.whatsnew",
                     currentLang,
                 )}
-                seemore={`https://github.com/Blockaburra`}
-            >
+                >
                 <div class="category-content">
                     {#if updates.length > 0}
                         {#each updates as update}
-                            <UserDisplay
-                                link={`https://github.com/Blockaburra`}
-                                userLink={`https://github.com/Blockaburra`}
-                                text={update.cleanContent}
-                                author={update.authorName}
-                                image={update.authorImage}
-                            />
-                            <a target="_blank" href={update.image}>
-                                <button class="update-image-wrapper">
-                                    <img
-                                        src={update.image}
-                                        alt="Screenshot"
-                                        class="update-image"
-                                    />
-                                </button>
-                            </a>
+                            <div class="site-content-item">
+                                <strong>{update.title || update.cleanContent}</strong>
+                                {#if update.body}<p>{update.body}</p>{/if}
+                                <p class="site-content-meta">by {update.authorName || update.author || "Blockaburra"}{update.created_at ? ` · ${new Date(update.created_at.replace(" ", "T") + (update.created_at.endsWith("Z") ? "" : "Z")).toLocaleDateString()}` : ""}</p>
+                                {#if update.link}<a href={update.link}>Read more</a>{/if}
+                                {#if update.image}
+                                    <a target="_blank" href={update.image}>
+                                        <button class="update-image-wrapper">
+                                            <img src={update.image} alt={update.title || "What's new"} class="update-image" />
+                                        </button>
+                                    </a>
+                                {/if}
+                            </div>
                         {/each}
                     {:else}
-                        <LoadingSpinner />
+                        <p>Nothing new yet. Check back soon!</p>
                     {/if}
                 </div>
             </ContentCategory>
@@ -671,46 +672,23 @@
                     currentLang,
                 )}
             >
-                <!-- NOTE: This section is entirely hard-coded for time-relevant stuff, but avoid making new classes for a topic. -->
                 <div class="category-news">
                     <div class="category-news-content">
-                        <h2 style="margin-block:4px;">
-                            Welcome to Blockaburra!
-                        </h2>
-                        <div style="width:100%">
-                            <p>
-                                Blockaburra is a free, Aussie-flavoured home for
-                                block-based coding. Make projects, share them,
-                                and remix with mates.
-                                <br />
-                                <br />
-                                Accounts, uploads and comments are on their way.
-                                For now, have a look around and try the editor.
-                            </p>
-                            <img
-                                src="/blockaburra-bg.svg"
-                                alt="Blockaburra"
-                                style="width:100%;"
-                            />
-                        </div>
-                    </div>
-                    <div class="category-footer">
-                        <p>
-                            {#if currentLang === "en"}
-                                {LoadingTips[
-                                    Math.round(
-                                        Math.random() *
-                                            (LoadingTips.length - 1),
-                                    )
-                                ]}
-                            {:else}
-                                <LocalizedText
-                                    text="Blockaburra News is not translated in your language. Sorry! :("
-                                    key="home.sections.informational.notranslation"
-                                    lang={currentLang}
-                                />
-                            {/if}
-                        </p>
+                        {#if newsPosts.length > 0}
+                            {#each newsPosts as post}
+                                <div class="site-content-item">
+                                    <h2 style="margin-block:4px;">{post.title}</h2>
+                                    {#if post.body}<p style="white-space:pre-line">{post.body}</p>{/if}
+                                    <p class="site-content-meta">by {post.authorName || post.author || "Blockaburra"}{post.created_at ? ` · ${new Date(post.created_at.replace(" ", "T") + (post.created_at.endsWith("Z") ? "" : "Z")).toLocaleDateString()}` : ""}</p>
+                                    {#if post.link}<a href={post.link}>Read more</a>{/if}
+                                    {#if post.image}<img src={post.image} alt={post.title} style="width:100%;" />{/if}
+                                </div>
+                            {/each}
+                        {:else if newsLoaded}
+                            <p>No news yet. Check back soon!</p>
+                        {:else}
+                            <LoadingSpinner />
+                        {/if}
                     </div>
                 </div>
             </ContentCategory>
@@ -767,7 +745,7 @@
                     }}
                 >
                     <LocalizedText
-                        text="Recent commits"
+                        text="Recent changes"
                         key="home.sections.githubcommits"
                         lang={currentLang}
                     />
@@ -1243,6 +1221,18 @@
         color: white;
     }
 
+    .broadcast-banner {
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        margin: 10px auto; width: min(92%, 980px); box-sizing: border-box;
+        padding: 12px 16px; border-radius: 12px;
+        background: #fff3cd; color: #5c4300; border: 1px solid #e6c65c;
+        font-size: 1rem; line-height: 1.4;
+    }
+    .broadcast-banner a { color: #0a5a61; font-weight: bold; }
+    .broadcast-dismiss { background: none; border: 0; font-size: 1.1rem; cursor: pointer; color: inherit; flex-shrink: 0; }
+    .site-content-item { text-align: left; padding: 8px 4px; border-bottom: 1px solid rgba(0,0,0,0.08); width: 100%; box-sizing: border-box; }
+    .site-content-item p { margin: 4px 0; white-space: pre-line; }
+    .site-content-meta { opacity: 0.75; font-size: 0.85em; }
     .section-info {
         background: linear-gradient(120deg, #0e7c86, #5d8a66);
         height: 24rem;

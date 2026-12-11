@@ -56,6 +56,107 @@
             recentErrors = (await res.json()).errors || [];
         } catch (e) { alert("Could not load errors: " + e); }
     }
+    // --- Announcements & news (broadcasts / news / recent changes / what's new) ---
+    const contentKinds = [
+        { type: "broadcast", label: "Broadcast banner", help: "A banner at the top of the homepage. Good for short, important announcements. It also appears in My Feed." },
+        { type: "news", label: "Blockaburra News", help: "Posts in the Blockaburra News box on the homepage. They also appear in My Feed." },
+        { type: "change", label: "Recent changes", help: "Entries in the Recent changes tab on the homepage. Written by you — not pulled from GitHub." },
+        { type: "whatsnew", label: "What's New", help: "The What's New box on the homepage. The newest published entry shows first." },
+    ];
+    let contentType = "broadcast";
+    let contentItems = null;
+    let contentBusy = false;
+    let contentFeedback = "";
+    let contentError = "";
+    let editingContentId = null;
+    let contentForm = { title: "", body: "", link: "", image: "", published: true, expires_at: "" };
+    const contentLabel = (t) => (contentKinds.find((k) => k.type === t) || {}).label || t;
+    async function contentApi(path, options = {}) {
+        const res = await fetch(`${PUBLIC_API_URL}${path}`, {
+            ...options,
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem("token")}`, ...(options.headers || {}) },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || data.error || `Request failed (${res.status})`);
+        return data;
+    }
+    async function loadContent() {
+        contentBusy = true; contentError = "";
+        try {
+            const data = await contentApi(`/api/v1/admin/content?type=${contentType}`);
+            contentItems = data.items || [];
+        } catch (e) {
+            contentItems = [];
+            contentError = "Could not load: " + e.message;
+        } finally { contentBusy = false; }
+    }
+    function resetContentForm() {
+        editingContentId = null;
+        contentForm = { title: "", body: "", link: "", image: "", published: true, expires_at: "" };
+    }
+    function editContent(item) {
+        editingContentId = item.id;
+        contentForm = {
+            title: item.title || "", body: item.body || "",
+            link: item.link || "", image: item.image || "",
+            published: item.published !== false,
+            expires_at: item.expires_at ? item.expires_at.slice(0, 16) : "",
+        };
+        contentFeedback = ""; contentError = "";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    async function saveContent() {
+        if (!contentForm.title.trim() && !contentForm.body.trim()) {
+            contentError = "Give it a title or some text first.";
+            return;
+        }
+        contentBusy = true; contentError = ""; contentFeedback = "";
+        const payload = {
+            type: contentType,
+            title: contentForm.title.trim(), body: contentForm.body.trim(),
+            link: contentForm.link.trim(), image: contentForm.image.trim(),
+            published: contentForm.published,
+            expires_at: contentForm.expires_at ? new Date(contentForm.expires_at).toISOString() : null,
+        };
+        try {
+            if (editingContentId) {
+                await contentApi("/api/v1/admin/content/update", { method: "POST", body: JSON.stringify({ id: editingContentId, ...payload }) });
+                contentFeedback = `Saved. Your ${contentLabel(contentType)} entry is updated.`;
+            } else {
+                await contentApi("/api/v1/admin/content", { method: "POST", body: JSON.stringify(payload) });
+                contentFeedback = payload.published
+                    ? `Published! It is now live on the homepage.`
+                    : `Saved as a draft. It is not shown to users yet.`;
+            }
+            resetContentForm();
+            await loadContent();
+        } catch (e) {
+            contentError = "Could not save: " + e.message;
+        } finally { contentBusy = false; }
+    }
+    async function toggleContentPublished(item) {
+        contentBusy = true; contentError = ""; contentFeedback = "";
+        try {
+            await contentApi("/api/v1/admin/content/update", {
+                method: "POST",
+                body: JSON.stringify({ id: item.id, type: item.type, title: item.title, body: item.body, link: item.link, image: item.image, published: !item.published, expires_at: item.expires_at }),
+            });
+            contentFeedback = item.published ? "Unpublished — users can no longer see it." : "Published — it is now live.";
+            await loadContent();
+        } catch (e) { contentError = "Could not update: " + e.message; }
+        finally { contentBusy = false; }
+    }
+    async function deleteContent(item) {
+        if (!confirm(`Delete this ${contentLabel(item.type)} entry? This cannot be undone.\n\n${item.title || item.body}`)) return;
+        contentBusy = true; contentError = ""; contentFeedback = "";
+        try {
+            await contentApi("/api/v1/admin/content/delete", { method: "POST", body: JSON.stringify({ id: item.id }) });
+            contentFeedback = "Deleted.";
+            if (editingContentId === item.id) resetContentForm();
+            await loadContent();
+        } catch (e) { contentError = "Could not delete: " + e.message; }
+        finally { contentBusy = false; }
+    }
     let admin = false;
     let loggedIn = null;
     /** @type {HTMLInputElement} */
@@ -521,6 +622,9 @@
                     })
                     .catch((err) => console.error(err));
                 break;
+            case "content":
+                if (loggedIn) loadContent();
+                break;
             case "misc":
                 // steal the selected username
                 connectionCheck = selectedUsername;
@@ -694,13 +798,20 @@
 
     <input type="file" hidden bind:this={fileSelector} />
 
+    <div class="panel-header">
+        <h1>Blockaburra Panel</h1>
+        <p>Admin &amp; mod tools. Pick a section below — changes here affect the live site, so double-check before publishing or banning.</p>
+    </div>
     <div class="section-category-toggles">
         <div class="category-toggle-section">
+            <button active={tab === "content"} on:click={() => (tab = "content")}>
+                📣 Announcements &amp; News
+            </button>
             <button
                 active={tab === "projects"}
                 on:click={() => (tab = "projects")}
             >
-                Projects
+                Projects &amp; reports
             </button>
             <button
                 active={tab === "messages"}
@@ -709,16 +820,95 @@
                 Messages
             </button>
             <button active={tab === "users"} on:click={() => (tab = "users")}>
-                Users
+                Users, bans &amp; badges
             </button>
             <button active={tab === "misc"} on:click={() => (tab = "misc")}>
-                Misc
+                Site tools &amp; errors
             </button>
         </div>
     </div>
+    {#if tab === "content"}
+        <div class="content-manager">
+            <h2>Announcements &amp; News</h2>
+            <p class="panel-help">Write the homepage banner, Blockaburra News, Recent changes and What's New here. Only admins and mods can do this.</p>
+            <div class="content-kind-row" role="tablist" aria-label="Content type">
+                {#each contentKinds as kind}
+                    <button
+                        class="content-kind-button"
+                        data-active={contentType === kind.type}
+                        on:click={() => { contentType = kind.type; resetContentForm(); contentFeedback = ""; loadContent(); }}
+                    >{kind.label}</button>
+                {/each}
+            </div>
+            <p class="panel-help">{(contentKinds.find((k) => k.type === contentType) || {}).help}</p>
+            {#if contentFeedback}<p class="panel-feedback panel-feedback-ok" role="status">✅ {contentFeedback}</p>{/if}
+            {#if contentError}<p class="panel-feedback panel-feedback-error" role="alert">⚠️ {contentError}</p>{/if}
+            <form class="content-form" on:submit|preventDefault={saveContent}>
+                <h3>{editingContentId ? `Edit ${contentLabel(contentType)} entry` : `New ${contentLabel(contentType)} entry`}</h3>
+                <label>Title
+                    <input type="text" maxlength="200" placeholder="e.g. New editor update!" bind:value={contentForm.title} />
+                </label>
+                <label>Text
+                    <textarea rows="4" maxlength="5000" placeholder="What do you want to tell everyone?" bind:value={contentForm.body}></textarea>
+                </label>
+                <label>Link (optional)
+                    <input type="text" placeholder="/terms or https://…" bind:value={contentForm.link} />
+                </label>
+                <label>Image URL (optional)
+                    <input type="text" placeholder="/blockaburra-bg.svg or https://…" bind:value={contentForm.image} />
+                </label>
+                <label class="content-check">
+                    <input type="checkbox" bind:checked={contentForm.published} />
+                    Published (shown to users straight away — untick to save as a draft)
+                </label>
+                <label>Stop showing after (optional expiry)
+                    <input type="datetime-local" bind:value={contentForm.expires_at} />
+                </label>
+                <div class="content-form-actions">
+                    <button type="submit" class="panel-primary-button" disabled={contentBusy}>
+                        {contentBusy ? "Saving…" : editingContentId ? "Save changes" : contentForm.published ? "Publish" : "Save draft"}
+                    </button>
+                    {#if editingContentId}
+                        <button type="button" class="panel-secondary-button" on:click={resetContentForm}>Cancel editing</button>
+                    {/if}
+                </div>
+            </form>
+            <h3>Existing {contentLabel(contentType)} entries</h3>
+            {#if contentBusy && !contentItems}
+                <LoadingSpinner />
+            {:else if contentItems && contentItems.length === 0}
+                <p class="panel-empty">Nothing here yet. Write your first {contentLabel(contentType)} entry above.</p>
+            {:else if contentItems}
+                {#each contentItems as item}
+                    <article class="content-item">
+                        <div class="content-item-main">
+                            <strong>{item.title || "(no title)"}</strong>
+                            <span class="content-badge" data-published={item.published}>{item.published ? "Published" : "Draft"}</span>
+                            {#if item.body}<p>{item.body}</p>{/if}
+                            <p class="panel-help">
+                                by {item.authorName || item.author}
+                                {#if item.created_at}· {new Date(item.created_at.replace(" ", "T") + (item.created_at.endsWith("Z") ? "" : "Z")).toLocaleString()}{/if}
+                                {#if item.expires_at}· expires {new Date(item.expires_at).toLocaleString()}{/if}
+                                {#if item.link}· <a href={item.link}>link</a>{/if}
+                            </p>
+                        </div>
+                        <div class="content-item-actions">
+                            <button class="panel-secondary-button" on:click={() => editContent(item)}>Edit</button>
+                            <button class="panel-secondary-button" disabled={contentBusy} on:click={() => toggleContentPublished(item)}>
+                                {item.published ? "Unpublish" : "Publish"}
+                            </button>
+                            <button class="panel-danger-button" disabled={contentBusy} on:click={() => deleteContent(item)}>Delete</button>
+                        </div>
+                    </article>
+                {/each}
+            {/if}
+        </div>
+    {/if}
     {#if tab === "projects"}
         <div class="projects-control">
             <div class="card-chunk" style="grid-column: 1;">
+                <strong>Reported projects</strong>
+                <p class="panel-help">Projects users have reported. Pick one to review it, feature it, or reject it.</p>
                 {#if projectReportsLoaded}
                     {#each projectReports as content, idx}
                         <button
@@ -840,12 +1030,16 @@
                                 {/if}
                             </div>
                         {/if}
+                    {:else}
+                        <p class="panel-empty">No project reports right now. Nice and quiet!</p>
                     {/each}
                 {:else}
                     <LoadingSpinner></LoadingSpinner>
                 {/if}
             </div>
             <div class="card-chunk" style="grid-column: 2;">
+                <strong>Look up a project</strong>
+                <p class="panel-help">Paste a project ID or link to feature, edit or reject it.</p>
                 <input
                     class="user-selector"
                     type="text"
@@ -1497,7 +1691,8 @@
             {/if}
             <div class="misc-members">
                 <div class="misc-member" style="height: min-content">
-                    <strong>Broadcast Messages</strong>
+                    <strong>Policy-change broadcasts</strong>
+                    <p class="panel-help">Tell users the Terms, Privacy Policy or Uploading Guidelines changed. For general announcements, use the Announcements &amp; News tab.</p>
                     <div>
                         <input
                             type="checkbox"
@@ -1547,6 +1742,7 @@
                 </div>
                 <div class="misc-member">
                     <strong>Recent disputes</strong>
+                    <p class="panel-help">Appeals and moderator-message threads from users.</p>
                     <input
                         class="user-selector"
                         type="text"
@@ -1726,7 +1922,7 @@
                 {#if !userReportsLoaded}
                     <LoadingSpinner />
                 {:else if userReports.length <= 0}
-                    <span>Theres no reports!!</span>
+                    <p class="panel-empty">No user reports right now. Nice and quiet!</p>
                 {:else}
                     {#each userReports as content, idx}
                         <button
@@ -2870,6 +3066,7 @@
                 <div class="misc-members">
                     <div class="misc-member">
                         <strong>User IP Lookup</strong>
+                        <p class="panel-help">Find accounts sharing a connection. Treat results carefully — shared networks can look like alts.</p>
                         <div class="text-controlable">
                             <div class="text-box-wrapper">
                                 <div class="inputs-inline">
@@ -2986,6 +3183,7 @@
                     </div>
                     <div class="misc-member">
                         <strong>Profanity List</strong>
+                        <p class="panel-help">Words the site filter blocks. Load it, edit, then save.</p>
                         <div class="code-controlable" style="height: 400px;">
                             <div style="width: 100%; height: 100%">
                                 <div
@@ -3157,6 +3355,39 @@
         width: 100%;
         height: calc(100% - 6rem - 3rem);
         min-width: 1000px;
+    }
+    .panel-header { text-align: center; padding: 12px 16px 4px; }
+    .panel-header h1 { margin: 4px 0; }
+    .panel-header p, .panel-help { opacity: 0.8; }
+    .panel-empty { text-align: center; padding: 24px; opacity: 0.8; }
+    .panel-feedback { padding: 12px 16px; border-radius: 10px; font-weight: bold; }
+    .panel-feedback-ok { background: #d9f2e2; color: #14532d; }
+    .panel-feedback-error { background: #fde2e2; color: #7f1d1d; }
+    .content-manager { max-width: 860px; margin: 0 auto; padding: 16px; box-sizing: border-box; }
+    .content-kind-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .content-kind-button { border: 2px solid #0e7c86; background: transparent; color: inherit; border-radius: 999px; padding: 8px 14px; font-weight: bold; cursor: pointer; }
+    .content-kind-button[data-active="true"] { background: #0e7c86; color: white; }
+    .content-form { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: rgba(14,124,134,0.08); }
+    .content-form label { display: flex; flex-direction: column; gap: 4px; font-weight: bold; }
+    .content-form input[type="text"], .content-form input[type="datetime-local"], .content-form textarea {
+        padding: 10px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.3); font: inherit; font-weight: normal; box-sizing: border-box; width: 100%;
+    }
+    .content-form .content-check { flex-direction: row; align-items: center; gap: 8px; font-weight: normal; }
+    .content-form-actions, .content-item-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .panel-primary-button { background: #0e7c86; color: white; border: 0; border-radius: 999px; padding: 10px 20px; font-weight: bold; cursor: pointer; }
+    .panel-secondary-button { background: transparent; color: inherit; border: 2px solid #0e7c86; border-radius: 999px; padding: 8px 16px; font-weight: bold; cursor: pointer; }
+    .panel-danger-button { background: transparent; color: #b91c1c; border: 2px solid #b91c1c; border-radius: 999px; padding: 8px 16px; font-weight: bold; cursor: pointer; }
+    .content-item { display: flex; justify-content: space-between; gap: 16px; padding: 14px; margin: 10px 0; border-radius: 12px; background: rgba(14,124,134,0.06); }
+    .content-item-main p { white-space: pre-line; }
+    .content-badge { margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 0.8em; font-weight: bold; background: #e5e7eb; color: #374151; }
+    .content-badge[data-published="true"] { background: #d9f2e2; color: #14532d; }
+    @media (max-width: 900px) {
+        .main { min-width: 0; }
+        .projects-control { grid-template-columns: 1fr !important; height: auto; }
+        .category-toggle-section { grid-template-columns: repeat(2, 1fr) !important; }
+        .content-item { flex-direction: column; }
+        .content-manager { padding: 10px; }
+        .selected-project, .project-thumbnail, .project-thumbnail > img, .project-header { width: 100% !important; max-width: 480px; height: auto; }
     }
     :global(body.dark-mode) .main {
         color: white;
@@ -3813,7 +4044,7 @@
     }
     .category-toggle-section {
         display: grid;
-        grid-template-columns: repeat(4, calc(calc(100% / 4) - 4px));
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
         align-items: flex-end;
         justify-content: center;
         width: 100%;

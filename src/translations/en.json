@@ -40,7 +40,7 @@
     "home.sections.whatsnew": "What's new?",
     "home.sections.githubcommits": "Recent changes",
     "home.sections.githubcommits.failed.generic": "Failed to load recent changes.",
-    "home.sections.githubcommits.failed.provide": "GitHub failed to provide recent changes. Please try again later.",
+    "home.sections.githubcommits.failed.provide": "No recent changes yet. Check back soon!",
     "home.sections.feed": "My Feed",
     "home.sections.weeklyfeatured": "Latest featured projects",
     "home.sections.todaysprojects": "Latest projects",

@@ -52,7 +52,7 @@
     let isMod = false;
     let loadingExternal = false;
 
-    let priv = false;
+    let priv = true; // private by default for everyone
     let projectImage;
     let projectImageURL;
     let projectData;
@@ -1048,15 +1048,7 @@
                 title="Pick an emoji"
                 class="emoji-picker-button"
             >
-                <img
-                    src={`https://library.penguinmod.com/files/emojis/${emojiPickerRandomEmoji}.png`}
-                    alt="Emoji"
-                    title="Pick an emoji"
-                    loading="lazy"
-                    on:dragstart={(ev) => {
-                        useEmojiDrag(ev, emojiPickerRandomEmoji);
-                    }}
-                />
+                <span title="Pick an emoji" style="font-size:24px">🙂</span>
             </button>
             <div class="emoji-picker-list" data-opened={emojiPickerOpened}>
                 <div class="emoji-picker-search-container">
@@ -1100,13 +1092,7 @@
                                         on:click={() =>
                                             placeEmojiInTextbox(emoji)}
                                     >
-                                        <img
-                                            src={`https://library.penguinmod.com/files/emojis/${emoji}.png`}
-                                            alt={`:${emoji}:`}
-                                            title={`:${emoji}:`}
-                                            draggable="false"
-                                            loading="lazy"
-                                        />
+                                        <span title={`:${emoji}:`}>:{emoji}:</span>
                                     </button>
                                 {/if}
                             {/each}
@@ -1201,12 +1187,14 @@
                             lang={currentLang}
                         />
                     </label>
-                    {#if isMod}
-                        i have been given permission to make this project
-                        private (i.e. ian has told you that you have
-                        permission):
-                        <input bind:checked={priv} type="checkbox" />
-                    {/if}
+                    <p>
+                        <label>
+                            <input bind:checked={priv} type="checkbox" />
+                            Keep this project private (only you and site
+                            admins can see it). Untick to share it publicly
+                            on Blockaburra.
+                        </label>
+                    </p>
                     <p>
                         <a
                             class="guidelines-link"

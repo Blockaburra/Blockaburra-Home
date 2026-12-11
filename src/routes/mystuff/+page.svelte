@@ -2,6 +2,7 @@
     import { onMount } from "svelte";
     import Authentication from "../../resources/authentication.js";
     import ProjectApi from "../../resources/projectapi.js";
+    import { PUBLIC_STUDIO_URL } from "$env/static/public";
     import HTMLUtility from "../../resources/html.js";
 
     const ProjectClient = new ProjectApi();
@@ -312,12 +313,11 @@
         {:else}
             <div>
                 <PenguinConfusedSVG height="12rem" />
+                <p>No projects here yet — your Blockaburra creations will
+                show up on this page once you save one.</p>
                 <p>
-                    <LocalizedText
-                        text="Nothing was found."
-                        key="generic.notfound"
-                        lang={currentLang}
-                    />
+                    <Button label="Create a project" link={PUBLIC_STUDIO_URL} />
+                    <Button label="Explore projects" link="/search" />
                 </p>
             </div>
         {/if}

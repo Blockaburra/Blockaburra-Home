@@ -1337,7 +1337,8 @@
                                             ) {
                                                 promises.push(
                                                     fetch(
-                                                        `https://asset-cdn.penguinmod.com/file/penguinmod-warm-tier-s2-cf/${selectedProjectId}_${costume.md5ext}`,
+                                                        `${PUBLIC_API_URL}/api/v1/projects/asset/${selectedProjectId}_${costume.md5ext}`,
+                                                        { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } },
                                                     )
                                                         .then((req) =>
                                                             req.blob(),
@@ -1370,7 +1371,8 @@
                                             ) {
                                                 promises.push(
                                                     fetch(
-                                                        `https://asset-cdn.penguinmod.com/file/penguinmod-warm-tier-s2-cf/${selectedProjectId}_${sound.md5ext}`,
+                                                        `${PUBLIC_API_URL}/api/v1/projects/asset/${selectedProjectId}_${sound.md5ext}`,
+                                                        { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } },
                                                     )
                                                         .then((req) =>
                                                             req.blob(),

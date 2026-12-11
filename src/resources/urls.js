@@ -44,14 +44,6 @@ export default {
     },
 
     /**
-     * Donation pages for sites
-     */
-    donate: {
-        scratch: "https://www.scratchfoundation.org/donate",
-        turbowarp: "https://github.com/sponsors/GarboMuffin"
-    },
-
-    /**
      * Blockaburra's project page
      */
     projects: `${ProjectApi.OriginApiUrl}/`,

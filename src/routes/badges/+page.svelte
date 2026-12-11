@@ -65,7 +65,7 @@
         <h1>Badges</h1>
     </div>
 
-    <main>
+    <main class="badges-main">
         <p>
             Badges appear on user profiles to recognise roles, contributions,
             achievements and events. Here is every badge, what it means, and

@@ -132,6 +132,7 @@
 
     let languageMenu;
     let accountMenu;
+    let mobileMenuOpen = false;
     let accountButton;
 
     function logout() {
@@ -399,8 +400,8 @@
         title="navigation.theme"
         lang={currentLang}
     />
-    <div class="only-non-launcher">
-        <BarPage link={LINK.editor}>
+    <div class="only-non-launcher nav-inline">
+        <BarPage link={LINK.editor} classActor={"navCreate"}>
             <LocalizedText
                 text="Create"
                 key="navigation.create"
@@ -408,8 +409,8 @@
             />
         </BarPage>
     </div>
-    <div class="only-non-launcher">
-        <BarPage link="/communities">
+    <div class="only-non-launcher nav-inline">
+        <BarPage link="/communities" classActor={"navCommunities"}>
             Communities
         </BarPage>
     </div>
@@ -427,7 +428,7 @@
     />
     {#if loggedIn === true}
         <BarPage
-            link="/messages"
+            link="/messages" classActor={"navMessages"}
             label={"<img src='/messagesstatic/messages.svg' width='25' alt='Messages'>"}
             style="padding:0.5rem"
             title="messages.title"
@@ -444,7 +445,7 @@
             {/if}
         </BarPage>
         <BarPage
-            link="/mystuff"
+            link="/mystuff" classActor={"navMyStuff"}
             label="<img src='/messagesstatic/mystuff.svg' width='25' alt='My Stuff'>"
             style="padding:0.5rem"
             title="mystuff.title"
@@ -453,21 +454,21 @@
     {/if}
     {#if panelAccess && loggedIn}
         <BarPage
-            link="/panel"
+            link="/panel" classActor={"navPanel"}
             label="<img src='/messagesstatic/panel.svg' width='25' alt=''> <span style='color:white;font-weight:bold'>Panel</span>"
             style="padding:0.5rem"
             title="Admin Panel"
         />
     {/if}
     {#if loggedIn === false}
-        <BarPage on:click={login}>
+        <BarPage on:click={login} classActor={"navSignIn"}>
             <LocalizedText
                 text="Sign in"
                 key="navigation.login"
                 lang={currentLang}
             />
         </BarPage>
-        <BarPage on:click={signup}>
+        <BarPage on:click={signup} classActor={"navSignUp"}>
             <LocalizedText
                 text="Sign up"
                 key="navigation.signup"
@@ -501,7 +502,39 @@
         title="navigation.language"
         lang={currentLang}
     />
+    <button
+        class="hamburger"
+        aria-label="Menu"
+        aria-expanded={mobileMenuOpen}
+        on:click={() => (mobileMenuOpen = !mobileMenuOpen)}
+    >
+        <span /><span /><span />
+    </button>
 </div>
+{#if mobileMenuOpen}
+    <nav class="mobile-menu" aria-label="Site">
+        <a href={LINK.editor} on:click={() => (mobileMenuOpen = false)}>Create</a>
+        <a href="/communities" on:click={() => (mobileMenuOpen = false)}>Communities</a>
+        <a href="/search" on:click={() => (mobileMenuOpen = false)}>Search</a>
+        {#if loggedIn === true}
+            <a href="/messages" on:click={() => (mobileMenuOpen = false)}>Messages{#if messageCount > 0} ({messageCount}){/if}</a>
+            <a href="/mystuff" on:click={() => (mobileMenuOpen = false)}>My Stuff</a>
+            <a href={`/profile?user=${accountUsername}`} on:click={() => (mobileMenuOpen = false)}>Profile</a>
+            {#if panelAccess}
+                <a href="/panel" on:click={() => (mobileMenuOpen = false)}>Panel</a>
+            {/if}
+            <a href="/settings" on:click={() => (mobileMenuOpen = false)}>Settings</a>
+        {:else if loggedIn === false}
+            <button on:click={() => { mobileMenuOpen = false; login(); }}>Sign in</button>
+            <button on:click={() => { mobileMenuOpen = false; signup(); }}>Sign up</button>
+        {/if}
+        <a href="/badges" on:click={() => (mobileMenuOpen = false)}>Badges</a>
+        <a href="/support" on:click={() => (mobileMenuOpen = false)}>Support</a>
+        <a href="/credits.html" on:click={() => (mobileMenuOpen = false)}>Credits</a>
+        <button on:click={switchTheme}>Toggle theme</button>
+        <button on:click={(e) => { mobileMenuOpen = false; openLanguageMenu({ detail: e }); }}>Language</button>
+    </nav>
+{/if}
 
 <style>
     :root {
@@ -778,5 +811,57 @@
     }
     :global(body.dark-mode) .only-non-dark-mode {
         display: none;
+    }
+
+    /* Batch 4: compact nav + hamburger on phone/tablet */
+    .hamburger { display: none; }
+    .mobile-menu { display: none; }
+    @media (max-width: 900px) {
+        .bar {
+            min-width: 0;
+            justify-content: flex-start;
+            padding: 0 8px 0 52px;
+            gap: 2px;
+        }
+        :global(body.launcher-mode) .bar { padding: 0; }
+        .logo { flex: 0 0 auto; }
+        .nav-inline,
+        :global(.ca-navMessages),
+        :global(.ca-navMyStuff),
+        :global(.ca-navPanel),
+        :global(.ca-navSignUp),
+        :global(.ca-themeSwitcher) { display: none !important; }
+        :global(.search) { flex: 1 1 auto; min-width: 0; margin: 0 4px !important; }
+        :global(.search-bar) { width: 100% !important; min-width: 0; font-size: 16px; }
+        .profile-dropdown { padding: 0 4px; min-height: 44px; }
+        .profile-dropdown > p { display: none; }
+        .profile-picture { margin-right: 0; }
+        .hamburger {
+            display: flex; flex-direction: column; justify-content: center; gap: 5px;
+            flex: 0 0 44px; width: 44px; height: 44px; padding: 10px;
+            background: transparent; border: 0; cursor: pointer;
+        }
+        .hamburger span { display: block; height: 3px; border-radius: 2px; background: white; }
+        .mobile-menu {
+            display: flex; flex-direction: column;
+            position: fixed; top: 3rem; left: 0; right: 0; z-index: 999;
+            background: linear-gradient(180deg, #0a5c66, #0e7c86);
+            box-shadow: 0 8px 24px rgba(20,60,60,.35);
+            padding: 8px 12px calc(12px + env(safe-area-inset-bottom));
+            max-height: calc(100dvh - 3rem); overflow-y: auto;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+        .mobile-menu a, .mobile-menu button {
+            display: flex; align-items: center; min-height: 48px;
+            padding: 6px 10px; color: white; font-weight: bold; font-size: 1rem;
+            text-decoration: none; background: transparent; border: 0;
+            border-bottom: 1px solid rgba(255,255,255,.18); cursor: pointer; text-align: left;
+        }
+        .mobile-menu a:last-child, .mobile-menu button:last-child { border-bottom: 0; }
+    }
+    @media (max-width: 480px) {
+        /* keep logo + search + account + hamburger on one 390px row */
+        :global(.ca-navSignIn) { padding: 0.5rem 0.35rem !important; white-space: nowrap; }
+        .logo-image { height: 70%; margin-top: 15%; }
     }
 </style>

@@ -421,7 +421,7 @@
 
     {#if !loggedIn}
         <div class="section-info">
-            <div style="margin-left: 8rem;">
+            <div class="hero-text" style="margin-left: 8rem;">
                 <h1>
                     <LocalizedText
                         text="Block-based coding with tons of capabilities"
@@ -457,7 +457,7 @@
             <img
                 src="/blockaburra-logo.svg"
                 alt="Blockaburra"
-                style="margin-right: 8rem; width: 320px; max-width: 80vw;"
+                class="hero-logo" style="margin-right: 8rem; width: 320px; max-width: 80vw;"
             />
         </div>
 
@@ -1150,6 +1150,8 @@
                         lang={currentLang}
                     />
                 </a>
+                <a href="/support">Support</a>
+                <a href="/credits.html">Credits</a>
             </div>
             <div class="footer-section">
                 <p>

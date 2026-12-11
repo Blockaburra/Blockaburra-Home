@@ -16,7 +16,7 @@
 		<meta property="twitter:image" content="https://blockaburra.pages.dev/blockaburra-logo.svg">
 
 		<link rel="icon" href="/blockaburra-logo.svg" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
 
 		%sveltekit.head%
@@ -50,14 +50,6 @@
 			    filter: blur(2px);
 			}
 
-    		.donate-card-html p,
-    		.donate-card-html h1 {
-    		    margin-block: 0;
-    		}
-    		.donate-card-html h1 {
-    		    font-size: 48px;
-    		}
-
 		/* Blockaburra theme: warm Aussie bush, organic Scratch-like shapes */
 		:root{--blockaburra-teal:#0e7c86;--blockaburra-ochre:#e08a2e;--blockaburra-cream:#fff6e8;--blockaburra-eucalypt:#5d8a66}
 		body{background-color:var(--blockaburra-cream);background-image:radial-gradient(ellipse 420px 180px at 8% -40px,rgba(224,138,46,.28),transparent 70%),radial-gradient(ellipse 520px 220px at 96% 6%,rgba(14,124,134,.22),transparent 70%),radial-gradient(ellipse 380px 200px at 85% 92%,rgba(93,138,102,.20),transparent 70%),url('/blockaburra-bg.svg');background-attachment:fixed;background-size:auto,auto,auto,520px 520px}
@@ -65,7 +57,107 @@
 		::selection{background:var(--blockaburra-ochre);color:#fff}
 		a{color:var(--blockaburra-teal)}
 		button{border-radius:12px}
-		</style>
+	
+		/* ===== Blockaburra responsive (batch 4): phone ~390px, tablet ~768px =====
+		   Global layer over the desktop design. Svelte scoped styles still apply;
+		   these rules use !important only where a fixed desktop width/min-width
+		   would otherwise force horizontal overflow on small screens. */
+		html,body{max-width:100%;overflow-x:clip}
+		img,video{max-width:100%}
+		@media (max-width:1024px){
+			*,*::before,*::after{box-sizing:border-box}
+			.main,.bar{min-width:0!important;width:100%!important}
+			/* auth / support centred cards (margin:0 calc(35% - 33px);width:30%) */
+			main{width:min(560px,calc(100% - 32px))!important;margin:16px auto!important;padding:24px 20px!important}
+			main.badges-main{width:min(1000px,calc(100% - 32px))!important}
+			/* home hero + section headers */
+			.section-info{flex-direction:column!important;height:auto!important;min-height:0!important;padding:28px 20px!important;text-align:center;gap:16px}
+			.section-info h1{font-size:1.6rem;line-height:1.25;margin:8px 0}
+			.hero-text{margin:0!important}
+			.hero-logo{margin:0!important;width:min(220px,60vw)!important;height:auto}
+			.section-links{flex-wrap:wrap;gap:4px 12px;padding:10px 12px!important}
+			/* home category columns stack */
+			.section-categories{flex-direction:column!important;align-items:stretch!important}
+			.section-categories .section{width:calc(100% - 20px)!important}
+			.welcome-back-card{width:calc(100% - 20px)!important;height:auto!important;padding:20px 8px}
+			.welcome-back-row{flex-wrap:wrap;justify-content:center;gap:8px}
+			.section-category-toggles{flex-wrap:wrap;gap:8px;padding:0 10px}
+			.category-toggle-section{width:auto!important;flex:1 1 260px;flex-wrap:wrap}
+			/* footer */
+			.footer{padding:24px 16px 40px!important;text-align:center}
+			.footer-list{flex-wrap:wrap;gap:8px 24px}
+			.footer-section{margin:8px 12px!important;align-items:center}
+			.footer-section a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px}
+			/* profile */
+			.background{width:calc(100% - 20px)!important}
+			.section-user-header,.section-user-stats,.user-ordering-stats{flex-wrap:wrap!important}
+			.featured-project-list{width:100%!important;height:auto!important;max-height:512px}
+			.emoji-picker-button{left:8px!important;right:auto!important}
+			/* settings: sidebar becomes a top tab strip */
+			.profile-section{width:calc(100% - 24px)!important;flex-wrap:wrap;gap:8px}
+			.settings-area{width:calc(100% - 24px)!important;height:auto!important;flex-direction:column;align-items:stretch!important}
+			.settings-area-sections{width:100%!important;height:auto!important;display:flex;flex-wrap:wrap;border-right:1px solid rgba(0,0,0,.35)!important}
+			.settings-section{width:auto!important;flex:1 1 140px;min-height:44px}
+			.settings-area-content{width:100%!important;height:auto!important;max-height:none!important}
+			/* panel / Control Centre */
+			.content-manager{padding:12px!important}
+			.category-toggle-section{grid-template-columns:repeat(2,1fr)}
+			.project-thumbnail,.project-thumbnail>img{width:100%!important;max-width:480px;height:auto!important}
+			.profile-featured-wrapper{grid-template-columns:1fr!important}
+			.access-toggles{flex-wrap:wrap;gap:8px}
+			.card-page{width:calc(100% - 20px)!important;height:calc(100% - 20px)!important}
+			.pop-under{max-width:calc(100vw - 24px)}
+			/* communities / community / badges */
+			.wrap{padding:12px!important}
+			.toolbar input,.row input{min-width:0!important;flex:1 1 160px}
+			.layout{grid-template-columns:1fr!important}
+			.badge-grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))!important}
+			.badge-search input{width:100%;max-width:none!important}
+			/* project page */
+			.thumb{height:auto}
+			.comment-form{flex-wrap:wrap}
+			.comment-form input{flex:1 1 200px;min-width:0}
+			/* generic forms / touch targets */
+			input,select,textarea{max-width:100%;font-size:16px}
+			input:not([type=checkbox]):not([type=radio]),select{min-height:44px}
+			button{min-height:44px}
+			.emoji-picker-list{width:min(520px,calc(100vw - 16px))!important;max-width:calc(100vw - 16px)}
+			.languageSelect{width:min(256px,calc(100vw - 8px))!important;max-height:calc(100dvh - 56px)!important}
+			.profile-dropdown-menu{max-width:calc(100vw - 16px)}
+			.profile-dropdown-menu button{min-height:44px}
+			.languageOption{min-height:44px}
+			table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+			pre{overflow-x:auto;max-width:100%}
+			h1{overflow-wrap:break-word}
+			.card{max-width:calc(100% - 24px)}
+			.project-list{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+			.section-searchType{height:auto!important;padding:16px 12px;flex-wrap:wrap}
+			.dots-menu{width:44px!important;height:44px!important}
+			iframe{max-width:100%}
+		}
+		@media (min-width:641px) and (max-width:1024px){
+			/* tablet: two home columns where they fit */
+			.section-categories{flex-direction:row!important;flex-wrap:wrap;justify-content:center;align-items:stretch!important}
+			.section-categories .section{width:calc(50% - 20px)!important}
+			.welcome-back-card{width:calc(50% - 20px)!important}
+			.section-info{flex-direction:row!important;text-align:left}
+			.hero-logo{width:min(260px,34vw)!important}
+		}
+		@media (max-width:640px){
+			.section-info h1{font-size:1.35rem}
+			/* full-width primary actions in forms/cards */
+			main button,main input[type=submit]{width:100%}
+			.actions button{flex:1 1 140px}
+			.grid{grid-template-columns:1fr!important}
+			.head{flex-wrap:wrap}
+			.composer{flex-wrap:wrap}
+			.composer input,.composer textarea{flex:1 1 100%;min-width:0}
+			main input{width:100%!important}
+			.password-wrapper,.input-title{width:100%!important;margin-left:0!important}
+			.footer-links{flex-wrap:wrap;gap:4px 12px}
+			.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+		}
+	</style>
 	</head>
 	<body data-sveltekit-preload-data="hover" id="PAGE_BODY">
 		<script>

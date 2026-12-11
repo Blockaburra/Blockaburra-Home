@@ -23,7 +23,6 @@
     import LoadingSpinner from "$lib/LoadingSpinner/Spinner.svelte";
     import UserDisplay from "$lib/UserDisplay/Display.svelte";
     import Project from "$lib/Project/Project.svelte";
-    import Alert from "$lib/Alert/Alert.svelte";
     import StatusAlert from "$lib/Alert/StatusAlert.svelte";
     // translations
     import LocalizedText from "$lib/LocalizedText/Node.svelte";
@@ -339,8 +338,8 @@
         property="twitter:description"
         content="Blockaburra is a free, Aussie-flavoured visual coding community. Make projects with blocks, share them, and remix with mates."
     />
-    <meta property="og:url" content="https://penguinmod.com/" />
-    <meta property="twitter:url" content="https://penguinmod.com/" />
+    <meta property="og:url" content="https://blockaburra.pages.dev/" />
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/" />
     <meta
         name="google-site-verification"
         content="07oAYybKa_CH2le7AvPJkNNtwhZSq_G0V4d9P7AIZYE"
@@ -352,18 +351,6 @@
 <div class="main" data-aprilfools={isAprilFools()}>
     <NavigationMargin />
 
-    <Alert
-        onlyShowID={"donatee:_3"}
-        text={"Blockaburra is a free-to-use visual coding website. Your support can help us keep the website working!"}
-        textBreakup={true}
-        textColor={"white"}
-        hasImage={true}
-        imgSrc={"/happy.svg"}
-        imgAlt={":D"}
-        hasButton={true}
-        buttonText={"Support"}
-        buttonHref={"/support"}
-    />
     <StatusAlert />
 
     {#if !loggedIn}
@@ -401,37 +388,11 @@
                 </Button>
             </div>
 
-            <!-- only render video if we are definetly not logged in -->
-            {#if loggedIn === false}
-                {#if !thingyActive}
-                    <iframe
-                        width="560"
-                        height="315"
-                        src="https://www.youtube-nocookie.com/embed/g8zwb4W3G8Q"
-                        title="YouTube video player"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allowfullscreen
-                        class="example-video"
-                    />
-                {:else}
-                    <iframe
-                        src="/eao.html"
-                        title="The Thingy"
-                        width="426.666667"
-                        height="240"
-                        frameborder="0"
-                        class="example-video"
-                    />
-                {/if}
-            {:else}
-                <img
-                    src="/penguins/frontpage.svg"
-                    alt="Blockaburra"
-                    style="margin-right: 8rem;"
-                />
-            {/if}
+            <img
+                src="/blockaburra-logo.svg"
+                alt="Blockaburra"
+                style="margin-right: 8rem; width: 320px; max-width: 80vw;"
+            />
         </div>
 
         {#if langDecided && currentLang != "en" && !loggedIn}
@@ -444,7 +405,7 @@
                 />
                 <p>
                     <LocalizedText
-                        text="PenguinMod is made by English-speaking developers. Expect minor issues and sorry for any translation errors."
+                        text="Blockaburra is made by English-speaking developers. Expect minor issues and sorry for any translation errors."
                         key="translation.warning"
                         lang={currentLang}
                     />
@@ -452,37 +413,6 @@
             </div>
         {/if}
 
-        <div class="section-links">
-            <Button link={LINK.packager}>
-                <LocalizedText
-                    text="Packager"
-                    key="home.footer.sections.website.packager"
-                    lang={currentLang}
-                />
-            </Button>
-            <Button link={LINK.credits}>
-                <LocalizedText
-                    text="Credits"
-                    key="home.footer.sections.website.credits"
-                    lang={currentLang}
-                />
-            </Button>
-            <Button link={"/support"}>
-                <LocalizedText
-                    text="Funding"
-                    key="home.footer.sections.donate"
-                    lang={currentLang}
-                />
-            </Button>
-            <Button label="GitHub" link={LINK.github} />
-            <Button link={LINK.wiki}>
-                <LocalizedText
-                    text="Community Wiki"
-                    key="home.footer.sections.community.wiki"
-                    lang={currentLang}
-                />
-            </Button>
-        </div>
     {/if}
 
     {#if langDecided && currentLang != "en" && loggedIn}
@@ -490,7 +420,7 @@
             <img src="/warning.png" draggable="false" alt="Warning" />
             <p>
                 <LocalizedText
-                    text="PenguinMod is made by English-speaking developers. Expect minor issues and sorry for any translation errors."
+                    text="Blockaburra is made by English-speaking developers. Expect minor issues and sorry for any translation errors."
                     key="translation.warning"
                     lang={currentLang}
                 />
@@ -659,7 +589,7 @@
                     "home.sections.githubcommits",
                     currentLang,
                 )}
-                seemore={LINK.github}
+                seemore={"https://github.com/Blockaburra"}
             >
                 <div class="category-content">
                     {#if ghcommits.length > 0}
@@ -745,34 +675,21 @@
                 <div class="category-news">
                     <div class="category-news-content">
                         <h2 style="margin-block:4px;">
-                            Retro Remix PenguinJam has been ranked!
+                            Welcome to Blockaburra!
                         </h2>
                         <div style="width:100%">
                             <p>
-                                All of the projects in the Retro Remix PenguinJam have been ranked!
+                                Blockaburra is a free, Aussie-flavoured home for
+                                block-based coding. Make projects, share them,
+                                and remix with mates.
                                 <br />
                                 <br />
-                                Thanks to everyone who participated!
-                                <br />
-                                <br />
-                                If you got a bad score, that's not a bad thing! It means there's room to
-                                improve and you can do better next time around to try and get a higher score.
-                            </p>
-                            <p style="margin-block-start:4px;">
-                                <a href="https://projects.penguinmod.com/6973390909">4th Anniversary Retro Remix PenguinJam Official Rankings</a>
-                            </p>
-                            <p>
-                                <i>
-                                    Missed the 4th anniversary celebration?
-                                    <br/>
-                                    <a href="https://www.youtube.com/watch?v=AVIaR7Fn9d4">
-                                        Watch everything we announced here!
-                                    </a>
-                                </i>
+                                Accounts, uploads and comments are on their way.
+                                For now, have a look around and try the editor.
                             </p>
                             <img
-                                src="/events/news/penguinmodfourthanniversary.webp"
-                                alt="PenguinMod Fourth Anniversary"
+                                src="/blockaburra-bg.svg"
+                                alt="Blockaburra"
                                 style="width:100%;"
                             />
                         </div>
@@ -1178,9 +1095,9 @@
                         lang={currentLang}
                     />
                 </a>
-                <a href={LINK.github}>
+                <a href={"https://github.com/Blockaburra"}>
                     <LocalizedText
-                        text="Source"
+                        text="GitHub"
                         key="home.footer.sections.website.source"
                         lang={currentLang}
                     />
@@ -1203,18 +1120,11 @@
                 </p>
                 <a
                     target="_blank"
-                    href={"https://github.com/PenguinMod/PenguinMod-Home/issues"}
+                    href={"https://github.com/Blockaburra/PenguinMod-Home/issues"}
                 >
                     <LocalizedText
                         text="Report an issue"
                         key="home.footer.sections.info.reportissue"
-                        lang={currentLang}
-                    />
-                </a>
-                <a target="_blank" href={LINK.wiki}>
-                    <LocalizedText
-                        text="Wiki"
-                        key="home.footer.sections.community.wiki"
                         lang={currentLang}
                     />
                 </a>
@@ -1260,17 +1170,6 @@
                         lang={currentLang}
                     />
                 </a>
-            </div>
-            <div class="footer-section">
-                <p>
-                    <LocalizedText
-                        text="Funding"
-                        key="home.footer.sections.donate"
-                        lang={currentLang}
-                    />
-                </p>
-                <a href={"/support"}>Blockaburra</a>
-                <a target="_blank" href={LINK.donate.scratch}>Scratch</a>
             </div>
         </div>
     </div>

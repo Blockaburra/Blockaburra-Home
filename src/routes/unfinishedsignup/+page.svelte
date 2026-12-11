@@ -236,20 +236,20 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Sign Up</title>
-    <meta name="title" content="PenguinMod - Sign Up" />
-    <meta property="og:title" content="PenguinMod - Sign Up" />
-    <meta property="twitter:title" content="PenguinMod - Sign Up" />
+    <title>Blockaburra - Sign Up</title>
+    <meta name="title" content="Blockaburra - Sign Up" />
+    <meta property="og:title" content="Blockaburra - Sign Up" />
+    <meta property="twitter:title" content="Blockaburra - Sign Up" />
     <meta
         name="description"
-        content="Sign up for PenguinMod to start sharing your projects!"
+        content="Sign up for Blockaburra to start sharing your projects!"
     />
     <meta
         property="twitter:description"
-        content="Sign up for PenguinMod to start sharing your projects!"
+        content="Sign up for Blockaburra to start sharing your projects!"
     />
-    <meta property="og:url" content="https://penguinmod.com/signup" />
-    <meta property="twitter:url" content="https://penguinmod.com/signup" />
+    <meta property="og:url" content="https://blockaburra.pages.dev/signup" />
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/signup" />
 </svelte:head>
 
 {#if !embed}
@@ -339,7 +339,7 @@
                 {#if birthdayFaked}
                     <p class="birthday-warning">
                         <LocalizedText
-                            text="Did your parent/guardian give you permission to use PenguinMod?"
+                            text="Did your parent/guardian give you permission to use Blockaburra?"
                             key="birthday.requirement.faked.line1"
                             lang={currentLang}
                         />
@@ -364,7 +364,7 @@
                         `${TranslationHandler.textSafe(
                             "account.fields.agreements.personalinfo",
                             currentLang,
-                            "I agree to allow PenguinMod to collect and use my country and date of birth (or my child's if I am registering on their behalf) in accordance with the [Privacy Policy](/privacy).",
+                            "I agree to allow Blockaburra to collect and use my country and date of birth (or my child's if I am registering on their behalf) in accordance with the [Privacy Policy](/privacy).",
                         )}`,
                     )}
                 </span>
@@ -391,7 +391,7 @@
                     `${TranslationHandler.textSafe(
                         "signup.confirm.legal.alt",
                         currentLang,
-                        "By creating a PenguinMod account through any means provided on this page, you agree to abide by the [Terms of Service](/terms) and [Uploading Guidelines](/guidelines/uploading) and confirm that you have read the [Privacy Policy](/privacy) in its entirety. If you are a parent or guardian creating an account for a child, you agree to these terms on their behalf. If you are legally an adult, you confirm that you are creating this account for yourself.",
+                        "By creating a Blockaburra account through any means provided on this page, you agree to abide by the [Terms of Service](/terms) and [Uploading Guidelines](/guidelines/uploading) and confirm that you have read the [Privacy Policy](/privacy) in its entirety. If you are a parent or guardian creating an account for a child, you agree to these terms on their behalf. If you are legally an adult, you confirm that you are creating this account for yourself.",
                     )}`,
                 )}
             </p>

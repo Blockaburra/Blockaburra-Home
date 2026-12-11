@@ -147,10 +147,6 @@
         oauthFrame("github");
     }
 
-    function scratchOauth() {
-        oauthFrame("scratch");
-    }
-
     function passwordInputChanged(event) {
         password = event.target.value;
         wrongInfo = false;
@@ -269,32 +265,6 @@
                 </div>
             </button>
 
-            <button class="gsi-material-button" on:click={scratchOauth}>
-                <div class="gsi-material-button-state"></div>
-                <div class="gsi-material-button-content-wrapper">
-                    <div class="gsi-material-button-icon">
-                        <img
-                            src="/Scratch_S.svg"
-                            alt="Scratch"
-                            style="display:block;width:20px;height:20px;"
-                        />
-                    </div>
-                    <span class="gsi-material-button-contents">
-                        <LocalizedText
-                            text="Login with Scratch"
-                            key="login.oauth.scratch"
-                            lang={currentLang}
-                        />
-                    </span>
-                    <span style="display: none;">
-                        <LocalizedText
-                            text="Login with Scratch"
-                            key="login.oauth.scratch"
-                            lang={currentLang}
-                        />
-                    </span>
-                </div>
-            </button>
 
             <p class="or-line">
                 <LocalizedText

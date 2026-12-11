@@ -4,43 +4,43 @@ import { PUBLIC_STUDIO_URL } from "$env/static/public";
 
 export default {
     /**
-     * PenguinMod's normal page
+     * Blockaburra's normal page
      */
     base: `${PUBLIC_STUDIO_URL}/`,
 
     /**
-     * PenguinMod's editor page
+     * Blockaburra's editor page
      */
     editor: `${PUBLIC_STUDIO_URL}/editor.html`,
 
     /**
-     * PenguinMod's credits page
+     * Blockaburra's credits page
      */
-    credits: `${PUBLIC_STUDIO_URL}/credits.html`,
+    credits: "/credits.html",
     
     /**
-     * PenguinMod's contact page
+     * Blockaburra's contact page
      */
-    contact: `${PUBLIC_STUDIO_URL}/contact.html`,
+    contact: "https://github.com/Blockaburra/Blockaburra-Home/issues",
 
     /**
-     * PenguinMod's terms of service page
+     * Blockaburra's terms of service page
      */
     terms: "/terms",
 
     /**
-     * PenguinMod's privacy policy page
+     * Blockaburra's privacy policy page
      */
     privacy: "/privacy",
 
     /**
-     * PenguinMod's guideline pages for services
+     * Blockaburra's guideline pages for services
      */
     guidelines: {
         /**
-         * PenguinMod's project uploading guidelines
+         * Blockaburra's project uploading guidelines
          */
-        projects: `${PUBLIC_STUDIO_URL}/PenguinMod-Guidelines/PROJECTS`
+        projects: "/guidelines/uploading"
     },
 
     /**
@@ -52,34 +52,34 @@ export default {
     },
 
     /**
-     * PenguinMod's project page
+     * Blockaburra's project page
      */
     projects: `${ProjectApi.OriginApiUrl}/`,
 
     /**
-     * PenguinMod's my stuff page
+     * Blockaburra's my stuff page
      */
     mystuff: `${ProjectApi.OriginApiUrl}/mystuff`,
 
     /**
-     * PenguinMod's home page
+     * Blockaburra's home page
      */
-    home: "https://penguinmod.com/",
+    home: "https://blockaburra.pages.dev/",
 
     /**
-     * PenguinMod's packager page
+     * Blockaburra's packager page
      */
-    packager: `${PUBLIC_STUDIO_URL}/PenguinMod-Packager/`,
+    packager: "/PenguinMod-Packager",
 
     /**
-     * PenguinMod's unofficial wiki
+     * Blockaburra's unofficial wiki
      */
-    wiki: "https://wiki.penguinmod.com/wiki/Main_Page",
+    wiki: "https://github.com/Blockaburra",
 
     /**
-     * PenguinMod's Discord invite
+     * Blockaburra's Discord invite
      */
-    discord: "https://discord.gg/NZ9MBMYTZh",
+    discord: "https://github.com/Blockaburra/Blockaburra-Home/issues",
 
     /**
      * Scratch's website
@@ -92,17 +92,17 @@ export default {
     turbowarp: "https://turbowarp.org",
 
     /**
-     * PenguinMod's github page
+     * Blockaburra's github page
      */
-    github: "https://github.com/PenguinMod/",
+    github: "https://github.com/Blockaburra",
 
     /**
-     * PenguinMod's basic API
+     * Blockaburra's basic API
      */
-    basicApi: "https://penguinmod-basic-api.derpygamer2142.com/",
+    basicApi: "https://blockaburra-api.blockaburra.workers.dev/",
 
     /**
      * The admin panel for pm projects api
      */
-    adminPanel: "https://penguinmod.com/panel"
+    adminPanel: "/panel"
 }

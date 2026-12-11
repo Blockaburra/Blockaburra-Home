@@ -31,4 +31,14 @@ Disallow: /recompilepls.txt
 Disallow: /cdn-cgi/
 Disallow: /_app
 Disallow: /fn$
+Disallow: /settings
+Disallow: /mystuff
+Disallow: /messages
+Disallow: /signin
+Disallow: /signup
+Disallow: /changepassword
+Disallow: /resetpassword
+Disallow: /forgotpassword
+Disallow: /report
 Allow: /
+Sitemap: https://blockaburra.pages.dev/sitemap.xml

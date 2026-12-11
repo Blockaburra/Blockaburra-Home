@@ -37,10 +37,10 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Support Us</title>
-    <meta name="title" content="PenguinMod - Ladidadida" />
-    <meta property="og:title" content="PenguinMod - Ladidadidi" />
-    <meta property="twitter:title" content="PenguinMod - Sycmnailmbaifuttm" />
+    <title>Blockaburra - Signing in</title>
+    <meta name="title" content="Blockaburra - Signing in" />
+    <meta property="og:title" content="Blockaburra - Signing in" />
+    <meta property="twitter:title" content="Blockaburra - Signing in" />
 </svelte:head>
 
 <NavigationBar />

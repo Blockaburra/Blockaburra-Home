@@ -20,20 +20,20 @@
 </script>
 
 <svelte:head>
-  <title>PenguinMod - Thanks for donating!</title>
-  <meta name="title" content="PenguinMod - Thanks for donating!" />
-  <meta property="og:title" content="PenguinMod - Thanks for donating!" />
-  <meta property="twitter:title" content="PenguinMod - Thanks for donating!" />
+  <title>Blockaburra - Thanks for donating!</title>
+  <meta name="title" content="Blockaburra - Thanks for donating!" />
+  <meta property="og:title" content="Blockaburra - Thanks for donating!" />
+  <meta property="twitter:title" content="Blockaburra - Thanks for donating!" />
   <meta
     name="description"
-    content="Help support PenguinMod and it's development!"
+    content="Help support Blockaburra and it's development!"
   />
   <meta
     property="twitter:description"
-    content="Help support PenguinMod and it's development!"
+    content="Help support Blockaburra and it's development!"
   />
-  <meta property="og:url" content="https://penguinmod.com/support" />
-  <meta property="twitter:url" content="https://penguinmod.com/support" />
+  <meta property="og:url" content="https://blockaburra.pages.dev/support" />
+  <meta property="twitter:url" content="https://blockaburra.pages.dev/support" />
 </svelte:head>
 
 <NavigationBar />
@@ -56,7 +56,7 @@
   <div class="section-content">
     <p>
       <LocalizedText
-          text="We hope you continue to support PenguinMod, even if it's not with money but by sharing and using our service!"
+          text="We hope you continue to support Blockaburra, even if it's not with money but by sharing and using our service!"
           key="donated.subtitle"
           lang={currentLang}
       />
@@ -78,14 +78,14 @@
             ) || TranslationHandler.text(
               "donated.perks.howto",
               'en'
-            )).replace('{{EMAIL}}', `<a href="mailto:penguinmodhelp@gmail.com">penguinmodhelp@gmail.com</a>`)}
+            )).replace('{{EMAIL}}', `<a href="https://github.com/Blockaburra/Blockaburra-Home/issues">GitHub issues</a>`)}
           </i>
         </p>
     </div>
     <div style="height: 32px;" />
     <p>
       <LocalizedText
-          text="Your donation can help us fund PenguinMod's server and domain!"
+          text="Your donation can help us fund Blockaburra's server and domain!"
           key="donated.location"
           lang={currentLang}
       />

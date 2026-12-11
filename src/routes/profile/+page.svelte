@@ -634,13 +634,13 @@
         };
 
     const doesntShowRedirectURLs = [
-        /https:\/\/([a-z]+\.|)penguinmod\.com/i,
+        /https:\/\/blockaburra\.pages\.dev/i,
         /https:\/\/([a-z]+\.|)scratch\.org/i,
         /https:\/\/([a-z]+\.|)scratch\.mit\.edu/i,
         /https:\/\/(?!share\.)([a-z]+\.)?turbowarp\.org/i,
     ];
     const safeURLs = [
-        /https:\/\/([a-z]+\.|)penguinmod\.com/i,
+        /https:\/\/blockaburra\.pages\.dev/i,
         /https:\/\/([a-z]+\.|)scratch\.org/i,
         /https:\/\/([a-z]+\.|)scratch\.mit\.edu/i,
         /https:\/\/([a-z]+\.|)turbowarp\.org/i,
@@ -661,7 +661,7 @@
     ];
     md.renderer.rules.link_open = function (tokens, idx, options, env, self) {
         const href = String(tokens[idx].attrGet("href"));
-        // only force open in new tab if we are not penguinmod.com
+        // only force open in new tab if we are not blockaburra.pages.dev
         if (!href.match(safeURLs[1])) {
             tokens[idx].attrSet("target", "_blank");
         }
@@ -670,7 +670,7 @@
             const base64 = encodeURIComponent(btoa(href));
             tokens[idx].attrSet(
                 "href",
-                `https://penguinmod.com/redirect?t=${base64}`,
+                `https://blockaburra.pages.dev/redirect?t=${base64}`,
             );
         }
 
@@ -728,7 +728,7 @@
                 if (/^\d{6,}$/.test(id)) {
                     return `<a href="${PUBLIC_STUDIO_URL}/#${id}" target="_blank">#${id}</a>`;
                 }
-                return `<a href="https://penguinmod.com/search?q=%23${id}">#${id}</a>`;
+                return `<a href="https://blockaburra.pages.dev/search?q=%23${id}">#${id}</a>`;
             });
             textChanged = true;
         }

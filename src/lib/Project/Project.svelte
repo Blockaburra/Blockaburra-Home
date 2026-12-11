@@ -80,7 +80,7 @@
         })}`;
     }
 
-    const projectLink = linkOverride ? linkOverride : `${LINK.base}#${id}`;
+    const projectLink = linkOverride ? linkOverride : `/project?id=${id}`;
     const projectAuthorLink = linkOverride
         ? linkOverride
         : `/profile?user=${author.username}`;

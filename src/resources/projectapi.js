@@ -8,6 +8,12 @@ import JSZip from "jszip";
 import Authentication from "./authentication";
 
 let OriginApiUrl = PUBLIC_API_URL;
+function authHeaders() {
+    try {
+        const token = localStorage.getItem("token");
+        return token ? { Authorization: `Bearer ${token}` } : {};
+    } catch { return {}; }
+}
 
 function MB(num) {
     const Kb = num / 1000;
@@ -177,6 +183,12 @@ class ProjectApi {
                 byQuery.shift();
                 api = `${OriginApiUrl}/api/v1/projects/getprojectsbyauthor?page=${page}&authorUsername=${encodeURIComponent(byQuery.join())}`;
                 break;
+            case "studio": {
+                const studioQuery = searchQuery.split(":");
+                studioQuery.shift();
+                api = `${OriginApiUrl}/api/v1/studios/search?page=${page}&query=${encodeURIComponent(studioQuery.join(":"))}`;
+                break;
+            }
             case "remixes":
                 const projectID = searchQuery.split(":");
                 projectID.shift();
@@ -278,7 +290,7 @@ class ProjectApi {
     static getProjectMeta(id) {
         return new Promise((resolve, reject) => {
             const url = `${OriginApiUrl}/api/v1/projects/getproject?projectID=${encodeURIComponent(id)}&requestType=metadata`;
-            fetch(url)
+            fetch(url, { headers: authHeaders() })
                 .then((res) => {
                     if (!res.ok) {
                         res.text().then(reject);
@@ -334,10 +346,67 @@ class ProjectApi {
         });
     }
 
+    static async getComments(id) {
+        const res = await fetch(`${OriginApiUrl}/api/v1/projects/comments?projectID=${encodeURIComponent(id)}`, { headers: authHeaders() });
+        if (!res.ok) throw new Error(await res.text());
+        return (await res.json()).comments || [];
+    }
+    static async addComment(id, body) {
+        const res = await fetch(`${OriginApiUrl}/api/v1/projects/comments`, {
+            method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() },
+            body: JSON.stringify({ projectID: Number(id), body }),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        return (await res.json()).comment;
+    }
+    static async deleteComment(commentId) {
+        const res = await fetch(`${OriginApiUrl}/api/v1/projects/deletecomment`, {
+            method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() },
+            body: JSON.stringify({ commentID: Number(commentId) }),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        return res.json();
+    }
+    static async downloadProject(id) {
+        // Returns a .pmp ArrayBuffer (same conversion as getProjectFile).
+        return ProjectApi.getProjectFile(id);
+    }
+    static async getProjectAccessToken(id) {
+        const res = await fetch(`${OriginApiUrl}/api/v1/projects/accesstoken`, {
+            method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() },
+            body: JSON.stringify({ projectID: Number(id) }),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        return (await res.json()).token;
+    }
+    static async editorUrlForProject(id, isPrivate) {
+        const base = `${PUBLIC_STUDIO_URL}/#${id}`;
+        if (!isPrivate) return base;
+        const token = await ProjectApi.getProjectAccessToken(id);
+        return `${PUBLIC_STUDIO_URL}/?bauth=${encodeURIComponent(token)}#${id}`;
+    }
+    static async listStudios(query = "", page = 0) {
+        const res = await fetch(`${OriginApiUrl}/api/v1/studios/search?page=${page}&query=${encodeURIComponent(query)}`);
+        if (!res.ok) throw new Error(await res.text());
+        return res.json();
+    }
+    static async getStudio(id) {
+        const res = await fetch(`${OriginApiUrl}/api/v1/studios/get?id=${encodeURIComponent(id)}`, { headers: authHeaders() });
+        if (!res.ok) throw new Error(await res.text());
+        return res.json();
+    }
+    static async studioAction(action, payload) {
+        const res = await fetch(`${OriginApiUrl}/api/v1/studios/${action}`, {
+            method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() },
+            body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        return res.json();
+    }
     static getProjectFile(id) {
         return new Promise((resolve, reject) => {
             const url = `${OriginApiUrl}/api/v1/projects/getprojectwrapper?projectId=${encodeURIComponent(id)}`;
-            fetch(url)
+            fetch(url, { headers: authHeaders() })
                 .then((res) => {
                     if (!res.ok) {
                         res.text().then(reject);

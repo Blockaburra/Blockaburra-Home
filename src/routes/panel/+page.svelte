@@ -46,6 +46,16 @@
     let costumeMd5;
     let soundMd5;
     let tab = "";
+    let recentErrors = null;
+    async function loadRecentErrors() {
+        try {
+            const res = await fetch(`${PUBLIC_API_URL}/api/v1/admin/errors`, {
+                headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+            });
+            if (!res.ok) throw new Error(await res.text());
+            recentErrors = (await res.json()).errors || [];
+        } catch (e) { alert("Could not load errors: " + e); }
+    }
     let admin = false;
     let loggedIn = null;
     /** @type {HTMLInputElement} */
@@ -3031,6 +3041,18 @@
                                 </Button>
                             </div>
                         </div>
+                    </div>
+                    <div class="misc-member">
+                        <strong>Recent API errors</strong>
+                        <p>Last 50 unhandled API errors (also in Cloudflare dashboard → Workers → blockaburra-api → Logs).</p>
+                        <Button on:click={loadRecentErrors}>Load recent errors</Button>
+                        {#if recentErrors}
+                            {#each recentErrors as err}
+                                <p><code>{err.created_at} {err.method} {err.route}</code><br />{err.message}</p>
+                            {:else}
+                                <p>No errors recorded. Nice.</p>
+                            {/each}
+                        {/if}
                     </div>
                     <div class="misc-member access-toggles">
                         <div class="can-upload-toggle">

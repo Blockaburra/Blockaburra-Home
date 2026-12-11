@@ -31,9 +31,9 @@
     const fetchNewProjects = () => {
         ProjectApi.searchProjects(page, searchQuery, localStorage.getItem("username"), localStorage.getItem("token"), true, reverse)
             .then((result) => {
-                if (searchQuery.startsWith("user:")) {
-                    searchType = "user"
-                }
+                if (searchQuery.startsWith("user:")) searchType = "user";
+                else if (searchQuery.startsWith("studio:")) searchType = "studio";
+                else searchType = "project";
                 projects.push(...result);
                 projects = projects;
                 if (projects.length <= 0) {
@@ -108,15 +108,19 @@
     <div class="section-searchType">
         <Button
             label="Projects"
-            link={searchQuery.startsWith("studio:")
-                ? `?q=${searchQuery.replace("studio:", "")}`
-                : `?q=${searchQuery}`}
+            link={`?q=${searchQuery.replace(/^(studio:|user:)/, "")}`}
+        />
+        <Button
+            label="Users"
+            link={searchQuery.startsWith("user:")
+                ? `?q=${searchQuery}`
+                : `?q=user:${searchQuery.replace(/^(studio:|user:)/, "")}`}
         />
         <Button
             label="Studios"
             link={searchQuery.startsWith("studio:")
                 ? `?q=${searchQuery}`
-                : `?q=studio:${searchQuery}`}
+                : `?q=studio:${searchQuery.replace(/^(studio:|user:)/, "")}`}
         />
     </div>
 
@@ -147,6 +151,16 @@
                 <div style="margin-top: 16px;">
                     <LoadingSpinner enableTips={true} />
                 </div>
+            {/each}
+        {:else if projects[0] !== "notfound" && searchType === "studio"}
+            {#each projects as studio}
+                <a href={`/studios?id=${studio.id}`} class="user-block">
+                    <p><b>{studio.title}</b></p>
+                    <p>by {studio.owner.username} · {studio.projects} project(s)</p>
+                    <p>{studio.description}</p>
+                </a>
+            {:else}
+                <div style="margin-top: 16px;"><LoadingSpinner enableTips={true} /></div>
             {/each}
         {:else}
             <div>
@@ -224,7 +238,6 @@
         width: 100%;
         margin: 0;
         text-align: center;
-        display: none;
     }
 
     .more-projects-wrapper {

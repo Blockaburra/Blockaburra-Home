@@ -43,151 +43,62 @@
         </div>
     
         <main>
-            <!-- UPDATE THIS WHEN MAKING CONTENT CHANGES -->
-            <p><i>Updated April 26th, 2025 (Mountain Time)</i></p>
-
-            <!-- some things are intentionally not formatted as they are in the HTML file on the website -->
-            <p>
-                This document applies to
-                <a href="https://penguinmod.com">https://penguinmod.com</a>,
-                <a href="{PUBLIC_STUDIO_URL}">{PUBLIC_STUDIO_URL}</a>,
-                <a href="https://extensions.penguinmod.com">https://extensions.penguinmod.com</a>,
-                <a href="https://projects.penguinmod.com">https://projects.penguinmod.com</a>,
-                and any other penguinmod.com subdomains.
-            </p>
-            <p>
-                You may see websites such as <a href="https://scratch.mit.edu/">"Scratch"</a>,
-                <a href="https://turbowarp.org/">"TurboWarp"</a>, <a href="https://oauth2.scratch-wiki.info/">"Scratch OAuth2"</a>,
-                and <a href="https://auth.itinerary.eu.org/">"Scratch Authentication"</a>
-                referenced in multiple places.
-            </p>
-            <p>
-                A "Service Administrator", "Admin", "Moderator", "Mod" or "Administrator" is a person who can either
-                directly access the server files for Blockaburra,
-                or a person who can contact the server host that is able to access the server files and server process.
-                "Host" may also refer to the server host of Blockaburra's project sharing.
-            </p>
-            <p>
-                A "Project Moderator" is a person who has the ability to remove projects or content from those projects,
-                and reply or send messages to users who had moderation actions happen towards their project or account.
-                These users may also be able to edit profile information about another user.
-            </p><p>
-                These people can contact Administrators aswell, and may have extra permissions such as banning users.
-            </p>
-
-            <h2>General</h2>
-            <p>
-                By using Blockaburra, you agree to the terms outlined below. If you do not agree with these terms, please refrain from
-                using our website.
-            </p>
-
-            <h2>Your use of Blockaburra</h2>
-            <p>
-                When uploading projects or posting content on Blockaburra, your content must abide by the
-                <a href="/guidelines/uploading">Uploading Guidelines</a> and Terms of Service
-                at all times. 
-            </p>
-            <p>
-                Failure to follow these rules may result in restrictions on publishing projects, updating projects, remixing projects, or editing profile information. 
-                Blockaburra has the right to remove/limit your access to any services we provide if we believe you
-                are violating these guidelines or the Terms of Service.
-            </p>
-            <p>
-                Accounts may be limited from certain features, deleted, or prevented from being used if they are found to violate the 
-                <a href="/guidelines/uploading">Uploading Guidelines</a> or the Terms of Service.
-            </p>
-            <p>
-                Engaging in or encouraging abusive behavior toward Blockaburra systems, such as mass reporting, impersonation,
-                exploiting bugs to cause harm, botting, manipulating statistics like likes, votes, and views,
-                circumventing bans or deletions, or incentivizing others to break Blockaburra's rules, is strictly prohibited.
-                <br>
-                Violations may lead to limiting your account's access to certain features, account deletion, or permanent loss of access to Blockaburra's services.
-            </p>
-            <p>
-                Using Blockaburra's services to engage in, promote, or facilitate illegal activities, including but not limited to breaking laws in your country, region, or area, is strictly prohibited.
-                <br>
-                Violations may lead to limiting your account's access to certain features, account deletion, or permanent loss of access to Blockaburra's services.
-                <br>
-                Serious offenses may result in your account information being shared with law enforcement authorities.
-            </p>
-
-            <h2>Copyright</h2>
-            <p>
-                You may not include copyrighted content in your projects. You are responsible for making sure you have the necessary
-                rights, licenses, or permission for any user-generated content you submit to Blockaburra. You may get your projects, profile info
-                or posts removed, and or face punishment if you do not properly check whether or not you have permission to include something
-                in your content.
-            </p>
-            <p>
-                If you are a company, individual, etc. and you believe your copyright has been violated,
-                please view contact methods here: <a href="https://github.com/Blockaburra/Blockaburra-Home/issues">Contact Us</a>
-            </p>
-
-            <h2>Advertisements</h2>
-            <p>
-                We may use Google AdSense to display advertisements on Blockaburra. These ads are provided by Google
-                and are subject to Google's policies. Blockaburra is not responsible for the content of these ads.
-            </p>
-
-            <h2>Security</h2>
-            <ul>
-                <li><b>Authentication System:</b> Blockaburra allows users to use third-party websites to login or create accounts, such as
-                    <a href="https://oauth2.scratch-wiki.info/">"Scratch OAuth2"</a>,
-                    <a href="https://google.com/">"Google"</a>,
-                    or <a href="https://github.com/">"GitHub"</a>
-                    . Blockaburra also provides it's own secure authentication system for account creation and login.</li>
-                <li><b>Vulnerabilities:</b> Blockaburra has active developers and a small set of users looking through our code to ensure proper security.</li>
-            </ul>
-
-            <h2>Exclusion of Damages</h2>
-            <p>
-                Blockaburra, its owners, administrators, and affiliates do not assume responsibility for
-                any issues, damages, or consequences arising from the use of the website.
-            </p>
-            <p>
-                Blockaburra is not liable for any direct, indirect, incidental, consequential,
-                or special damages, including but not limited to loss of data, revenue, or profits.
-            </p>
-
-            <h2>Use at Your Own Risk</h2>
-            <p>
-                Despite above security measures, users must acknowledge that they are using Blockaburra at their own risk.
-                Blockaburra is not responsible for any harm, loss, or damage to users' devices, data, or any other property.
-            </p>
-
-            <h2>Warranties</h2>
-            <p>
-                Blockaburra makes no warranties, express or implied, regarding the accuracy,
-                reliability, or availability of the website or its content.
-            </p>
-
-            <h2>Changes to Terms</h2>
-            <p>
-                Blockaburra reserves the right to update or modify these terms of service at any time. Users are
-                encouraged to review this document periodically for any changes.
-            </p><p>
-                Blockaburra will make effort to let users know of any changes to Uploading Guidelines, Terms of Service, or Privacy Policy through
-                the website's messaging system and third-party services Blockaburra may have a presence on.
-            </p><p>
-                By continuing to use Blockaburra, you agree to abide by the most recent version of these terms.
-            </p>
-
-            <h2>Contact</h2>
-
-            <p>Contact us via <a href="https://github.com/Blockaburra/Blockaburra-Home/issues">GitHub issues</a></p>
-            <p>Blockaburra is an open-source fork of PenguinMod; thanks to the PenguinMod team for the original project.</p>
-
-            <div style="width: 100%; height: 32px;"></div>
-
-            <p>
-                <a href="/privacy">Privacy Policy</a>
-            </p>
-            <p>
-                <a href="https://github.com/Blockaburra/Blockaburra-Home/issues">Contact Us</a>
-            </p>
-
-            <div style="width: 100%; height: 32px;"></div>
-        </main>
+<p><i>Updated 11 December 2026</i></p>
+<p>Blockaburra is a free, open-source, Aussie-flavoured block-coding community at
+<a href="https://blockaburra.pages.dev">blockaburra.pages.dev</a>, with its editor at
+<a href="{PUBLIC_STUDIO_URL}">{PUBLIC_STUDIO_URL}</a>. It is run as a hobby/community
+project, not by a company. By using Blockaburra you agree to these terms; if you do
+not agree, please do not use the site.</p>
+<h2>Accounts</h2>
+<p>You can sign up with a username and password, or sign in with GitHub or Google.
+Scratch sign-in is not available. There is no email verification and no
+password-reset email, so keep your password somewhere safe; if you are signed in
+you can change it from Settings. Keep your account secure — you are responsible
+for activity under it. The username "admin" is reserved.</p>
+<h2>Your projects and content</h2>
+<p>You keep ownership of projects, comments, profile text and other content you
+post. By posting public content you give Blockaburra permission to store and
+display it so the site can work (for example, showing your project, thumbnail
+and username to visitors, and letting others remix public projects). Only upload
+content you have the rights to use. Project uploads are capped at 5 MB.</p>
+<p>Private projects are only visible to you and site admins. Public projects can
+be viewed, downloaded and remixed by others, with credit to the original author.</p>
+<h2>Community rules</h2>
+<ul>
+<li>Be kind. No harassment, hate, impersonation, spam or scams.</li>
+<li>Keep it suitable for a general audience, including younger coders. No sexual,
+violent or otherwise inappropriate content.</li>
+<li>Do not post other people's personal information.</li>
+<li>No illegal content or activity, and no copyrighted content you do not have
+permission to use.</li>
+<li>Do not abuse the service: no botting, mass reporting, ban evasion, exploiting
+bugs to harm others, or hammering the API. Rate limits apply.</li>
+</ul>
+<p>See also the <a href="/guidelines/uploading">Uploading Guidelines</a>.</p>
+<h2>Moderation</h2>
+<p>Admins and moderators may remove or reject projects and comments, feature
+projects, suspend or ban accounts, and delete accounts that break these terms.
+You can report projects and users from their pages. Serious or illegal matters
+may be passed to the relevant authorities.</p>
+<h2>Deleting your account</h2>
+<p>You can delete your own account from Settings (password confirmation required).
+That deletes your account, projects and stored files, comments and sign-in links.
+Admin accounts cannot delete themselves from Settings, to avoid accidents.</p>
+<h2>No warranties</h2>
+<p>Blockaburra is provided free, "as is", with no guarantee it will always be
+available or that data will never be lost. Keep your own copies of projects you
+care about (Download on a project page). To the extent allowed by law, the people
+running Blockaburra are not liable for loss or damage from using the site.</p>
+<h2>Changes and contact</h2>
+<p>These terms may change; the date above will be updated. Continuing to use
+Blockaburra means you accept the current terms. Questions or copyright concerns:
+<a href="https://github.com/Blockaburra/Blockaburra-Home/issues">GitHub issues</a>.</p>
+<p>Blockaburra is an open-source fork of PenguinMod; thanks to the PenguinMod team
+for the original project. Blockaburra is not affiliated with PenguinMod, Scratch,
+TurboWarp, the Scratch Team, or the Scratch Foundation.</p>
+<p><a href="/privacy">Privacy Policy</a></p>
+<div style="width: 100%; height: 32px;"></div>
+</main>
     </div>
     
     <style>

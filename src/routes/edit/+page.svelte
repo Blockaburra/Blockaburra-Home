@@ -345,7 +345,7 @@
                         message = TranslationHandler.textSafe(
                             "uploading.error.illegalwordsused",
                             currentLang,
-                            "Words or phrases were used that are not allowed in PenguinMod. Please check through your project's details for any inappropriate words or phrases.",
+                            "Words or phrases were used that are not allowed in Blockaburra. Please check through your project's details for any inappropriate words or phrases.",
                         );
                         break;
                     default:
@@ -502,14 +502,14 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Edit {projectName}</title>
-    <meta name="title" content="PenguinMod - Edit" />
-    <meta property="og:title" content="PenguinMod - Edit" />
-    <meta property="twitter:title" content="PenguinMod - Edit" />
+    <title>Blockaburra - Edit {projectName}</title>
+    <meta name="title" content="Blockaburra - Edit" />
+    <meta property="og:title" content="Blockaburra - Edit" />
+    <meta property="twitter:title" content="Blockaburra - Edit" />
     <meta name="description" content="Edit your project." />
     <meta property="twitter:description" content="Edit your project." />
-    <meta property="og:url" content="https://penguinmod.com/edit" />
-    <meta property="twitter:url" content="https://penguinmod.com/edit" />
+    <meta property="og:url" content="https://blockaburra.pages.dev/edit" />
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/edit" />
 </svelte:head>
 
 <NavigationBar />
@@ -546,11 +546,11 @@
                 <div class="card-projects">
                     <iframe
                         title="Guidelines Page"
-                        src="https://studio.penguinmod.com/PenguinMod-Guidelines/PROJECTS"
+                        src="/guidelines/uploading"
                     />
                 </div>
                 <a
-                    href="https://studio.penguinmod.com/PenguinMod-Guidelines/PROJECTS"
+                    href="/guidelines/uploading"
                     style="margin-top:6px;color:dodgerblue"
                     target="_blank"
                 >

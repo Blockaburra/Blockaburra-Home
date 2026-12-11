@@ -93,14 +93,14 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Standing</title>
-    <meta name="title" content="PenguinMod - Standing" />
-    <meta property="og:title" content="PenguinMod - Standing" />
-    <meta property="twitter:title" content="PenguinMod - Standing" />
+    <title>Blockaburra - Standing</title>
+    <meta name="title" content="Blockaburra - Standing" />
+    <meta property="og:title" content="Blockaburra - Standing" />
+    <meta property="twitter:title" content="Blockaburra - Standing" />
     <meta name="description" content="See your account standing." />
     <meta property="twitter:description" content="See your account standing." />
-    <meta property="og:url" content="https://penguinmod.com/standing" />
-    <meta property="twitter:url" content="https://penguinmod.com/standing" />
+    <meta property="og:url" content="https://blockaburra.pages.dev/standing" />
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/standing" />
 </svelte:head>
 
 <NavigationBar />

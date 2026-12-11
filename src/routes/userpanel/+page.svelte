@@ -7,13 +7,13 @@
 
 <svelte:head>
     <title>Redirecting</title>
-    <meta name="title" content="PenguinMod - Home" />
-    <meta property="og:title" content="PenguinMod - Home" />
-    <meta property="twitter:title" content="PenguinMod - Home">
+    <meta name="title" content="Blockaburra - Home" />
+    <meta property="og:title" content="Blockaburra - Home" />
+    <meta property="twitter:title" content="Blockaburra - Home">
     <meta name="description" content="The area where featured projects and community stuff & info is shown.">
     <meta property="twitter:description" content="The area where featured projects and community stuff & info is shown.">
-    <meta property="og:url" content="https://penguinmod.com/">
-    <meta property="twitter:url" content="https://penguinmod.com/">
+    <meta property="og:url" content="https://blockaburra.pages.dev/">
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/">
 </svelte:head>
 <div>
     If you are not redirected automatically,

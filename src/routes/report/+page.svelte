@@ -273,20 +273,20 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Report</title>
-    <meta name="title" content="PenguinMod - Report" />
-    <meta property="og:title" content="PenguinMod - Report" />
-    <meta property="twitter:title" content="PenguinMod - Report" />
+    <title>Blockaburra - Report</title>
+    <meta name="title" content="Blockaburra - Report" />
+    <meta property="og:title" content="Blockaburra - Report" />
+    <meta property="twitter:title" content="Blockaburra - Report" />
     <meta
         name="description"
-        content="Report a specific project or user on PenguinMod."
+        content="Report a specific project or user on Blockaburra."
     />
     <meta
         property="twitter:description"
-        content="Report a specific project or user on PenguinMod."
+        content="Report a specific project or user on Blockaburra."
     />
-    <meta property="og:url" content="https://penguinmod.com/report" />
-    <meta property="twitter:url" content="https://penguinmod.com/report" />
+    <meta property="og:url" content="https://blockaburra.pages.dev/report" />
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/report" />
 </svelte:head>
 
 <NavigationBar />

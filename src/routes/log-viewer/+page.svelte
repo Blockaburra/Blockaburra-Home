@@ -166,14 +166,14 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Log Viewer</title>
-    <meta name="title" content="PenguinMod - Log Viewer" />
-    <meta property="og:title" content="PenguinMod - Log Viewer" />
-    <meta property="twitter:title" content="PenguinMod - Log Viewer">
-    <meta name="description" content="A utility for viewing the contents of a PenguinMod log file, and browsing the code that made those logs.">
-    <meta property="twitter:description" content="A utility for viewing the contents of a PenguinMod log file, and browsing the code that made those logs.">
-    <meta property="og:url" content="https://penguinmod.com/log-viewer">
-    <meta property="twitter:url" content="https://penguinmod.com/log-viewer">
+    <title>Blockaburra - Log Viewer</title>
+    <meta name="title" content="Blockaburra - Log Viewer" />
+    <meta property="og:title" content="Blockaburra - Log Viewer" />
+    <meta property="twitter:title" content="Blockaburra - Log Viewer">
+    <meta name="description" content="A utility for viewing the contents of a Blockaburra log file, and browsing the code that made those logs.">
+    <meta property="twitter:description" content="A utility for viewing the contents of a Blockaburra log file, and browsing the code that made those logs.">
+    <meta property="og:url" content="https://blockaburra.pages.dev/log-viewer">
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/log-viewer">
 </svelte:head>
 
 <NavigationBar />

@@ -46,6 +46,22 @@
     };
 
     let currentTab = "account";
+    let deletePassword = "";
+    async function deleteOwnAccount() {
+        if (!confirm("PERMANENTLY delete your Blockaburra account, projects and files? This cannot be undone.")) return;
+        try {
+            const res = await fetch(`${PUBLIC_API_URL}/api/v1/users/deleteownaccount`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem("token")}` },
+                body: JSON.stringify({ password: deletePassword }),
+            });
+            if (!res.ok) throw new Error(await res.text());
+            localStorage.removeItem("token");
+            localStorage.removeItem("username");
+            alert("Your account has been deleted.");
+            location.href = "/";
+        } catch (e) { alert("Could not delete account: " + e); }
+    }
     const changeTab = (to) => {
         currentTab = to;
     };
@@ -787,19 +803,10 @@
                                 <img src="/account/add.svg" alt="Add" />
                             {/if}
                         </button>
-                        <button
-                            class="login-method-selector"
-                            on:click={() =>
-                                loginMethodToggled("scratch", "Scratch")}
-                        >
-                            <img src="/Scratch_S.svg" alt="Scratch" />
-                            <span> Scratch </span>
-                            {#if loginMethods.includes("scratch")}
-                                <img src="/account/remove.svg" alt="Remove" />
-                            {:else}
-                                <img src="/account/add.svg" alt="Add" />
-                            {/if}
-                        </button>
+                        <h2>Delete account</h2>
+                        <p>Permanently deletes your account, projects, stored files and comments. Admin accounts cannot delete themselves here. Enter your password to confirm.</p>
+                        <input type="password" bind:value={deletePassword} placeholder="Your password" autocomplete="current-password" />
+                        <button on:click={deleteOwnAccount}>Delete my account</button>
                     {/if}
                 </div>
             </div>

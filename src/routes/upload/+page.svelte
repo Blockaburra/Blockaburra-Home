@@ -486,7 +486,7 @@
                         message = TranslationHandler.textSafe(
                             "uploading.error.illegalwordsused",
                             currentLang,
-                            "Words or phrases were used that are not allowed in PenguinMod. Please check through your project's details for any inappropriate words or phrases.",
+                            "Words or phrases were used that are not allowed in Blockaburra. Please check through your project's details for any inappropriate words or phrases.",
                         );
                         break;
                     default:
@@ -797,20 +797,20 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Upload</title>
-    <meta name="title" content="PenguinMod - Upload" />
-    <meta property="og:title" content="PenguinMod - Upload" />
-    <meta property="twitter:title" content="PenguinMod - Upload" />
+    <title>Blockaburra - Upload</title>
+    <meta name="title" content="Blockaburra - Upload" />
+    <meta property="og:title" content="Blockaburra - Upload" />
+    <meta property="twitter:title" content="Blockaburra - Upload" />
     <meta
         name="description"
-        content="Upload your project to PenguinMod, for the whole world to see."
+        content="Upload your project to Blockaburra, for the whole world to see."
     />
     <meta
         property="twitter:description"
-        content="Upload your project to PenguinMod, for the whole world to see."
+        content="Upload your project to Blockaburra, for the whole world to see."
     />
-    <meta property="og:url" content="https://penguinmod.com/upload" />
-    <meta property="twitter:url" content="https://penguinmod.com/upload" />
+    <meta property="og:url" content="https://blockaburra.pages.dev/upload" />
+    <meta property="twitter:url" content="https://blockaburra.pages.dev/upload" />
 </svelte:head>
 
 <NavigationBar />
@@ -982,11 +982,11 @@
                 <div class="card-projects">
                     <iframe
                         title="Guidelines Page"
-                        src="https://studio.penguinmod.com/PenguinMod-Guidelines/PROJECTS"
+                        src="/guidelines/uploading"
                     />
                 </div>
                 <a
-                    href="https://studio.penguinmod.com/PenguinMod-Guidelines/PROJECTS"
+                    href="/guidelines/uploading"
                     style="margin-top:6px;color:dodgerblue"
                     target="_blank"
                 >

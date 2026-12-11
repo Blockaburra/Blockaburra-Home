@@ -136,10 +136,6 @@
         toOAuthPage("github");
     }
 
-    function scratchOauth() {
-        toOAuthPage("scratch");
-    }
-
     function changePassword() {
         changingPassword = true;
         Authentication.changePassword(username, token, oldPassword, password)
@@ -162,22 +158,22 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Change Password</title>
-    <meta name="title" content="PenguinMod - Change Password" />
-    <meta property="og:title" content="PenguinMod - Change Password" />
-    <meta property="twitter:title" content="PenguinMod - Change Password" />
+    <title>Blockaburra - Change Password</title>
+    <meta name="title" content="Blockaburra - Change Password" />
+    <meta property="og:title" content="Blockaburra - Change Password" />
+    <meta property="twitter:title" content="Blockaburra - Change Password" />
     <meta
         name="description"
-        content="Change your password for PenguinMod to access your account with a new password"
+        content="Change your password for Blockaburra to access your account with a new password"
     />
     <meta
         property="twitter:description"
-        content="Change your password for PenguinMod to access your account with a new password"
+        content="Change your password for Blockaburra to access your account with a new password"
     />
-    <meta property="og:url" content="https://penguinmod.com/changepassword" />
+    <meta property="og:url" content="https://blockaburra.pages.dev/changepassword" />
     <meta
         property="twitter:url"
-        content="https://penguinmod.com/changepassword"
+        content="https://blockaburra.pages.dev/changepassword"
     />
 </svelte:head>
 
@@ -190,7 +186,7 @@
         <div class="profile-section">
             <img src="/account/profile_sheet.png" alt="Profiles" />
         </div>
-        <h1 style="margin-block:4px">PenguinMod</h1>
+        <h1 style="margin-block:4px">Blockaburra</h1>
         <p>
             <LocalizedText
                 text="Change Your Password"
@@ -271,35 +267,6 @@
                         <LocalizedText
                             text="Change your password with GitHub"
                             key="password.update.oauth.github"
-                            lang={currentLang}
-                        />
-                    </span>
-                </div>
-            </button>
-        {/if}
-
-        {#if loginMethods.includes("scratch")}
-            <button class="gsi-material-button" on:click={scratchOauth}>
-                <div class="gsi-material-button-state"></div>
-                <div class="gsi-material-button-content-wrapper">
-                    <div class="gsi-material-button-icon">
-                        <img
-                            src="/Scratch_S.svg"
-                            alt="Scratch"
-                            style="display:block;width:20px;height:20px;"
-                        />
-                    </div>
-                    <span class="gsi-material-button-contents">
-                        <LocalizedText
-                            text="Change your password with Scratch"
-                            key="password.update.oauth.scratch"
-                            lang={currentLang}
-                        />
-                    </span>
-                    <span style="display: none;">
-                        <LocalizedText
-                            text="Change your password with Scratch"
-                            key="password.update.oauth.scratch"
                             lang={currentLang}
                         />
                     </span>

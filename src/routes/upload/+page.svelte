@@ -457,7 +457,7 @@
             project: projectData,
             priv,
         })
-            .then((projectId) => open(`${PUBLIC_STUDIO_URL}/#${projectId}`))
+            .then((projectId) => open(`/projects/${projectId}/editor`))
             .catch((err) => {
                 let message = "";
                 switch (err) {

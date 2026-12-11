@@ -198,7 +198,7 @@
         switch (type) {
             case "upload":
             case "remix":
-                return `${PUBLIC_STUDIO_URL}/#${content.id}`;
+                return `/projects/${content.id}/editor`;
             case "posted":
                 return `/profile?user=${author}&post=${content.id}`;
             case "announcement":
@@ -284,7 +284,9 @@
 
         const projectHash = location.hash.replace("#", "");
         if (projectHash.length > 0) {
-            location.href = `${PUBLIC_STUDIO_URL}/#${projectHash}`;
+            location.href = /^\d+$/.test(projectHash)
+                ? `/projects/${projectHash}/editor`
+                : `/projects/editor#${projectHash}`;
             return;
         }
 

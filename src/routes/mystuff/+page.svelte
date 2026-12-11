@@ -316,7 +316,7 @@
                 <p>No projects here yet — your Blockaburra creations will
                 show up on this page once you save one.</p>
                 <p>
-                    <Button label="Create a project" link={PUBLIC_STUDIO_URL} />
+                    <Button label="Create a project" link="/projects/editor" />
                     <Button label="Explore projects" link="/search" />
                 </p>
             </div>

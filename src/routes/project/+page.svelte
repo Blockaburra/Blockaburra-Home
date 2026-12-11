@@ -102,7 +102,7 @@
                 <a href={`/search?q=remixes:${project.id}`}>See remixes</a>
                 <a href={`/report?type=project&id=${project.id}`}>Report</a>
             </div>
-            <p class="hint">Remix opens the project in the editor; use “Save to Blockaburra” there and it will be credited as a remix of this project.</p>
+            <p class="hint">Remix opens the project in the editor; press Remix there and your copy autosaves privately to your account, credited as a remix of this project. Press Share in the editor when you want everyone to see it.</p>
 
             <h2>Comments</h2>
             {#each comments as c}

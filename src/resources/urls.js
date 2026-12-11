@@ -6,12 +6,12 @@ export default {
     /**
      * Blockaburra's normal page
      */
-    base: `${PUBLIC_STUDIO_URL}/`,
+    base: "/",
 
     /**
      * Blockaburra's editor page
      */
-    editor: `${PUBLIC_STUDIO_URL}/editor.html`,
+    editor: "/projects/editor",
 
     /**
      * Blockaburra's credits page

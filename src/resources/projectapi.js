@@ -380,10 +380,13 @@ class ProjectApi {
         return (await res.json()).token;
     }
     static async editorUrlForProject(id, isPrivate) {
-        const base = `${PUBLIC_STUDIO_URL}/#${id}`;
+        // Editor lives on the main domain now (Scratch-style URL).
+        // Private projects still get a short-lived access token so the
+        // editor can load them even before it reads the login token.
+        const base = `/projects/${id}/editor`;
         if (!isPrivate) return base;
         const token = await ProjectApi.getProjectAccessToken(id);
-        return `${PUBLIC_STUDIO_URL}/?bauth=${encodeURIComponent(token)}#${id}`;
+        return `${base}?bauth=${encodeURIComponent(token)}`;
     }
     static async listStudios(query = "", page = 0) {
         const res = await fetch(`${OriginApiUrl}/api/v1/studios/search?page=${page}&query=${encodeURIComponent(query)}`);

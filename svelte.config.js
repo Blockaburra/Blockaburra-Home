@@ -15,6 +15,8 @@ export default {
             handleHttpError: ({ path, referrer, message }) => {
                 // https://svelte.dev/docs/kit/configuration#prerender
                 if (path && path.startsWith("/api")) return; // whatever bro js render
+                // Editor is served by a Pages Function proxy, not a Svelte route
+                if (path && path.startsWith("/projects/")) return;
                 if (path && path.includes("https://")) return; // whatever bro js render
                 if (path && path.includes("https:.webp")) return; // whatever bro js render
                 if (path && path.includes("https:.png")) return; // whatever bro js render

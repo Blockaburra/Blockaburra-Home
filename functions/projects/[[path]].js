@@ -14,7 +14,7 @@
 const EDITOR_ORIGIN = "https://blockaburra-editor.pages.dev";
 const ASSET_PREFIXES = new Set(["js", "static", "images"]);
 const ASSET_FILES = new Set([
-    "addons.html", "credits.html", "embed.html", "fullscreen.html",
+    "addons.html", "credits.html", "embed.html", "editor.html", "fullscreen.html", "index.html",
     "playground.html", "manifest.webmanifest", "sw.js", "favicon.ico"
 ]);
 

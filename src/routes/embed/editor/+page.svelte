@@ -39,6 +39,8 @@
                 urlObject.host.startsWith("dev-studio.penguinmod.com") ||
                 urlObject.host.startsWith("dev.penguinmod.com") ||
                 urlObject.host.startsWith(stripped) ||
+                urlObject.host === "blockaburra.pages.dev" ||
+                urlObject.host === "blockaburra.is-a.dev" ||
                 urlObject.host.startsWith("penguinmod.com") ||
                 urlObject.host.startsWith("localhost:3000")
             )

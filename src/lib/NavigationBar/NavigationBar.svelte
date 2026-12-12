@@ -600,7 +600,9 @@
         font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
         font-size: 0.75rem;
         font-weight: bold;
-        min-width: 1000px;
+        min-width: 0;
+        padding: 0 0.5rem 0 3.5rem;
+        gap: 2px;
         z-index: 1000;
     }
     :global(body.launcher-mode) .bar {
@@ -850,6 +852,24 @@
     :global(body.dark-mode) .only-non-dark-mode {
         display: none;
     }
+
+    /* Nav row: every item side by side, never stacked or half-covered.
+       .only-non-launcher is display:initial (inline), but BarPage buttons are
+       display:flex (block-level), so two buttons in one wrapper stacked
+       vertically and overflowed the 3rem bar. Make wrappers flex rows. */
+    .bar > :global(*) { flex: 0 0 auto; }
+    .nav-inline {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex: 0 0 auto;
+    }
+    .nav-inline :global(a) { display: flex; flex: 0 0 auto; }
+    .bar :global(.button) { white-space: nowrap; }
+    .bar :global(.search) { flex: 1 1 10rem; min-width: 0; max-width: 17rem; }
+    .bar :global(.search-bar) { width: 100%; min-width: 0; }
+    .logo, .profile-dropdown { flex: 0 0 auto; }
+    .profile-dropdown > p { white-space: nowrap; }
 
     /* Batch 4: compact nav + hamburger on phone/tablet */
     .hamburger { display: none; }

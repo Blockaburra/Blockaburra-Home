@@ -382,6 +382,9 @@
     <a href="/communities">
         <button>Communities</button>
     </a>
+    <a href="/studios">
+        <button>Studios</button>
+    </a>
     <a href="/mystuff">
         <button>
             <LocalizedText
@@ -443,6 +446,9 @@
     <div class="only-non-launcher nav-inline">
         <BarPage link="/communities" classActor={"navCommunities"}>
             Communities
+        </BarPage>
+        <BarPage link="/studios" classActor={"navStudios"}>
+            Studios
         </BarPage>
     </div>
     <div class="only-launcher">
@@ -546,6 +552,7 @@
     <nav class="mobile-menu" aria-label="Site">
         <a href={LINK.editor} on:click={() => (mobileMenuOpen = false)}>Create</a>
         <a href="/communities" on:click={() => (mobileMenuOpen = false)}>Communities</a>
+        <a href="/studios" on:click={() => (mobileMenuOpen = false)}>Studios</a>
         <a href="/search" on:click={() => (mobileMenuOpen = false)}>Search</a>
         {#if loggedIn === true}
             <a href="/messages" on:click={() => (mobileMenuOpen = false)}>Messages{#if messageCount > 0} ({messageCount}){/if}</a>

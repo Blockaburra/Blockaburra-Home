@@ -87,9 +87,28 @@
             if (res.ok) myCommunities = (await res.json()).communities || [];
         } catch {}
         try {
-            const studios = await ProjectApi.listStudios("");
-            myStudios = (studios || []).filter((st) => st.isMember || st.isOwner);
+            const sres = await fetch(`${PUBLIC_API_URL}/api/v1/studios/mine`, { headers: authHeaders() });
+            myStudios = sres.ok ? ((await sres.json()).studios || []) : [];
         } catch {}
+    }
+    async function shareToBoth() {
+        const done = [];
+        try {
+            if (shareCommunityId) {
+                const res = await fetch(`${PUBLIC_API_URL}/api/v1/communities/projects/add`, {
+                    method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() },
+                    body: JSON.stringify({ communityId: Number(shareCommunityId), projectID: project.id }),
+                });
+                if (!res.ok) throw new Error("community share failed");
+                done.push("community");
+            }
+            if (shareStudioId) {
+                await ProjectApi.studioAction("addproject", { studioID: Number(shareStudioId), projectID: project.id });
+                done.push("studio");
+            }
+            shareNotice = done.length ? `Shared to ${done.join(" and ")}!` : "";
+            await loadSharing();
+        } catch (e) { alert("Could not share: " + e.message); }
     }
     async function shareToCommunity() {
         if (!shareCommunityId) return;
@@ -248,13 +267,13 @@
             {#if username && project.author.username === username && !project.private}
                 <h2>Share this project</h2>
                 {#if shareNotice}<p class="notice">{shareNotice}</p>{/if}
+                <p class="hint">Pick a community, a studio, or both — one share does the lot.</p>
                 {#if myCommunities.length}
                     <div class="share-row">
                         <select bind:value={shareCommunityId} aria-label="Community">
-                            <option value="">Choose a community…</option>
+                            <option value="">🏘️ Choose a community…</option>
                             {#each myCommunities as c}<option value={c.id}>{c.name}</option>{/each}
                         </select>
-                        <button disabled={!shareCommunityId} on:click={shareToCommunity}>Share to community</button>
                     </div>
                 {:else}
                     <p><a href="/communities">Join a community</a> to share this project there.</p>
@@ -262,10 +281,16 @@
                 {#if myStudios.length}
                     <div class="share-row">
                         <select bind:value={shareStudioId} aria-label="Studio">
-                            <option value="">Choose a studio…</option>
+                            <option value="">🎨 Choose a studio…</option>
                             {#each myStudios as st}<option value={st.id}>{st.title}</option>{/each}
                         </select>
-                        <button disabled={!shareStudioId} on:click={shareToStudio}>Add to studio</button>
+                    </div>
+                {:else}
+                    <p><a href="/studios">Join or create a studio</a> to add this project to a gallery.</p>
+                {/if}
+                {#if myCommunities.length || myStudios.length}
+                    <div class="share-row">
+                        <button disabled={!shareCommunityId && !shareStudioId} on:click={shareToBoth}>Share project</button>
                     </div>
                 {/if}
             {/if}

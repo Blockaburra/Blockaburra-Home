@@ -70,7 +70,7 @@
     <NavigationMargin />
     <div class="wrap">
         <h1>Communities</h1>
-        <p class="sub">Hang out, chat in channels, and share what you're making. Be kind — mods can remove messages, and there's no private messaging.</p>
+        <p class="sub">Hang out, chat in channels, and share what you're making. Be kind — mods can remove messages, and there's no private messaging. Looking for project galleries? Visit <a href="/studios">Studios</a> — communities can link one as their gallery.</p>
         {#if error}<p class="error">{error}</p>{/if}
 
         <div class="toolbar">

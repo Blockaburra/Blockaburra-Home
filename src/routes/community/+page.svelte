@@ -21,6 +21,9 @@
     let newChannel = "";
     let showMembersMobile = false;
     let sharedProjects = [];
+    let linkedStudios = [];
+    let myStudios = [];
+    let linkStudioId = "";
     let myProjects = [];
     let shareProjectId = "";
     // Site staff (admins/mods with manage_communities) can view and chat in
@@ -48,9 +51,10 @@
             const data = await api(`/api/v1/communities/get?${qs}`);
             community = data.community; channels = data.channels || []; members = data.members || [];
             sharedProjects = data.projects || [];
+            linkedStudios = data.linkedStudios || (community && community.linkedStudios) || [];
             if (!activeChannel && channels.length) activeChannel = channels[0].id;
             if ((community.isMember || community.isStaff) && activeChannel) await loadMessages(true);
-            if (community.isMember || community.isStaff) loadMyProjects();
+            if (community.isMember || community.isStaff) { loadMyProjects(); loadMyStudios(); }
         } catch (e) { error = String(e.message || e); }
         loading = false;
     }
@@ -147,6 +151,19 @@
         if (!confirm(`Delete ${community.name} forever? All channels and messages go too.`)) return;
         try { await api(`/api/v1/communities/delete`, { method: "POST", body: JSON.stringify({ id: community.id }) }); location.href = "/communities"; }
         catch (e) { error = String(e.message || e); }
+    }
+    async function loadMyStudios() {
+        try {
+            const data = await api(`/api/v1/studios/mine`);
+            myStudios = (data.studios || []).filter((s) => s.myRole === "manager");
+        } catch { myStudios = []; }
+    }
+    async function linkStudio() {
+        try {
+            await api(`/api/v1/communities/linkstudio`, { method: "POST", body: JSON.stringify({ communityId: community.id, studioId: linkStudioId ? Number(linkStudioId) : null }) });
+            notice = linkStudioId ? "Studio linked! It now shows on both pages." : "Studio unlinked.";
+            await load();
+        } catch (e) { error = String(e.message || e); }
     }
     async function loadMyProjects() {
         try {
@@ -299,6 +316,26 @@
                     </aside>
                 </div>
                 <section class="shared">
+                    <h3>🎨 Linked studio{linkedStudios.length === 1 ? "" : "s"}</h3>
+                    {#if linkedStudios.length}
+                        {#each linkedStudios as st}
+                            <p><a href={`/studios?id=${st.id}`}><b>{st.title}</b></a>
+                               · {st.projects} project(s) · {st.followers} follower(s)
+                               {#if st.description}<br /><small>{st.description}</small>{/if}</p>
+                        {/each}
+                        <p class="hint">The studio is the project gallery for this community — separate page, curators and followers, just cross-linked.</p>
+                    {:else}
+                        <p class="hint">No studio linked yet. <a href="/studios">Browse studios</a> — a studio is a gallery of projects with curators and managers.</p>
+                    {/if}
+                    {#if canMod && myStudios.length}
+                        <div class="shareform">
+                            <select bind:value={linkStudioId} aria-label="Studio to link">
+                                <option value="">No linked studio</option>
+                                {#each myStudios as st}<option value={st.id}>{st.title}</option>{/each}
+                            </select>
+                            <button class="primary" on:click={linkStudio}>Link studio</button>
+                        </div>
+                    {/if}
                     <h3>Shared projects</h3>
                     {#if sharedProjects.length}
                         <div class="projgrid">

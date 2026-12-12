@@ -130,6 +130,37 @@
     }
     Authentication.onAuthentication(loggedInCheck);
 
+    // Keep the unread badge live: when a message/support thread is read
+    // anywhere on the site, update the number straight away (no refresh).
+    function refreshMessageCount() {
+        const token = localStorage.getItem("token");
+        const username = localStorage.getItem("username");
+        if (!token || !username) { messageCount = 0; return; }
+        ProjectClient.setUsername(username);
+        ProjectClient.setToken(token);
+        ProjectClient.getUnreadMessageCount()
+            .then((amount) => { messageCount = amount; })
+            .catch(() => {});
+    }
+    onMount(() => {
+        const onUnread = (e) => {
+            const n = e && e.detail && e.detail.unreadCount;
+            if (typeof n === "number") messageCount = n;
+            else refreshMessageCount();
+        };
+        const onVisible = () => { if (!document.hidden) refreshMessageCount(); };
+        const timer = setInterval(refreshMessageCount, 30000);
+        window.addEventListener("blockaburra:unread-count", onUnread);
+        window.addEventListener("focus", refreshMessageCount);
+        document.addEventListener("visibilitychange", onVisible);
+        return () => {
+            clearInterval(timer);
+            window.removeEventListener("blockaburra:unread-count", onUnread);
+            window.removeEventListener("focus", refreshMessageCount);
+            document.removeEventListener("visibilitychange", onVisible);
+        };
+    });
+
     let languageMenu;
     let accountMenu;
     let mobileMenuOpen = false;

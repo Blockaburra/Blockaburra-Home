@@ -2,7 +2,7 @@
     import { onMount } from "svelte";
     import Authentication from "../../resources/authentication.js";
     import AutoTranslate from "../../resources/autoTranslate.js";
-    import ProjectApi from "../../resources/projectapi.js";
+    import ProjectApi, { emitUnreadCountChanged } from "../../resources/projectapi.js";
     import * as FileSaver from "file-saver";
 
     import { PUBLIC_API_URL, PUBLIC_STUDIO_URL } from "$env/static/public";
@@ -215,6 +215,7 @@
 
         if (id) {
             readMessages.push(id);
+            messages = messages.map((m) => m.id === id ? { ...m, read: true } : m);
         } else {
             readMessages = [].concat(
                 readMessages,
@@ -234,6 +235,7 @@
         readMessages = readMessages.concat(
             messages.map((message) => message.id),
         );
+        messages = messages.map((m) => ({ ...m, read: true }));
         pageUpdateCount += 1;
     }
 
@@ -300,7 +302,11 @@
     async function openSupportThread(id) {
         const res = await fetch(`${PUBLIC_API_URL}/api/v1/support/thread?id=${id}`,
             { headers: supportHeaders() });
-        if (res.ok) supportOpen = await res.json();
+        if (res.ok) {
+            supportOpen = await res.json();
+            // Opening the thread marked its notifications read server-side.
+            emitUnreadCountChanged(supportOpen.unreadCount);
+        }
     }
     async function startSupport() {
         if (!supportText.trim() || supportBusy) return;

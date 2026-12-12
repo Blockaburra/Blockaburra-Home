@@ -15,6 +15,16 @@ function authHeaders() {
     } catch { return {}; }
 }
 
+// Tell the nav bar the unread badge changed so it updates immediately,
+// without waiting for a page refresh / re-login check.
+export function emitUnreadCountChanged(unreadCount) {
+    try {
+        window.dispatchEvent(new CustomEvent("blockaburra:unread-count", {
+            detail: { unreadCount: typeof unreadCount === "number" ? unreadCount : null },
+        }));
+    } catch {}
+}
+
 function MB(num) {
     const Kb = num / 1000;
     const Mb = num / 1000000;
@@ -747,8 +757,9 @@ class ProjectApi {
                         res.text().then(reject);
                         return;
                     }
-                    res.json().then(() => {
-                        resolve();
+                    res.json().then((data) => {
+                        emitUnreadCountChanged(data && data.unreadCount);
+                        resolve(data);
                     });
                 })
                 .catch((err) => {
@@ -769,8 +780,9 @@ class ProjectApi {
                         res.text().then(reject);
                         return;
                     }
-                    res.json().then(() => {
-                        resolve();
+                    res.json().then((data) => {
+                        emitUnreadCountChanged(data && data.unreadCount);
+                        resolve(data);
                     });
                 })
                 .catch((err) => {

@@ -869,6 +869,7 @@
     .bar :global(.search) { flex: 1 1 10rem; min-width: 0; max-width: 17rem; }
     .bar :global(.search-bar) { width: 100%; min-width: 0; }
     .logo, .profile-dropdown { flex: 0 0 auto; }
+    :global(body.launcher-mode) .nav-inline { display: none; }
     .profile-dropdown > p { white-space: nowrap; }
 
     /* Batch 4: compact nav + hamburger on phone/tablet */

@@ -26,6 +26,10 @@
         { id: "errors", label: "🐛 Error log", show: can("view_error_log") },
     ].filter((s) => s.show);
     let section = "";
+    // The site owner account is locked with full access forever (API also
+    // rejects every mutation targeting it with 403 OwnerProtected).
+    $: selectedIsOwner = Boolean(selectedUser && (selectedUser.isOwner || selectedUser.ownerLocked || selectedUser.fullAccess));
+    $: userIsOwner = (u) => Boolean(u && (u.isOwner || u.ownerLocked || u.fullAccess));
     $: if (!section && sections.length) section = sections[0].id;
 
     let feedback = "";
@@ -407,6 +411,7 @@
                         <span class="cc-item-main">
                             <strong>{u.username}</strong>
                             <span class="cc-badge" title={rankOfUser(u).meaning}>{rankOfUser(u).name} ({u.role})</span>
+                            {#if userIsOwner(u)}<span class="cc-badge">👑 Owner — locked, full access</span>{/if}
                             {#if u.banned}<span class="cc-badge cc-badge-red">banned</span>{/if}
                             <small>joined {fmtDate(u.joined)} · {u.projectCount ?? 0} projects{#if u.email} · {u.email}{/if}</small>
                         </span>
@@ -425,7 +430,15 @@
         {#if selectedUser}
             <article class="cc-card">
                 <h3>{selectedUser.username} <span class="cc-badge" title={rankOfUser(selectedUser).meaning}>{rankOfUser(selectedUser).name} ({selectedUser.role})</span>
+                    {#if selectedIsOwner}<span class="cc-badge">👑 Owner — locked, full access</span>{/if}
                     {#if selectedUser.banned}<span class="cc-badge cc-badge-red">banned</span>{/if}</h3>
+                {#if selectedIsOwner}
+                    <p class="cc-help"><strong>Owner — locked, full access.</strong>
+                    This account always has every permission. It cannot be demoted, banned,
+                    suspended, deleted, renamed, have its rank or permissions changed, or
+                    have its password reset — by anyone, including other admins. The controls
+                    below are hidden for the owner; the API rejects those actions too.</p>
+                {/if}
                 <p class="cc-help">
                     Joined {fmtDate(selectedUser.joined)}
                     {#if selectedUser.counts}· {selectedUser.counts.projects} projects · {selectedUser.counts.comments} comments · {selectedUser.counts.openReports} open reports{/if}
@@ -436,7 +449,7 @@
                     <a href={`/profile?username=${encodeURIComponent(selectedUser.username)}`}>View profile</a>
                 </p>
 
-                {#if can("edit_users")}
+                {#if !selectedIsOwner && can("edit_users")}
                     <h4>Edit account</h4>
                     <label>Username <input type="text" maxlength="24" bind:value={editForm.username} /></label>
                     <label>Email <input type="email" maxlength="254" bind:value={editForm.email} placeholder="(hidden — needs edit permission)" /></label>
@@ -447,7 +460,7 @@
                     </div>
                 {/if}
 
-                {#if can("change_roles")}
+                {#if !selectedIsOwner && can("change_roles")}
                     <h4>Rank</h4>
                     <p class="cc-help">
                         Current rank: <strong>{rankOfUser(selectedUser).name}</strong> — {rankOfUser(selectedUser).meaning}
@@ -484,7 +497,7 @@
                     </div>
                 {/if}
 
-                {#if can("manage_permissions") && permState}
+                {#if !selectedIsOwner && can("manage_permissions") && permState}
                     <h4>Permissions for {selectedUser.username}</h4>
                     <p class="cc-help">
                         Each permission follows the {permState.role} role by default. Choose
@@ -512,7 +525,7 @@
                     <button class="cc-btn cc-primary" disabled={busy} on:click={savePermissions}>Save permissions</button>
                 {/if}
 
-                {#if can("manage_badges")}
+                {#if !selectedIsOwner && can("manage_badges")}
                     <h4>Badges</h4>
                     <div class="cc-badges">
                         {#each BADGE_CATALOGUE as badge}
@@ -527,7 +540,7 @@
                     <button class="cc-btn cc-primary" disabled={busy} on:click={saveBadges}>Save badges</button>
                 {/if}
 
-                {#if can("ban_users")}
+                {#if !selectedIsOwner && can("ban_users")}
                     <h4>Ban / suspend</h4>
                     {#if selectedUser.banned}
                         <button class="cc-btn" disabled={busy} on:click={unbanUser}>Unban {selectedUser.username}</button>
@@ -538,7 +551,7 @@
                     {/if}
                 {/if}
 
-                {#if can("reset_passwords")}
+                {#if !selectedIsOwner && can("reset_passwords")}
                     <h4>Password</h4>
                     <p class="cc-help">Sets a temporary password, signs them out everywhere, and forces a change on next sign-in.</p>
                     <button class="cc-btn" disabled={busy} on:click={resetPassword}>Reset password</button>
@@ -548,7 +561,7 @@
                     {/if}
                 {/if}
 
-                {#if can("delete_users")}
+                {#if !selectedIsOwner && can("delete_users")}
                     <h4>Danger zone</h4>
                     <button class="cc-btn cc-danger" disabled={busy} on:click={deleteUser}>Delete {selectedUser.username} permanently</button>
                 {/if}
@@ -574,7 +587,7 @@
                             <small>by {project.author} · {fmtDate(project.created_at)} · {project.like_count} loves · {project.comment_count} comments</small>
                         </span>
                         <span class="cc-actions">
-                            <a class="cc-btn" href={`/project?id=${project.id}`}>Open</a>
+                            <a class="cc-btn" href={`/project?id=${project.id}`}>{project.isPublic ? "Open" : "View private (audit-logged)"}</a>
                             {#if can("feature_projects")}
                                 {#if project.featured}
                                     <button class="cc-btn" disabled={busy} on:click={() => projectAction(project, "manualfeature", false, null, "Unfeatured.")}>Unfeature</button>
@@ -655,6 +668,7 @@
                             {#if community.description}<small>{community.description}</small>{/if}
                         </span>
                         <span class="cc-actions">
+                            <a class="cc-btn" href={`/community?id=${community.id}`}>{community.isPublic ? "Open" : "View invite-only (audit-logged)"}</a>
                             <button class="cc-btn" disabled={busy} on:click={() => loadCommunityMessages(community)}>Messages</button>
                             <button class="cc-btn cc-danger" disabled={busy} on:click={() => deleteCommunity(community)}>Delete</button>
                         </span>

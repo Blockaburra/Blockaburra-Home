@@ -389,7 +389,7 @@ class ProjectApi {
         return `${base}?bauth=${encodeURIComponent(token)}`;
     }
     static async listStudios(query = "", page = 0) {
-        const res = await fetch(`${OriginApiUrl}/api/v1/studios/search?page=${page}&query=${encodeURIComponent(query)}`);
+        const res = await fetch(`${OriginApiUrl}/api/v1/studios/search?page=${page}&query=${encodeURIComponent(query)}`, { headers: authHeaders() });
         if (!res.ok) throw new Error(await res.text());
         return res.json();
     }
@@ -2127,6 +2127,12 @@ class ProjectApi {
             case "voted":
                 type = "vote";
                 break;
+            case "favourite":
+            case "favourites":
+            case "favorite":
+            case "favorites":
+                type = "favourite";
+                break;
             case "love":
             case "loved":
             case "like":
@@ -2157,7 +2163,7 @@ class ProjectApi {
                                 reject(json.error);
                                 return;
                             }
-                            resolve();
+                            resolve(json);
                         })
                         .catch((err) => {
                             reject(err);
@@ -2186,6 +2192,10 @@ class ProjectApi {
                             resolve({
                                 loved: json.hasLoved,
                                 voted: json.hasVoted,
+                                favourited: json.hasFavourited,
+                                loves: json.loves,
+                                votes: json.votes,
+                                favourites: json.favourites,
                             });
                         })
                         .catch((err) => {

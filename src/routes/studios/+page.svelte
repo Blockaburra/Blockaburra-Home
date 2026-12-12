@@ -66,7 +66,14 @@
             {/if}
             <h2>Projects</h2>
             <div class="grid">
-                {#each studio.projects as project}<Project {...project} />{:else}<p>No public projects in this studio yet.</p>{/each}
+                {#each studio.projects as project}
+                    <div>
+                        <Project {...project} />
+                        {#if studio.isOwner || project.author.username === username}
+                            <button on:click={() => { if (confirm(`Remove "${project.title}" from this studio?`)) act("removeproject", { studioID: studio.id, projectID: project.id }); }}>Remove from studio</button>
+                        {/if}
+                    </div>
+                {:else}<p>No public projects in this studio yet.</p>{/each}
             </div>
             {#if username}
                 <h2>Add your project</h2>

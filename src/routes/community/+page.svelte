@@ -20,6 +20,12 @@
     let chatBox;
     let newChannel = "";
     let showMembersMobile = false;
+    let sharedProjects = [];
+    let myProjects = [];
+    let shareProjectId = "";
+    // Site staff (admins/mods with manage_communities) can view and chat in
+    // any community without joining first — the API already allows this.
+    $: canChat = community && (community.isMember || community.isStaff);
 
     $: isOwner = community && community.myRole === "owner";
     $: canMod = community && (community.myRole === "owner" || community.myRole === "mod" || community.isStaff);
@@ -41,8 +47,10 @@
             const qs = inviteParam ? `invite=${encodeURIComponent(inviteParam)}` : `id=${encodeURIComponent(new URLSearchParams(location.search).get("id") || "")}`;
             const data = await api(`/api/v1/communities/get?${qs}`);
             community = data.community; channels = data.channels || []; members = data.members || [];
+            sharedProjects = data.projects || [];
             if (!activeChannel && channels.length) activeChannel = channels[0].id;
-            if (community.isMember && activeChannel) await loadMessages(true);
+            if ((community.isMember || community.isStaff) && activeChannel) await loadMessages(true);
+            if (community.isMember || community.isStaff) loadMyProjects();
         } catch (e) { error = String(e.message || e); }
         loading = false;
     }
@@ -140,6 +148,34 @@
         try { await api(`/api/v1/communities/delete`, { method: "POST", body: JSON.stringify({ id: community.id }) }); location.href = "/communities"; }
         catch (e) { error = String(e.message || e); }
     }
+    async function loadMyProjects() {
+        try {
+            const data = await api(`/api/v1/projects/getmyprojects`);
+            myProjects = (Array.isArray(data) ? data : []).filter((pr) => !pr.private);
+        } catch { myProjects = []; }
+    }
+    async function shareProject() {
+        if (!shareProjectId) return;
+        try {
+            const data = await api(`/api/v1/communities/projects/add`, {
+                method: "POST",
+                body: JSON.stringify({ communityId: community.id, projectID: Number(shareProjectId) }),
+            });
+            sharedProjects = data.projects || sharedProjects;
+            shareProjectId = "";
+            notice = "Project shared with the community!";
+        } catch (e) { error = String(e.message || e); }
+    }
+    async function removeSharedProject(pr) {
+        if (!confirm(`Remove "${pr.title}" from ${community.name}?`)) return;
+        try {
+            const data = await api(`/api/v1/communities/projects/remove`, {
+                method: "POST",
+                body: JSON.stringify({ communityId: community.id, projectID: pr.id }),
+            });
+            sharedProjects = data.projects || sharedProjects.filter((x) => x.id !== pr.id);
+        } catch (e) { error = String(e.message || e); }
+    }
     function timeLabel(iso) {
         const d = new Date(String(iso).replace(" ", "T") + (String(iso).includes("Z") ? "" : "Z"));
         return isNaN(d) ? "" : d.toLocaleString([], { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
@@ -149,7 +185,7 @@
         myUsername = localStorage.getItem("username") || "";
         inviteParam = new URLSearchParams(location.search).get("invite") || "";
         await load();
-        poller = setInterval(() => { if (community && community.isMember) loadMessages(false); }, 4000);
+        poller = setInterval(() => { if (community && (community.isMember || community.isStaff)) loadMessages(false); }, 4000);
     });
     onDestroy(() => { if (poller) clearInterval(poller); });
 </script>
@@ -175,7 +211,7 @@
                 </div>
             </header>
 
-            {#if !community.isMember}
+            {#if !canChat}
                 <div class="card joinbox">
                     {#if community.banned}
                         <p>You've been banned from this community.</p>
@@ -262,6 +298,38 @@
                         {/each}
                     </aside>
                 </div>
+                <section class="shared">
+                    <h3>Shared projects</h3>
+                    {#if sharedProjects.length}
+                        <div class="projgrid">
+                            {#each sharedProjects as pr}
+                                <div class="projcard">
+                                    <a href={`/project?id=${pr.id}`}>
+                                        <img alt="" src={`${PUBLIC_API_URL}/api/v1/projects/getproject?projectID=${pr.id}&requestType=thumbnail`} />
+                                        <strong>{pr.title}</strong>
+                                    </a>
+                                    <small>by <a href={`/profile?user=${encodeURIComponent(pr.author.username)}`}>{pr.author.username}</a>{#if pr.addedBy} · shared by {pr.addedBy}{/if}</small>
+                                    {#if pr.author.username === myUsername || pr.addedBy === myUsername || canMod}
+                                        <button class="mini danger" on:click={() => removeSharedProject(pr)}>Remove</button>
+                                    {/if}
+                                </div>
+                            {/each}
+                        </div>
+                    {:else}
+                        <p class="hint">No projects shared here yet — share one of yours below!</p>
+                    {/if}
+                    {#if myProjects.length}
+                        <div class="shareform">
+                            <select bind:value={shareProjectId} aria-label="Your project">
+                                <option value="">Choose one of your public projects…</option>
+                                {#each myProjects as pr}<option value={pr.id}>{pr.title}</option>{/each}
+                            </select>
+                            <button class="primary" disabled={!shareProjectId} on:click={shareProject}>Share project</button>
+                        </div>
+                    {:else if loggedIn}
+                        <p class="hint">Share a project from the editor first, then you can add it here.</p>
+                    {/if}
+                </section>
                 <button class="membersToggle" on:click={() => (showMembersMobile = !showMembersMobile)}>{showMembersMobile ? "Hide" : "Show"} members</button>
             {/if}
         {/if}
@@ -313,6 +381,12 @@
     .notice { background: #e2f4e5; color: #14551f; padding: 10px; border-radius: 8px; }
     .hint, small { opacity: .75; }
     .membersToggle { display: none; margin-top: 10px; }
+    .shared { margin-top: 18px; border: 1px solid #cfdde0; border-radius: 12px; padding: 14px; background: rgba(14,124,134,.04); }
+    .projgrid { display: flex; flex-wrap: wrap; gap: 12px; }
+    .projcard { width: 180px; display: flex; flex-direction: column; gap: 4px; }
+    .projcard img { width: 180px; height: 135px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0,0,0,.15); }
+    .shareform { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .shareform select { padding: 9px; border-radius: 8px; max-width: 100%; }
     @media (max-width: 820px) {
         .layout { grid-template-columns: 1fr; }
         .channels { order: 1; } .chat { order: 2; min-height: 340px; }

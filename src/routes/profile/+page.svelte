@@ -46,6 +46,18 @@
         featured: [],
     };
     let badges = [];
+    // Every badge is always shown (no scrolling/clipping box): the grid
+    // wraps and each badge shrinks as the count grows, so even all 21
+    // badges fit with readable labels underneath.
+    $: visibleBadges = (badges || []).filter((b) => ProfileBadges[b]);
+    $: badgeSizeClass =
+        visibleBadges.length <= 4
+            ? "badges-large"
+            : visibleBadges.length <= 8
+              ? "badges-medium"
+              : visibleBadges.length <= 14
+                ? "badges-small"
+                : "badges-tiny";
     let isDonator = false;
     let isFollowingUser = false;
     let followOnLoad = false;
@@ -1500,6 +1512,7 @@
                                     </div>
                                     <p class="small" style="margin-block:4px">
                                         <strong>{rankOfUser(fullProfile).name}</strong>
+                                        <span class="rank-sublabel">{rankOfUser(fullProfile).sublabel}</span>
                                         <span style="display:block;opacity:.75;font-size:.72em;font-weight:normal;line-height:1.35;margin-top:2px">
                                             {rankOfUser(fullProfile).meaning}
                                         </span>
@@ -1553,14 +1566,12 @@
                                         <a href="/badges">What do these badges mean?</a>
                                     </p>
                                     <div class="user-badge-container">
-                                        <div class="user-badges">
-                                            {#each badges as badge, idx}
-                                                {#if ProfileBadges[badge]}
-                                                    <ProfileBadge
-                                                        {badge}
-                                                        {currentLang}
-                                                    />
-                                                {/if}
+                                        <div class="user-badges {badgeSizeClass}">
+                                            {#each visibleBadges as badge (badge)}
+                                                <ProfileBadge
+                                                    {badge}
+                                                    {currentLang}
+                                                />
                                             {:else}
                                                 <p
                                                     style="font-size: initial; font-weight: normal; width: 100%; text-align: center;"
@@ -1728,7 +1739,7 @@
     }
 
     .user-stat-box {
-        height: 50%;
+        height: auto;
         display: flex;
         justify-content: center;
         font-weight: bolder;
@@ -2092,7 +2103,8 @@
         justify-content: center;
     }
     .section-user-stats {
-        height: 295px;
+        height: auto;
+        min-height: 295px;
         width: 32%;
         border-radius: 8px;
         border-width: 1px;
@@ -2118,7 +2130,7 @@
     .user-ordering-stats {
         display: flex;
         flex-direction: row;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
     }
     @media screen and (max-width: 1915px) {
@@ -2358,17 +2370,51 @@
         margin-left: 20px;
     }
 
+    .rank-sublabel {
+        display: block;
+        opacity: 0.8;
+        font-size: 0.78em;
+        font-weight: normal;
+        line-height: 1.3;
+        margin-top: 1px;
+    }
+    /* All badges visible: wrapping grid, no scroll box, no clipping.
+       Cell/icon/label sizes shrink as the badge count grows (see
+       badgeSizeClass in the script): few badges are large, all 21
+       badges still fit at the tiny size with readable labels. */
     .user-badge-container {
         margin: 0px;
         margin-top: 4px;
         width: 100%;
-        height: calc(100% - 46px);
-        overflow: auto;
+        height: auto;
+        overflow: visible;
     }
     .user-badges {
         display: flex;
         flex-flow: row;
         flex-wrap: wrap;
         justify-content: center;
+        align-items: flex-start;
+        overflow: visible;
+    }
+    .user-badges.badges-large {
+        --badge-cell: 88px;
+        --badge-icon: 44px;
+        --badge-font: 11px;
+    }
+    .user-badges.badges-medium {
+        --badge-cell: 74px;
+        --badge-icon: 36px;
+        --badge-font: 10.5px;
+    }
+    .user-badges.badges-small {
+        --badge-cell: 62px;
+        --badge-icon: 30px;
+        --badge-font: 10px;
+    }
+    .user-badges.badges-tiny {
+        --badge-cell: 54px;
+        --badge-icon: 25px;
+        --badge-font: 9.5px;
     }
 </style>

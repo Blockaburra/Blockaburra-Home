@@ -8,13 +8,17 @@
 //   admin  "King Kookaburra" administrator / site owner (users.is_admin)
 // Mod/admin override the member level. Permission logic is unchanged: ranks
 // map onto the existing role fields, and per-user permission overrides in
-// the Control Centre still apply on top. The API returns rankId/rankName/
-// rankMeaning using the same definitions; keep the two in sync.
+// the Control Centre still apply on top. Each rank also has a plain-English
+// sublabel shown under the rank name: New Chick=Limited user,
+// Kookaburra=Regular user, Guard Kookaburra=Moderator,
+// King Kookaburra=Administrator. The API returns rankId/rankName/
+// rankSublabel/rankMeaning using the same definitions; keep the two in sync.
 
 export const RANKS = [
     {
         id: "new",
         name: "New Chick",
+        sublabel: "Limited user",
         role: "user",
         meaning:
             "A brand-new Blockaburra member. They can make and share projects, comment and join in, but some things (like uploading projects with custom extensions) unlock after they rank up to Kookaburra.",
@@ -22,6 +26,7 @@ export const RANKS = [
     {
         id: "member",
         name: "Kookaburra",
+        sublabel: "Regular user",
         role: "user",
         meaning:
             "A full Blockaburra member. They can make and share projects (including ones with custom extensions), comment, follow people and join communities. No moderation powers.",
@@ -29,6 +34,7 @@ export const RANKS = [
     {
         id: "mod",
         name: "Guard Kookaburra",
+        sublabel: "Moderator",
         role: "mod",
         meaning:
             "A moderator. As well as everything a Kookaburra can do, they help keep Blockaburra safe: they get the moderation permission set (view/edit/ban users, manage badges, feature and delete projects, delete comments, manage content and communities, reports, error and audit logs) unless an admin changes their individual permissions.",
@@ -36,6 +42,7 @@ export const RANKS = [
     {
         id: "admin",
         name: "King Kookaburra",
+        sublabel: "Administrator",
         role: "admin",
         meaning:
             "An administrator (the site owner is a King Kookaburra too). They can do everything a Guard Kookaburra can, plus every other permission: change ranks/roles, manage individual permissions, delete users, reset passwords, change site settings and export site data.",

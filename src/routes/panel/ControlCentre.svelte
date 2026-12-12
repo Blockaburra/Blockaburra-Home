@@ -30,6 +30,13 @@
     // rejects every mutation targeting it with 403 OwnerProtected).
     $: selectedIsOwner = Boolean(selectedUser && (selectedUser.isOwner || selectedUser.ownerLocked || selectedUser.fullAccess));
     $: userIsOwner = (u) => Boolean(u && (u.isOwner || u.ownerLocked || u.fullAccess));
+    // The one owner-lock exception: the owner may edit their OWN badges.
+    // Other admins/mods still cannot touch the owner's badges (the API
+    // rejects that with OwnerProtected), and every other owner protection
+    // (rank, permissions, ban, delete, password reset, rename) stays.
+    $: selectedIsSelf = Boolean(selectedUser && myUsername &&
+        String(selectedUser.username).toLowerCase() === String(myUsername).toLowerCase());
+    $: canEditSelectedBadges = can("manage_badges") && (!selectedIsOwner || selectedIsSelf);
     $: if (!section && sections.length) section = sections[0].id;
 
     let feedback = "";
@@ -410,7 +417,7 @@
                         <img src={`${PUBLIC_API_URL}/api/v1/users/getpfp?username=${encodeURIComponent(u.username)}`} alt="" width="32" height="32" />
                         <span class="cc-item-main">
                             <strong>{u.username}</strong>
-                            <span class="cc-badge" title={rankOfUser(u).meaning}>{rankOfUser(u).name} ({u.role})</span>
+                            <span class="cc-rank"><span class="cc-badge" title={rankOfUser(u).meaning}>{rankOfUser(u).name}</span><small class="cc-rank-sublabel">{rankOfUser(u).sublabel}</small></span>
                             {#if userIsOwner(u)}<span class="cc-badge">👑 Owner — locked, full access</span>{/if}
                             {#if u.banned}<span class="cc-badge cc-badge-red">banned</span>{/if}
                             <small>joined {fmtDate(u.joined)} · {u.projectCount ?? 0} projects{#if u.email} · {u.email}{/if}</small>
@@ -429,7 +436,7 @@
 
         {#if selectedUser}
             <article class="cc-card">
-                <h3>{selectedUser.username} <span class="cc-badge" title={rankOfUser(selectedUser).meaning}>{rankOfUser(selectedUser).name} ({selectedUser.role})</span>
+                <h3>{selectedUser.username} <span class="cc-rank"><span class="cc-badge" title={rankOfUser(selectedUser).meaning}>{rankOfUser(selectedUser).name}</span><small class="cc-rank-sublabel">{rankOfUser(selectedUser).sublabel}</small></span>
                     {#if selectedIsOwner}<span class="cc-badge">👑 Owner — locked, full access</span>{/if}
                     {#if selectedUser.banned}<span class="cc-badge cc-badge-red">banned</span>{/if}</h3>
                 {#if selectedIsOwner}
@@ -437,7 +444,13 @@
                     This account always has every permission. It cannot be demoted, banned,
                     suspended, deleted, renamed, have its rank or permissions changed, or
                     have its password reset — by anyone, including other admins. The controls
-                    below are hidden for the owner; the API rejects those actions too.</p>
+                    for those actions are hidden for the owner; the API rejects them too.
+                    {#if selectedIsSelf}
+                        The one exception: as the owner you can award/remove your own
+                        badges in the Badges section below.
+                    {:else}
+                        Only the owner themselves can change the owner's badges.
+                    {/if}</p>
                 {/if}
                 <p class="cc-help">
                     Joined {fmtDate(selectedUser.joined)}
@@ -463,7 +476,9 @@
                 {#if !selectedIsOwner && can("change_roles")}
                     <h4>Rank</h4>
                     <p class="cc-help">
-                        Current rank: <strong>{rankOfUser(selectedUser).name}</strong> — {rankOfUser(selectedUser).meaning}
+                        Current rank: <strong>{rankOfUser(selectedUser).name}</strong>
+                        <span class="cc-rank-sublabel">{rankOfUser(selectedUser).sublabel}</span>
+                        — {rankOfUser(selectedUser).meaning}
                     </p>
                     <p class="cc-help">
                         Pick a new rank below. Ranks map onto the account's role:
@@ -483,6 +498,7 @@
                             <span>
                                 <strong>{rank.name}</strong>
                                 {#if rankOfUser(selectedUser).id === rank.id}<span class="cc-badge">current</span>{/if}
+                                <small class="cc-rank-sublabel">{rank.sublabel}</small>
                                 <small>{rank.meaning}</small>
                             </span>
                         </label>
@@ -525,8 +541,12 @@
                     <button class="cc-btn cc-primary" disabled={busy} on:click={savePermissions}>Save permissions</button>
                 {/if}
 
-                {#if !selectedIsOwner && can("manage_badges")}
+                {#if canEditSelectedBadges}
                     <h4>Badges</h4>
+                    {#if selectedIsOwner && selectedIsSelf}
+                        <p class="cc-help">These are your own badges — as the owner you can
+                        award or remove them here. Nobody else can change your badges.</p>
+                    {/if}
                     <div class="cc-badges">
                         {#each BADGE_CATALOGUE as badge}
                             <label class="cc-badge-option" title={`${badge.description}${badge.how ? " " + badge.how : ""}`}>
@@ -836,6 +856,8 @@
     .cc-badge { display: inline-block; border-radius: 999px; padding: 1px 8px; margin-left: 6px;
         background: rgba(14, 124, 134, 0.18); font-size: 0.8em; font-weight: bold; vertical-align: middle; }
     .cc-badge-red { background: rgba(185, 28, 28, 0.2); }
+    .cc-rank { display: inline-flex; flex-direction: column; align-items: flex-start; vertical-align: middle; }
+    .cc-rank-sublabel { display: block; opacity: 0.75; font-size: 0.78em; font-weight: normal; line-height: 1.3; margin: 1px 0 0 6px; }
     .cc-card { border: 1px solid rgba(127, 127, 127, 0.35); border-radius: 14px; padding: 16px; margin-top: 16px; }
     .cc-card label { display: block; margin: 8px 0; font-weight: bold; }
     .cc-card input[type="text"], .cc-card input[type="email"], .cc-card input[type="number"],

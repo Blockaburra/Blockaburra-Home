@@ -178,7 +178,7 @@
 </script>
 
 <svelte:head>
-    <title>Blockaburra - {project ? project.title : "Project"}</title>
+    <title>{project ? `${project.title} - Blockaburra` : error ? "Project not found - Blockaburra" : "Project - Blockaburra"}</title>
     <meta name="description" content={project ? `View ${project.title} on Blockaburra.` : "View a project on Blockaburra."} />
     <meta property="og:title" content={project ? project.title : "Blockaburra project"} />
     <meta property="og:image" content="https://blockaburra.pages.dev/blockaburra-logo.svg" />
@@ -189,9 +189,16 @@
     <NavigationMargin />
     <main>
         {#if error}
-            <h1>Project not found</h1>
-            <p>{error}</p>
-            <p><a href="/search">Search projects</a></p>
+            <div style="text-align:center;padding:32px 16px">
+                <img src="/blockaburra-logo.svg" alt="Blockaburra kookaburra" style="width:160px;height:160px" />
+                <h1>This project couldn't be found on Blockaburra</h1>
+                <p>{error}</p>
+                <p>
+                    <a href="/">🏠 Blockaburra home</a> ·
+                    <a href="/mystuff">My Stuff</a> ·
+                    <a href="/search">Search projects</a>
+                </p>
+            </div>
         {:else if !project}
             <p>Loading project…</p>
         {:else}

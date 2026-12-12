@@ -466,6 +466,45 @@
     let broadcastTOSChange = false;
     let broadcastPolicyChange = false;
     let broadcastGuidelinesChange = false;
+
+    // Support conversations in the panel Messages category (staff view).
+    let supportThreads = [];
+    let supportOpen = null;
+    let supportReplyText = "";
+    async function loadPanelSupport() {
+        try {
+            const res = await fetch(`${PUBLIC_API_URL}/api/v1/support/threads?all=1`, {
+                headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` } });
+            if (res.ok) supportThreads = (await res.json()).threads || [];
+        } catch {}
+    }
+    async function openPanelSupport(id) {
+        const res = await fetch(`${PUBLIC_API_URL}/api/v1/support/thread?id=${id}`, {
+            headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` } });
+        if (res.ok) supportOpen = await res.json();
+    }
+    async function replyPanelSupport() {
+        if (!supportOpen || !supportReplyText.trim()) return;
+        const res = await fetch(`${PUBLIC_API_URL}/api/v1/support/reply`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json",
+                Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
+            body: JSON.stringify({ threadId: supportOpen.thread.id, message: supportReplyText }) });
+        if (!res.ok) { alert("Could not reply: " + (await res.text())); return; }
+        supportReplyText = "";
+        await openPanelSupport(supportOpen.thread.id);
+        await loadPanelSupport();
+    }
+    async function setPanelSupportStatus(status) {
+        if (!supportOpen) return;
+        await fetch(`${PUBLIC_API_URL}/api/v1/support/status`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json",
+                Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
+            body: JSON.stringify({ threadId: supportOpen.thread.id, status }) });
+        await openPanelSupport(supportOpen.thread.id);
+        await loadPanelSupport();
+    }
     let disputeMessages = null;
     let selectedDisputeID = "";
     let threadMessages = [];
@@ -1690,6 +1729,42 @@
         </div>
     {:else if tab === "messages" && canPerm("view_reports")}
         <div class="card-chunk">
+            <strong>Support conversations</strong>
+            <p class="panel-help">Private user ↔ team conversations from Settings / Messages.
+                New ones also appear in your Messages notifications.
+                <button on:click={loadPanelSupport}>Refresh</button></p>
+            {#if !supportThreads.length}
+                <p class="panel-help">No support conversations loaded yet — press Refresh.</p>
+            {/if}
+            {#each supportThreads as t}
+                <button style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:10px;cursor:pointer"
+                    on:click={() => openPanelSupport(t.id)}>
+                    <b>{t.subject}</b> — {t.username} ({t.status})
+                    <span style="display:block;opacity:.75">{t.lastMessage}</span>
+                </button>
+            {/each}
+            {#if supportOpen}
+                <div style="text-align:left;margin:12px 0">
+                    <strong>{supportOpen.thread.subject}</strong> with {supportOpen.thread.username} ({supportOpen.thread.status})
+                    {#each supportOpen.messages as m}
+                        <p style="margin:8px 0;padding:10px;border-radius:10px;background:rgba(14,124,134,.10)">
+                            <b>{m.isStaff ? "Blockaburra team" : m.senderName}:</b> {m.body}
+                        </p>
+                    {/each}
+                    <textarea bind:value={supportReplyText} placeholder="Reply to this user…"
+                        style="width:100%;box-sizing:border-box;min-height:70px"></textarea>
+                    <Button label="Send reply" on:click={replyPanelSupport} />
+                    {#if supportOpen.thread.status === "open"}
+                        <Button label="Close conversation" on:click={() => setPanelSupportStatus("closed")} />
+                    {:else}
+                        <Button label="Reopen conversation" on:click={() => setPanelSupportStatus("open")} />
+                    {/if}
+                </div>
+            {/if}
+            <hr />
+            <strong>Message a user directly</strong>
+            <p class="panel-help">Type a username, write a message, press Send. It starts a
+                support conversation the user sees in their Messages tab.</p>
             <div class="inputs-inline">
                 <input
                     placeholder={"Username"}

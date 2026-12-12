@@ -133,7 +133,7 @@
                     </div>
                     <AccountStatus
                         username={deletedUsername}
-                        image="https://library.penguinmod.com/files/emojis/exclamation.png"
+                        image="/blockaburra-logo.svg"
                         showname={!!deletedUsername}
                         showpfp={true}
                         showdeleted={true}
@@ -145,9 +145,16 @@
                         username={loggedInUsername}
                         image="{PUBLIC_API_URL}/api/v1/users/getpfp?username={loggedInUsername}"
                         showname={true}
-                        status={1}
+                        status={accountStanding}
                         detail={4}
                     />
+                    <p style="max-width:560px;margin:12px auto;line-height:1.5;">
+                        Standing is about punishments, not your rank: Full Access
+                        means no punishments and nothing restricted. Limited,
+                        Temporarily Suspended and Suspended are moderator
+                        restrictions. Questions or an appeal?
+                        <a href="/messages?support=new">Message the Blockaburra team</a>.
+                    </p>
                 {/if}
 
                 <div class="center" style="margin-top: 24px;">

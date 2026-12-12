@@ -34,7 +34,7 @@
         emailPeek: "...", // a peek of the email (censors most of it), probably made by the api
         emailFull: "...", // the full email (remove show button if this becomes deprecated)
         emailSet: false,
-        standing: 0, // 0 for good, 1 for limited, 2 for tempban, 3 for banned (ideally returned by api because of temp ban)
+        standing: 1, // API standing: 1 full access, 2 limited, 3 temporarily suspended, 4 suspended
         tempBanExpire: 0, // a timestamp when the ban expires
 
         settings: {
@@ -109,7 +109,9 @@
         accountInformation.emailPeek = email ? emailPeek : "";
         emailIsVerified = isEmailVerified;
 
-        standing = _standing + 1;
+        // API already returns the Standing.svelte scale (1=full access).
+        // This used to add 1, so every good account showed "Limited".
+        standing = Math.min(4, Math.max(1, Number(_standing) || 1));
     }
 
     onMount(async () => {
@@ -758,6 +760,39 @@
                             status={standing}
                             detail={4}
                         />
+                        <div class="standing-explainer">
+                            <h2>What does standing mean?</h2>
+                            <p>
+                                Standing is about <b>punishments</b>, not your rank.
+                                Your rank (New Chick, Kookaburra, Guard Kookaburra or
+                                King Kookaburra, shown on your profile) says what you
+                                can do. Standing says whether a moderator has
+                                restricted your account:
+                            </p>
+                            <ul>
+                                <li><b>Full Access</b> — good standing, no punishments, nothing restricted.</li>
+                                <li><b>Limited</b> — a moderator has restricted some features.</li>
+                                <li><b>Temporarily Suspended</b> — suspended for a set time, then reinstated automatically.</li>
+                                <li><b>Suspended</b> — suspended until a moderator reinstates the account.</li>
+                            </ul>
+                            <p>
+                                New Chicks automatically become Kookaburras (full
+                                members) once they have shared a project or their
+                                account is a day old — no need to ask.
+                            </p>
+                            <h2>Talk to the Blockaburra team</h2>
+                            <p>
+                                Questions, problems, or an appeal? Start a private
+                                support conversation with the admins and moderators.
+                                It will appear in your Messages tab, and only you and
+                                the team can see it.
+                            </p>
+                            <p>
+                                <a class="support-button" href="/messages?support=new">
+                                    💬 Message the Blockaburra team
+                                </a>
+                            </p>
+                        </div>
                     {:else if currentTab === "login"}
                         <h1>
                             <LocalizedText
@@ -1176,4 +1211,7 @@
         color: white;
         border-color: rgba(255, 255, 255, 0.35);
     }
+    .standing-explainer { text-align: left; max-width: 640px; margin: 16px auto; line-height: 1.5; }
+    .support-button { display: inline-block; background: #0e7c86; color: #fff; padding: 10px 18px;
+        border-radius: 10px; text-decoration: none; font-weight: bold; }
 </style>

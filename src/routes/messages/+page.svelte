@@ -175,6 +175,10 @@
                 lastPolicyRead = _lastPolicyRead;
 
                 loggedInChange(username, token);
+                loadSupport();
+                if (new URLSearchParams(location.search).get("support") === "new") {
+                    setTimeout(() => document.getElementById("support-new")?.scrollIntoView({ behavior: "smooth" }), 300);
+                }
             })
             .catch(() => {
                 loggedIn = false;
@@ -269,6 +273,75 @@
         loggedInChange(username, privateCode);
     });
 
+
+    // ----- Support conversations (user <-> Blockaburra team only) -----
+    let supportThreads = [];
+    let supportStaff = false;
+    let supportOpen = null; // {thread, messages}
+    let supportSubject = "";
+    let supportText = "";
+    let supportReply = "";
+    let supportBusy = false;
+    let supportNotice = "";
+    function supportHeaders() {
+        return { "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("token") || ""}` };
+    }
+    async function loadSupport() {
+        try {
+            const res = await fetch(`${PUBLIC_API_URL}/api/v1/support/threads?all=1`,
+                { headers: supportHeaders() });
+            if (!res.ok) return;
+            const data = await res.json();
+            supportThreads = data.threads || [];
+            supportStaff = Boolean(data.staff);
+        } catch {}
+    }
+    async function openSupportThread(id) {
+        const res = await fetch(`${PUBLIC_API_URL}/api/v1/support/thread?id=${id}`,
+            { headers: supportHeaders() });
+        if (res.ok) supportOpen = await res.json();
+    }
+    async function startSupport() {
+        if (!supportText.trim() || supportBusy) return;
+        supportBusy = true; supportNotice = "";
+        try {
+            const res = await fetch(`${PUBLIC_API_URL}/api/v1/support/threads`, {
+                method: "POST", headers: supportHeaders(),
+                body: JSON.stringify({ subject: supportSubject, message: supportText }) });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.message || data.error || res.status);
+            supportSubject = ""; supportText = "";
+            supportNotice = "Sent! The Blockaburra team will reply here in Messages.";
+            await loadSupport();
+            await openSupportThread(data.threadId);
+        } catch (e) { supportNotice = "Could not send: " + e.message; }
+        supportBusy = false;
+    }
+    async function replySupport() {
+        if (!supportOpen || !supportReply.trim() || supportBusy) return;
+        supportBusy = true;
+        try {
+            const res = await fetch(`${PUBLIC_API_URL}/api/v1/support/reply`, {
+                method: "POST", headers: supportHeaders(),
+                body: JSON.stringify({ threadId: supportOpen.thread.id, message: supportReply }) });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.message || data.error || res.status);
+            supportReply = "";
+            await openSupportThread(supportOpen.thread.id);
+            await loadSupport();
+        } catch (e) { supportNotice = "Could not reply: " + e.message; }
+        supportBusy = false;
+    }
+    async function setSupportStatus(status) {
+        if (!supportOpen) return;
+        await fetch(`${PUBLIC_API_URL}/api/v1/support/status`, {
+            method: "POST", headers: supportHeaders(),
+            body: JSON.stringify({ threadId: supportOpen.thread.id, status }) });
+        await openSupportThread(supportOpen.thread.id);
+        await loadSupport();
+    }
+
     function autoTranslate(id, text) {
         AutoTranslate.translate(text, autoTranslationCode).then((text) => {
             autoTranslations[id] = text;
@@ -313,6 +386,49 @@
             />
         </p>
     </div>
+
+    {#if loggedIn}
+        <div class="support-box" id="support-new">
+            <h2>💬 Talk to the Blockaburra team</h2>
+            <p>Private support conversations with the admins and moderators.
+               Only you and the team can see these — there are no direct
+               messages between regular users on Blockaburra.</p>
+            {#if supportNotice}<p class="support-notice">{supportNotice}</p>{/if}
+            <input class="support-input" placeholder="Subject (optional)" bind:value={supportSubject} maxlength="120" />
+            <textarea class="support-input" rows="3" placeholder="How can the team help?" bind:value={supportText}></textarea>
+            <button class="support-send" on:click={startSupport} disabled={supportBusy || !supportText.trim()}>
+                Start support conversation
+            </button>
+            {#if supportThreads.length}
+                <h3>{supportStaff ? "Support conversations (all users)" : "Your support conversations"}</h3>
+                {#each supportThreads as t}
+                    <button class="support-thread" on:click={() => openSupportThread(t.id)}>
+                        <b>{t.subject}</b>
+                        {#if supportStaff}<span> — {t.username}</span>{/if}
+                        <span class="support-status">{t.status}</span>
+                        <span class="support-last">{t.lastMessage}</span>
+                    </button>
+                {/each}
+            {/if}
+            {#if supportOpen}
+                <div class="support-open">
+                    <h3>{supportOpen.thread.subject} ({supportOpen.thread.status})</h3>
+                    {#each supportOpen.messages as m}
+                        <div class="support-msg" data-staff={m.isStaff}>
+                            <b>{m.isStaff ? "Blockaburra team" : m.senderName}:</b> {m.body}
+                        </div>
+                    {/each}
+                    {#if supportOpen.thread.status === "open"}
+                        <textarea class="support-input" rows="2" placeholder="Reply…" bind:value={supportReply}></textarea>
+                        <button class="support-send" on:click={replySupport} disabled={supportBusy || !supportReply.trim()}>Send reply</button>
+                        <button class="support-close" on:click={() => setSupportStatus("closed")}>Close conversation</button>
+                    {:else}
+                        <button class="support-close" on:click={() => setSupportStatus("open")}>Reopen conversation</button>
+                    {/if}
+                </div>
+            {/if}
+        </div>
+    {/if}
 
     <div class="section-messages">
         {#if loggedIn === null}
@@ -1075,7 +1191,7 @@
                     {/each}
                 {:else}
                     <div>
-                        <PenguinConfusedSVG height="12rem" />
+                        <img src="/blockaburra-logo.svg" alt="Blockaburra kookaburra" style="height:12rem" />
                         <p>
                             <LocalizedText
                                 text="Looks like your messages are all empty. You're all caught up!"
@@ -1286,4 +1402,19 @@
     :global(body.dark-mode) .follower-added span {
         color: white;
     }
+    .support-box { max-width: 760px; margin: 16px auto; padding: 16px; border: 2px solid #0e7c86;
+        border-radius: 14px; text-align: left; line-height: 1.45; }
+    .support-input { display: block; width: 100%; box-sizing: border-box; margin: 8px 0; padding: 10px;
+        border-radius: 8px; border: 1px solid #999; font: inherit; }
+    .support-send { background: #0e7c86; color: #fff; border: 0; padding: 10px 16px;
+        border-radius: 10px; font-weight: bold; cursor: pointer; }
+    .support-send:disabled { opacity: 0.5; cursor: default; }
+    .support-close { margin-left: 8px; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+    .support-thread { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 10px;
+        border-radius: 10px; border: 1px solid #bbb; background: transparent; cursor: pointer; font: inherit; }
+    .support-status { float: right; text-transform: capitalize; opacity: 0.75; }
+    .support-last { display: block; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .support-msg { margin: 8px 0; padding: 10px; border-radius: 10px; background: rgba(14,124,134,0.10); }
+    .support-msg[data-staff="true"] { background: rgba(224,138,46,0.16); }
+    .support-notice { font-weight: bold; }
 </style>

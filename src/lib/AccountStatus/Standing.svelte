@@ -75,7 +75,7 @@
         <div data-detail="3" data-selected={status === 3}>
             <p>
                 <LocalizedText
-                    text="Temporarily Banned"
+                    text="Temporarily Suspended"
                     key="account.settings.standing.visual.{localeText.icon[3]}"
                     lang={currentLang}
                 />
@@ -84,7 +84,7 @@
         <div data-detail="4" data-selected={status === 4}>
             <p>
                 <LocalizedText
-                    text="Banned"
+                    text="Suspended"
                     key="account.settings.standing.visual.{localeText.icon[4]}"
                     lang={currentLang}
                 />
@@ -103,7 +103,7 @@
                     />
                 {:else}
                     <LocalizedText
-                        text="Your account does not currently have any punishments on it."
+                        text="Good standing: no punishments, and nothing on your account is restricted."
                         key="account.settings.standing.descriptive.{localeText.descriptive[status]}"
                         lang={currentLang}
                     />

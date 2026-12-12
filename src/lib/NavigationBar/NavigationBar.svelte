@@ -36,7 +36,7 @@
     import Translations from "../../resources/translations.js";
     import Language from "../../resources/language.js";
 
-    export let pfpkey = false;
+    export let pfpkey = 0;
 
     let loggedIn = null;
     let isAdmin = false;
@@ -484,7 +484,7 @@
         >
             <img
                 src={`${PUBLIC_API_URL}/api/v1/users/getpfp?username=${accountUsername}&reload=${pfpkey}`}
-                alt="Profile Picture"
+                alt=""
                 class="profile-picture"
             />
             <p>{accountUsername}</p>

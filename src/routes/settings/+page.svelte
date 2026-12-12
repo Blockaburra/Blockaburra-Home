@@ -245,7 +245,7 @@
                 ProjectClient.setPFP(blob)
                     .then(
                         (() => {
-                            pfpReload = !pfpReload;
+                            pfpReload = Date.now();
                         }).bind(this),
                     )
                     .catch((err) => alert(err));
@@ -255,7 +255,7 @@
         });
     }
 
-    let pfpReload = false;
+    let pfpReload = 0;
     let changingUsername = false;
     let changingUsernameProcessing = false;
     let newChangedUsernameError = "";
@@ -438,7 +438,7 @@
                 <button class="profile-section-image" on:click={setPFP}>
                     <img
                         src="{PUBLIC_API_URL}/api/v1/users/getpfp?username={loggedInUsername}&reload={pfpReload}"
-                        alt={loggedInUsername}
+                        alt=""
                     />
                     <div class="profile-section-image-edit">
                         <img src="/pencil.png" alt="Edit" />

@@ -996,8 +996,10 @@
                                         style="border-color:{isDonator
                                             ? '#a237db'
                                             : '#efefef'}"
-                                        src={`${PUBLIC_API_URL}/api/v1/users/getpfp?username=${user}`}
-                                        alt="Profile"
+                                        src={fullProfile.avatarUrl
+                                            ? `${PUBLIC_API_URL}${fullProfile.avatarUrl}`
+                                            : `${PUBLIC_API_URL}/api/v1/users/getpfp?username=${user}`}
+                                        alt=""
                                         class="profile-picture"
                                     />
                                     <div class="user-after-image">
@@ -1476,7 +1478,7 @@
                                         <div class="profile-project-authordiv">
                                             <img
                                                 src="{PUBLIC_API_URL}/api/v1/users/getpfp?username={user}"
-                                                alt="Project Author"
+                                                alt=""
                                                 title={user}
                                                 class="profile-project-author"
                                             />

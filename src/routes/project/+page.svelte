@@ -151,7 +151,7 @@
             const blob = new Blob([data]);
             const a = document.createElement("a");
             a.href = URL.createObjectURL(blob);
-            a.download = `${String(project.title || "project").replace(/[^A-Za-z0-9 _-]/g, "") || "project"}.pmp`;
+            a.download = `${String(project.title || "project").replace(/[^A-Za-z0-9 _-]/g, "") || "project"}.bbc`;
             a.click();
             URL.revokeObjectURL(a.href);
         } catch (e) { alert("Download failed: " + e); }

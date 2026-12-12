@@ -1221,7 +1221,7 @@
                         id="FILEPI"
                         type="file"
                         class="hidden-picker"
-                        accept=".png"
+                        accept=".bbc,.png"
                         on:change={imageFilePicked}
                     />
                     <label class="file-picker" for="FILEPI">

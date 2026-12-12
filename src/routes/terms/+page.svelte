@@ -139,4 +139,4 @@ TurboWarp, the Scratch Team, or the Scratch Foundation.</p>
             color: #0e7c86;
         }
     </style>
-    
+<p style="font-size:0.7em;opacity:0.6;">Fine print: .bbc (Blockaburra Creation) project files use the same contents and format as .pmp project files; the file type has simply been renamed for Blockaburra. Existing .pmp files can still be opened in the editor.</p>

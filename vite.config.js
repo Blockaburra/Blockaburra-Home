@@ -22,6 +22,9 @@ const REPLACEMENTS = [
 	['https://penguinmod.com/donate', 'https://blockaburra.pages.dev/support'],
 	['https://penguinmod.com', 'https://blockaburra.pages.dev'],
 	['http://penguinmod.com', 'https://blockaburra.pages.dev'],
+	['dev-studio.penguinmod.com', 'blockaburra.pages.dev'],
+	['dev.penguinmod.com', 'blockaburra.pages.dev'],
+	['penguinmod.com', 'blockaburra.pages.dev'],
 ];
 
 function blockaburraUrls() {

@@ -391,12 +391,21 @@ class ProjectApi {
     }
     static async editorUrlForProject(id, isPrivate) {
         // Editor lives on the main domain now (Scratch-style URL).
-        // Private projects still get a short-lived access token so the
-        // editor can load them even before it reads the login token.
+        // Always try to attach a short-lived access token when signed
+        // in: it makes reopening reliable even if the project's
+        // visibility changed since the page loaded, or the editor
+        // cannot read the login token for some reason. The API only
+        // issues tokens to the owner/admins/staff, so for other
+        // people's public projects this quietly falls back to the
+        // plain URL.
         const base = `/projects/${id}/editor`;
-        if (!isPrivate) return base;
-        const token = await ProjectApi.getProjectAccessToken(id);
-        return `${base}?bauth=${encodeURIComponent(token)}`;
+        try {
+            if (!localStorage.getItem("token")) return base;
+            const token = await ProjectApi.getProjectAccessToken(id);
+            return `${base}?bauth=${encodeURIComponent(token)}`;
+        } catch {
+            return base;
+        }
     }
     static async listStudios(query = "", page = 0) {
         const res = await fetch(`${OriginApiUrl}/api/v1/studios/search?page=${page}&query=${encodeURIComponent(query)}`, { headers: authHeaders() });

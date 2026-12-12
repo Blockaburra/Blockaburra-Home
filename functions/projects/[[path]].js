@@ -46,51 +46,13 @@ export async function onRequest(context) {
     const isEditorPage =
         (parts.length === 1 && parts[0] === "editor") ||
         (parts.length === 2 && /^\d+$/.test(parts[0]) && parts[1] === "editor");
-    // Non-existent (or private-without-access) project in the editor:
-    // friendly Blockaburra page with the kookaburra, instead of the old
-    // penguin "No Project Found" editor project. A signed-in owner of a
-    // private project is checked in-page with their login token first.
-    if (parts.length === 2 && /^\d+$/.test(parts[0]) && parts[1] === "editor" &&
-        !url.searchParams.get("bauth") && !url.searchParams.get("bbok")) {
-        let exists = false;
-        try {
-            const check = await fetch(
-                `https://blockaburra-api.blockaburra.workers.dev/api/v1/projects/getproject?projectID=${parts[0]}`);
-            exists = check.ok;
-        } catch {}
-        if (!exists) {
-            const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project not found - Blockaburra</title>
-<link rel="icon" type="image/svg+xml" href="/blockaburra-logo.svg">
-<style>body{font-family:system-ui,sans-serif;text-align:center;padding:48px 16px;color:#17323a;background:#fff8ec}
-img{width:180px;height:180px}h1{color:#0e7c86}a{color:#0e7c86;font-weight:bold}
-.links a{display:inline-block;margin:8px;padding:12px 20px;border:2px solid #0e7c86;border-radius:12px;text-decoration:none}
-#checking{opacity:.7}</style></head><body>
-<img src="/blockaburra-logo.svg" alt="Blockaburra kookaburra">
-<h1>This project couldn't be found on Blockaburra</h1>
-<p>It may be private, removed, or the link might be wrong.</p>
-<p id="checking"></p>
-<p class="links"><a href="/">🏠 Blockaburra home</a><a href="/mystuff">My Stuff</a><a href="/search">Search projects</a></p>
-<script>
-(async () => {
-  const token = localStorage.getItem("token");
-  if (!token) return;
-  document.getElementById("checking").textContent = "Checking if this is one of your private projects…";
-  try {
-    const res = await fetch("https://blockaburra-api.blockaburra.workers.dev/api/v1/projects/getproject?projectID=${parts[0]}",
-      { headers: { Authorization: "Bearer " + token } });
-    if (res.ok) { location.replace(location.pathname + "?bbok=1"); return; }
-  } catch {}
-  document.getElementById("checking").textContent = "";
-})();
-</script></body></html>`;
-            return new Response(html, { status: 404, headers: {
-                "Content-Type": "text/html; charset=utf-8",
-                "Cache-Control": "public, max-age=0, must-revalidate" } });
-        }
-    }
-
+    // Always serve the editor for /projects/<id>/editor. The editor
+    // itself loads the project with the signed-in user's token (and/or
+    // a ?bauth= access token) and shows the friendly kookaburra
+    // not-found project if it truly cannot be loaded. A server-side
+    // unauthenticated existence check here wrongly blocked owners of
+    // private projects (and anyone reloading) with a not-found page,
+    // because this function cannot see the browser's login token.
     if (isEditorPage) {
         const upstream = await fetch(`${EDITOR_ORIGIN}/editor.html`, {
             headers: { "User-Agent": request.headers.get("User-Agent") || "Blockaburra" },
@@ -103,7 +65,7 @@ img{width:180px;height:180px}h1{color:#0e7c86}a{color:#0e7c86;font-weight:bold}
             status: 200,
             headers: {
                 "Content-Type": "text/html; charset=utf-8",
-                "Cache-Control": "public, max-age=0, must-revalidate"
+                "Cache-Control": "no-store"
             }
         });
     }

@@ -232,6 +232,10 @@
                 <div style="position: relative;">
                     <button class="dots-menu" on:click={(pointer) => showEditProjectDropdown(pointer, [
                         {
+                            name: "Open in editor",
+                            href: `/projects/${project.id}/editor`,
+                        },
+                        {
                             name: String(project.remix) !== "0"
                                 ? TranslationHandler.textSafe(
                                       "project.menu.remix.edit",
@@ -273,6 +277,7 @@
                         lastUpdate={project.lastUpdate}
                     >
                         <div class="inside-project">
+                            <p><a href="/projects/{project.id}/editor">Open in editor</a></p>
                             {#if project.hidden}
                                 <p>
                                     <i>
